@@ -1,0 +1,62 @@
+import argparse
+from pathlib import Path
+from typing import Optional, Sequence
+
+
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    parser = argparse.ArgumentParser(
+        description="Train an OpenSpiel AlphaZero agent against Prolog tic-tac-toe."
+    )
+    parser.add_argument("--steps", type=int, default=10)
+    parser.add_argument(
+        "--path",
+        type=Path,
+        default=Path("checkpoints/prolog_tic_tac_toe"),
+    )
+    args = parser.parse_args(argv)
+    if args.steps < 1:
+        parser.error("--steps must be positive")
+
+    import pyspiel
+    from open_spiel.python.algorithms.alpha_zero import alpha_zero
+    from open_spiel.python.utils import spawn
+
+    from python import openspiel_tic_tac_toe
+
+    game = pyspiel.load_game(openspiel_tic_tac_toe.GAME_NAME)
+    config = alpha_zero.Config(
+        game=openspiel_tic_tac_toe.GAME_NAME,
+        path=str(args.path),
+        learning_rate=1e-3,
+        weight_decay=1e-4,
+        decouple_weight_decay=False,
+        train_batch_size=32,
+        replay_buffer_size=256,
+        replay_buffer_reuse=4,
+        max_steps=args.steps,
+        checkpoint_freq=5,
+        actors=1,
+        evaluators=1,
+        evaluation_window=10,
+        eval_levels=2,
+        uct_c=1.41,
+        max_simulations=8,
+        policy_alpha=1.0,
+        policy_epsilon=0.25,
+        temperature=1.0,
+        temperature_drop=2,
+        nn_model="mlp",
+        nn_width=64,
+        nn_depth=2,
+        observation_shape=game.observation_tensor_shape(),
+        output_size=game.num_distinct_actions(),
+        verbose=False,
+        quiet=True,
+        nn_api_version="linen",
+    )
+    with spawn.main_handler():
+        alpha_zero.alpha_zero(config)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,7 +3,14 @@ rules engine prolog
 
 ## Desarrollo en Codespaces
 
-Abre el repositorio en GitHub Codespaces y espera a que se construya el contenedor. En la terminal, inicia SWI-Prolog con `swipl` y sal con `halt.`. Si cambias la configuración o el Dockerfile del contenedor, reconstruye el Codespace desde la paleta de comandos con **Codespaces: Rebuild Container**.
+Abre el repositorio en GitHub Codespaces y espera a que se construya el contenedor.
+El contenedor instala SWI-Prolog, Python 3 y OpenSpiel, además de JAX y Flax para
+el entrenamiento AlphaZero. Los paquetes Python quedan en un entorno virtual que
+se activa automáticamente mediante `PATH`.
+
+En la terminal, inicia SWI-Prolog con `swipl` y sal con `halt.`. Si cambias la
+configuración o el Dockerfile del contenedor, reconstruye el Codespace desde la
+paleta de comandos con **Codespaces: Rebuild Container**.
 
 ## Motor de reglas (MVP)
 
@@ -129,3 +136,27 @@ ejecutar las pruebas del cliente:
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
+
+### Integración con OpenSpiel
+
+`python.openspiel_tic_tac_toe` registra el juego `prolog_tic_tac_toe` en
+PySpiel. Cada estado guarda el historial de jugadas y consulta a Prolog para
+reconstruir el tablero, las acciones legales y el resultado. Esto permite que
+OpenSpiel clone estados durante su búsqueda sin depender de un único estado
+mutable de Prolog. Como cada transición vuelve a reproducir el historial a
+través de un proceso SWI-Prolog, esta integración prioriza reutilizar las
+reglas sobre el rendimiento; la búsqueda MCTS y el entrenamiento serán mucho
+más lentos que con el Tic-Tac-Toe nativo de OpenSpiel.
+
+Instala OpenSpiel y las dependencias opcionales de AlphaZero siguiendo la
+[guía oficial de instalación](https://github.com/google-deepmind/open_spiel/blob/master/docs/install.md).
+Después, desde la raíz de este repositorio, entrena el modelo con:
+
+```sh
+python3 -m examples.train_openspiel_alpha_zero --steps 10
+```
+
+El ejemplo guarda los checkpoints en `checkpoints/prolog_tic_tac_toe`. Se puede
+seleccionar otra ruta con `--path`. Para cargar el juego en código propio,
+importa `python.openspiel_tic_tac_toe` antes de llamar
+`pyspiel.load_game("prolog_tic_tac_toe")`; la importación registra el juego.

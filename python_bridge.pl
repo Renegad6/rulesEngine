@@ -66,6 +66,27 @@ dispatch_command(create_tic_tac_toe, Args, Result) :-
     argument(Args, players, Players),
     tic_tac_toe:create_game(GameId, Players),
     Result = _{game_id:GameId, status:active}.
+dispatch_command(replay_tic_tac_toe, Args, Result) :-
+    argument(Args, moves, Moves),
+    must_be(list, Moves),
+    clear_knowledge_base,
+    GameId = openspiel_tic_tac_toe,
+    tic_tac_toe:create_game(GameId, [player_0, player_1]),
+    maplist(replay_tic_tac_toe_move(GameId), Moves),
+    tic_tac_toe:game_status(GameId, Status),
+    tic_tac_toe:board(GameId, Cells),
+    maplist(board_cell_json, Cells, Board),
+    replay_tic_tac_toe_player(Status, GameId, CurrentPlayer),
+    available_actions(GameId, Actions),
+    maplist(action_json, Actions, LegalActions),
+    replay_tic_tac_toe_result(Status, GameId, GameResult),
+    Result = _{
+        board:Board,
+        current_player:CurrentPlayer,
+        legal_actions:LegalActions,
+        result:GameResult,
+        status:Status
+    }.
 dispatch_command(available_actions, Args, Result) :-
     argument(Args, game_id, GameId),
     available_actions(GameId, Actions),
@@ -122,6 +143,21 @@ board_cell_json(cell(Cell, mark(Player)), _{cell:Cell, value:Player}).
 
 result_json(winner(Player), _{outcome:winner, player:Player}).
 result_json(draw, _{outcome:draw}).
+
+replay_tic_tac_toe_move(GameId, Cell) :-
+    must_be(integer, Cell),
+    tic_tac_toe:play(GameId, Cell).
+
+replay_tic_tac_toe_player(active, GameId, Player) :-
+    !,
+    tic_tac_toe:current_player(GameId, Player).
+replay_tic_tac_toe_player(finished, _, null).
+
+replay_tic_tac_toe_result(active, _, null) :-
+    !.
+replay_tic_tac_toe_result(finished, GameId, Result) :-
+    tic_tac_toe:game_result(GameId, GameResult),
+    result_json(GameResult, Result).
 
 error_response(Id, Error, _{id:Id, error:Message}) :-
     term_string(Error, Message, [quoted(true)]).

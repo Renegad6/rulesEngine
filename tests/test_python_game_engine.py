@@ -31,6 +31,20 @@ class GameEngineTests(unittest.TestCase):
 
             self.assertEqual(len(engine.available_actions("python_error_test")), 9)
 
+    def test_replay_returns_terminal_state_and_resets_between_snapshots(self) -> None:
+        with GameEngine() as engine:
+            won = engine.replay_tic_tac_toe([1, 4, 2, 5, 3])
+            self.assertEqual(won["status"], "finished")
+            self.assertEqual(
+                won["result"],
+                {"outcome": "winner", "player": "player_0"},
+            )
+            self.assertEqual(won["legal_actions"], [])
+
+            initial = engine.replay_tic_tac_toe([])
+            self.assertEqual(initial["status"], "active")
+            self.assertEqual(len(initial["legal_actions"]), 9)
+
 
 if __name__ == "__main__":
     unittest.main()
