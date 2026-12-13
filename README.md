@@ -90,3 +90,9 @@ Player = bob.
 
 Las casillas se numeran del 1 al 9, de izquierda a derecha y de arriba abajo.
 `game_result/2` devuelve `winner(Player)` o `draw` cuando la partida termina.
+
+Para enfrentar dos agentes que eligen al azar entre las acciones legales:
+
+```sh
+swipl -q -s examples/random_tic_tac_toe.pl
+```
