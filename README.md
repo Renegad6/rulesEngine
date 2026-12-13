@@ -10,6 +10,7 @@ Abre el repositorio en GitHub Codespaces y espera a que se construya el contened
 El motor admite hechos ground, reglas con varias premisas, encadenamiento hacia delante hasta que no se deriven hechos nuevos y consultas que pueden devolver variables. Las premisas se comprueban en orden; usa `test(Goal)` para condiciones Prolog como comparaciones aritméticas.
 
 Esta primera versión está pensada para reglas que derivan un conjunto finito de hechos; todavía no incluye negación ni prioridades de reglas.
+Registrar una regla idéntica más de una vez no crea duplicados.
 
 Ejecuta el ejemplo con:
 
@@ -56,3 +57,36 @@ al motor retirar un hecho ground concreto al actualizar estado mutable.
 
 Cada `GameId` debe ser único dentro de la base de conocimiento. `clear_knowledge_base/0`
 borra todas las partidas además de las reglas y hechos de la aplicación.
+
+`board_game:available_actions(GameId, Actions)` es la consulta común para todos
+los juegos. El motor obtiene el jugador y turno actuales y usa `infer/1` para
+consultar acciones derivadas con la forma
+`legal_action(GameId, Turn, Player, Action)`. Cada juego define sus propias
+reglas para derivar esos hechos; el motor no depende de la lógica particular
+del juego.
+
+## Tres en raya basado en reglas
+
+`tic_tac_toe.pl` implementa un tres en raya de dos jugadores. Las jugadas
+disponibles, la aceptación de una jugada, la actualización del tablero, el
+cambio de turno, la victoria y el tablero lleno se derivan con reglas del motor
+de inferencia. `play/2` registra una solicitud; el motor la acepta solo si la
+regla de jugada legal se cumple.
+
+Ejecuta el ejemplo con:
+
+```sh
+swipl -q -s examples/tic_tac_toe.pl
+```
+
+```prolog
+?- create_game(partida, [alice, bob]),
+   board_game:available_actions(partida, Actions),
+   play(partida, 5),
+   current_player(partida, Player).
+Actions = [play(partida, 1), play(partida, 2), ..., play(partida, 9)],
+Player = bob.
+```
+
+Las casillas se numeran del 1 al 9, de izquierda a derecha y de arriba abajo.
+`game_result/2` devuelve `winner(Player)` o `draw` cuando la partida termina.

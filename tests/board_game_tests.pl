@@ -1,7 +1,7 @@
 :- begin_tests(board_game).
 
 :- use_module('../board_game').
-:- use_module('../rule_engine', [add_rule/3, clear_knowledge_base/0, infer/1]).
+:- use_module('../rule_engine', [add_fact/1, add_rule/3, clear_knowledge_base/0, infer/1]).
 
 test(turns_rounds_and_action_history,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
@@ -47,5 +47,18 @@ test(duplicate_players_are_rejected,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base),
       throws(error(domain_error(distinct_players, _), _))]) :-
     create_game(invalid, [alice, alice]).
+
+test(available_actions_are_inferred_without_game_specific_hooks,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
+    create_game(generic, [alice, bob]),
+    add_fact(action_option(generic, 1, alice, choose(first))),
+    add_fact(action_option(generic, 2, bob, choose(second))),
+    add_rule(generic_action_rule,
+             legal_action(GameId, Turn, Player, Action),
+             [action_option(GameId, Turn, Player, Action)]),
+    start_game(generic),
+    available_actions(generic, [choose(first)]),
+    advance_turn(generic),
+    available_actions(generic, [choose(second)]).
 
 :- end_tests(board_game).

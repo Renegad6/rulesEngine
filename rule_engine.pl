@@ -23,7 +23,12 @@ add_rule(Name, Head, Premises) :-
     must_be(callable, Head),
     must_be(list, Premises),
     maplist(validate_premise, Premises),
-    assertz(rule(Name, Head, Premises)).
+    (   rule(Name, ExistingHead, ExistingPremises),
+        ExistingHead =@= Head,
+        ExistingPremises =@= Premises
+    ->  true
+    ;   assertz(rule(Name, Head, Premises))
+    ).
 
 clear_knowledge_base :-
     retractall(fact(_)),

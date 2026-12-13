@@ -1,9 +1,11 @@
 :- module(board_game, [
     actions/2,
     advance_turn/1,
+    available_actions/2,
     create_game/2,
     current_player/2,
     current_round/2,
+    current_turn/2,
     finish_game/2,
     game_players/2,
     game_status/2,
@@ -61,6 +63,10 @@ current_player(GameId, Player) :-
     PlayerIndex is ((Turn - 1) mod PlayerCount) + 1,
     nth1(PlayerIndex, Players, Player).
 
+current_turn(GameId, Turn) :-
+    require_status(GameId, active, current_turn/2),
+    infer(turn_number(GameId, Turn)).
+
 current_round(GameId, Round) :-
     require_status(GameId, active, current_round/2),
     infer(turn_number(GameId, Turn)),
@@ -97,6 +103,21 @@ actions(GameId, Actions) :-
             KeyedActions),
     keysort(KeyedActions, SortedActions),
     pairs_values(SortedActions, Actions).
+
+available_actions(GameId, AvailableActions) :-
+    require_game(GameId),
+    infer(game_status(GameId, Status)),
+    (   Status == active
+    ->  current_turn(GameId, Turn),
+        current_player(GameId, Player),
+        findall(Action,
+                infer(legal_action(GameId, Turn, Player, Action)),
+                AvailableActions)
+    ;   Status == finished
+    ->  AvailableActions = []
+    ;   throw(error(permission_error(active, game, GameId),
+                    context(available_actions/2, 'Game has not started')))
+    ).
 
 finish_game(GameId, Result) :-
     require_status(GameId, active, finish_game/2),
