@@ -96,3 +96,36 @@ Para enfrentar dos agentes que eligen al azar entre las acciones legales:
 ```sh
 swipl -q -s examples/random_tic_tac_toe.pl
 ```
+
+## Acceso desde Python
+
+El cliente `python.GameEngine` mantiene un proceso SWI-Prolog abierto y usa un
+protocolo JSON Lines local, sin dependencias Python externas. Requiere que
+`swipl` esté disponible en el `PATH`. Por ahora expone las operaciones del
+tres en raya: crear una partida, consultar acciones y jugador, jugar, consultar
+el tablero y obtener el estado o resultado.
+
+Desde la raíz del repositorio, ejecuta el ejemplo con:
+
+```sh
+python3 -m examples.python_random_agents
+```
+
+También se puede usar directamente:
+
+```python
+from python import GameEngine
+
+with GameEngine() as engine:
+    engine.create_tic_tac_toe("partida", ["alice", "bob"])
+    acciones = engine.available_actions("partida")
+    engine.play("partida", acciones[0]["cell"])
+    print(engine.board("partida"))
+```
+
+Las excepciones del motor Prolog se propagan como `PrologEngineError`. Para
+ejecutar las pruebas del cliente:
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
