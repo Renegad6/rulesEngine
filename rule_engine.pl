@@ -3,7 +3,8 @@
     add_rule/3,
     clear_knowledge_base/0,
     facts/1,
-    infer/1
+    infer/1,
+    remove_fact/1
 ]).
 
 :- use_module(library(error)).
@@ -30,6 +31,13 @@ clear_knowledge_base :-
 
 facts(Facts) :-
     findall(Fact, fact(Fact), Facts).
+
+remove_fact(Fact) :-
+    must_be(callable, Fact),
+    (   ground(Fact)
+    ->  retractall(fact(Fact))
+    ;   throw(error(instantiation_error, context(remove_fact/1, Fact)))
+    ).
 
 infer(Query) :-
     must_be(callable, Query),

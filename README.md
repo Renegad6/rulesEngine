@@ -20,5 +20,39 @@ swipl -q -s examples/basic.pl
 Debería mostrar `Clientes VIP: [alice]`. Para ejecutar las pruebas:
 
 ```sh
-swipl -q -g run_tests -t halt tests/rule_engine_tests.pl
+swipl -q -g run_tests -t halt tests/*.pl
 ```
+
+## Motor de partidas de mesa
+
+`board_game.pl` construye un modelo genérico de partidas sobre los hechos del
+motor de inferencias. Una partida comienza en estado `waiting`; al iniciarla,
+el primer jugador toma el turno 1. El orden de jugadores se repite por rondas.
+Las acciones se guardan como hechos inmutables con el turno, su número dentro
+del turno y el jugador que las realizó. Se puede finalizar con `winner(Player)`
+o `draw`.
+
+Ejecuta el ejemplo de partidas con:
+
+```sh
+swipl -q -s examples/board_game.pl
+```
+
+```prolog
+?- create_game(chess, [alice, bob]),
+   start_game(chess),
+   current_player(chess, Player),
+   record_action(chess, move(e2, e4)),
+   advance_turn(chess),
+   current_player(chess, NextPlayer).
+Player = alice,
+NextPlayer = bob.
+```
+
+Los hechos de partidas también se pueden usar directamente en reglas
+personalizadas. Por ejemplo, `[game_action(Game, _, _, Player, _)]` puede ser
+una premisa para inferir propiedades de los jugadores. `remove_fact/1` permite
+al motor retirar un hecho ground concreto al actualizar estado mutable.
+
+Cada `GameId` debe ser único dentro de la base de conocimiento. `clear_knowledge_base/0`
+borra todas las partidas además de las reglas y hechos de la aplicación.
