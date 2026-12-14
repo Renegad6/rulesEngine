@@ -1,4 +1,5 @@
 import argparse
+import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
@@ -21,6 +22,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     from open_spiel.python.algorithms.alpha_zero import alpha_zero
     from open_spiel.python.utils import spawn
 
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from python import openspiel_tic_tac_toe
 
     game = pyspiel.load_game(openspiel_tic_tac_toe.GAME_NAME)

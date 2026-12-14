@@ -1,0 +1,4 @@
+[2026-12-14 09:53:41.284] evaluator-0 started
+[2026-12-14 09:53:41.939] Initializing model
+[2026-12-14 09:53:55.183] Initializing bots
+[2026-12-14 09:53:55.184] evaluator-0 exiting

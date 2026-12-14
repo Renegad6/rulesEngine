@@ -1,0 +1,4 @@
+[2026-12-14 09:53:41.260] actor-0 started
+[2026-12-14 09:53:41.260] Initializing model
+[2026-12-14 09:53:55.046] Initializing bots
+[2026-12-14 09:53:55.047] actor-0 exiting

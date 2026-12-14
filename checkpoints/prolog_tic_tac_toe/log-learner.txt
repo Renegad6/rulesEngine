@@ -1,0 +1,134 @@
+[2026-12-14 09:53:31.249] learner started
+[2026-12-14 09:53:32.009] Initializing model
+[2026-12-14 09:53:52.069] Model type: mlp(64, 2)
+[2026-12-14 09:53:52.070] Model size: 14922 variables
+[2026-12-14 09:53:52.204] 
+===================== Exception caught =====================
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/alpha_zero.py", line 170, in _watcher
+    return fn(config=config, logger=logger, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/alpha_zero.py", line 397, in learner
+    save_path = model.save_checkpoint(0)
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/model_linen.py", line 502, in save_checkpoint
+    self._checkpointer.save(
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/checkpointers/checkpointer.py", line 306, in save
+    self._handler.save(tmpdir.get(), args=ckpt_args)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/pytree_checkpoint_handler.py", line 694, in save
+    self._handler_impl.save(directory, args=args)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 734, in save
+    asyncio_utils.run_sync(async_save(directory, *args, **kwargs))
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
+    return _run_sync_via_new_loop(_coro_with_registration())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
+    return loop.run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
+    return await coro
+           ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 732, in async_save
+    f.result()  # Block on result.
+    ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 229, in result
+    f.result(timeout=get_remaining_time(start, timeout))
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 631, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 557, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 502, in result
+    self.join(timeout=timeout)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 499, in join
+    raise self._exception
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 433, in _run_with_signals
+    super().run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 376, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 548, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
+    return _run_sync_via_new_loop(_coro_with_registration())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
+    return loop.run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
+    return await coro
+           ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 986, in _write_metadata_after_commits
+    await asyncio.to_thread(commit_future.result)
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 631, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 557, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 502, in result
+    self.join(timeout=timeout)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 499, in join
+    raise self._exception
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 433, in _run_with_signals
+    super().run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 376, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 548, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
+    return _run_sync_via_new_loop(_coro_with_registration())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
+    return loop.run_until_complete(coro)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
+    return await coro
+           ^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 778, in _serialize_without_dispatcher
+    logical_bytes += await _write_batch(
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 767, in _write_batch
+    b_metadatas = await async_serialize_replica_slices_batch(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 1322, in _async_serialize_replica_slices
+    array_write_spec = ts_utils.build_array_write_spec(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 1256, in build_array_write_spec
+    return ArrayWriteSpec(
+           ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 978, in __init__
+    kvstore_tspec = build_kvstore_tspec(
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 628, in build_kvstore_tspec
+    return _build_ocdbt_kvstore_tspec(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 429, in _build_ocdbt_kvstore_tspec
+    raise ValueError(f'Checkpoint path should be absolute. Got {directory}')
+ValueError: Checkpoint path should be absolute. Got checkpoints/prolog_tic_tac_toe/checkpoint-0.orbax-checkpoint-tmp
+
+============================================================
+[2026-12-14 09:53:52.206] learner exiting
