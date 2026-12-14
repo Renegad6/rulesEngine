@@ -4,9 +4,9 @@ rules engine prolog
 ## Desarrollo en Codespaces
 
 Abre el repositorio en GitHub Codespaces y espera a que se construya el contenedor.
-El contenedor instala SWI-Prolog, Python 3 y OpenSpiel, además de JAX y Flax para
-el entrenamiento AlphaZero. Los paquetes Python quedan en un entorno virtual que
-se activa automáticamente mediante `PATH`.
+El contenedor instala SWI-Prolog, Python 3 y OpenSpiel, además de JAX, Flax,
+Chex, Optax y Orbax Checkpoint para el entrenamiento AlphaZero. Los paquetes
+Python quedan en un entorno virtual que se activa automáticamente mediante `PATH`.
 
 En la terminal, inicia SWI-Prolog con `swipl` y sal con `halt.`. Si cambias la
 configuración o el Dockerfile del contenedor, reconstruye el Codespace desde la

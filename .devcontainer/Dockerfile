@@ -15,4 +15,10 @@ ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="/opt/venv/bin:${PATH}"
 
 RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir open_spiel jax flax
+    && python -m pip install --no-cache-dir \
+        open_spiel \
+        jax \
+        flax \
+        chex \
+        optax \
+        orbax-checkpoint
