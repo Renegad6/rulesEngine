@@ -1,134 +1,76 @@
-[2026-12-14 09:53:31.249] learner started
-[2026-12-14 09:53:32.009] Initializing model
-[2026-12-14 09:53:52.069] Model type: mlp(64, 2)
-[2026-12-14 09:53:52.070] Model size: 14922 variables
-[2026-12-14 09:53:52.204] 
-===================== Exception caught =====================
-Traceback (most recent call last):
-  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/alpha_zero.py", line 170, in _watcher
-    return fn(config=config, logger=logger, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/alpha_zero.py", line 397, in learner
-    save_path = model.save_checkpoint(0)
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/open_spiel/python/algorithms/alpha_zero/model_linen.py", line 502, in save_checkpoint
-    self._checkpointer.save(
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/checkpointers/checkpointer.py", line 306, in save
-    self._handler.save(tmpdir.get(), args=ckpt_args)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/pytree_checkpoint_handler.py", line 694, in save
-    self._handler_impl.save(directory, args=args)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 734, in save
-    asyncio_utils.run_sync(async_save(directory, *args, **kwargs))
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
-    return _run_sync_via_new_loop(_coro_with_registration())
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
-    return loop.run_until_complete(coro)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
-    return await coro
-           ^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 732, in async_save
-    f.result()  # Block on result.
-    ^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 229, in result
-    f.result(timeout=get_remaining_time(start, timeout))
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 631, in result
-    return self._f.result(timeout=timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 557, in result
-    return self._t.result(timeout=timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 502, in result
-    self.join(timeout=timeout)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 499, in join
-    raise self._exception
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 433, in _run_with_signals
-    super().run()
-  File "/usr/lib/python3.12/threading.py", line 1010, in run
-    self._target(*self._args, **self._kwargs)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 376, in _target_setting_result
-    self._result = target()
-                   ^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 548, in <lambda>
-    target=lambda: asyncio_utils.run_sync(coro),
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
-    return _run_sync_via_new_loop(_coro_with_registration())
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
-    return loop.run_until_complete(coro)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
-    return await coro
-           ^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 986, in _write_metadata_after_commits
-    await asyncio.to_thread(commit_future.result)
-  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
-    return await loop.run_in_executor(None, func_call)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 631, in result
-    return self._f.result(timeout=timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 557, in result
-    return self._t.result(timeout=timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 502, in result
-    self.join(timeout=timeout)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 499, in join
-    raise self._exception
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 433, in _run_with_signals
-    super().run()
-  File "/usr/lib/python3.12/threading.py", line 1010, in run
-    self._target(*self._args, **self._kwargs)
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 376, in _target_setting_result
-    self._result = target()
-                   ^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/futures/future.py", line 548, in <lambda>
-    target=lambda: asyncio_utils.run_sync(coro),
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 150, in run_sync
-    return _run_sync_via_new_loop(_coro_with_registration())
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 108, in _run_sync_via_new_loop
-    return loop.run_until_complete(coro)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 136, in _coro_with_registration
-    return await coro
-           ^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 778, in _serialize_without_dispatcher
-    logical_bytes += await _write_batch(
-                     ^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 767, in _write_batch
-    b_metadatas = await async_serialize_replica_slices_batch(
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/jax_array_handlers.py", line 1322, in _async_serialize_replica_slices
-    array_write_spec = ts_utils.build_array_write_spec(
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 1256, in build_array_write_spec
-    return ArrayWriteSpec(
-           ^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 978, in __init__
-    kvstore_tspec = build_kvstore_tspec(
-                    ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 628, in build_kvstore_tspec
-    return _build_ocdbt_kvstore_tspec(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/venv/lib/python3.12/site-packages/orbax/checkpoint/_src/serialization/tensorstore_utils.py", line 429, in _build_ocdbt_kvstore_tspec
-    raise ValueError(f'Checkpoint path should be absolute. Got {directory}')
-ValueError: Checkpoint path should be absolute. Got checkpoints/prolog_tic_tac_toe/checkpoint-0.orbax-checkpoint-tmp
-
-============================================================
-[2026-12-14 09:53:52.206] learner exiting
+[2026-12-17 06:36:41.955] learner started
+[2026-12-17 06:36:42.241] Initializing model
+[2026-12-17 06:36:50.768] Model type: mlp(64, 2)
+[2026-12-17 06:36:50.769] Model size: 14922 variables
+[2026-12-17 06:36:50.997] Initial checkpoint: 0
+[2026-12-17 06:36:51.005] Collecting trajectories
+[2026-12-17 06:37:11.860] Step: 1
+[2026-12-17 06:37:11.861] Collected    66 states from  11 games, 0.8 states/s. 0.8 states/(s*actor), game length: 6.0
+[2026-12-17 06:37:11.861] Buffer size: 66. States seen: 66
+[2026-12-17 06:37:18.825] Losses(total: 2.321, policy: 1.830, value: 0.464, l2: 0.026)
+[2026-12-17 06:37:18.828] Checkpoint saved: -1
+[2026-12-17 06:37:19.057]
+[2026-12-17 06:37:19.057] Collecting trajectories
+[2026-12-17 06:37:36.646] Step: 2
+[2026-12-17 06:37:36.646] Collected    67 states from  11 games, 2.7 states/s. 2.7 states/(s*actor), game length: 6.1
+[2026-12-17 06:37:36.647] Buffer size: 133. States seen: 133
+[2026-12-17 06:37:36.889] Losses(total: 2.297, policy: 1.799, value: 0.472, l2: 0.026)
+[2026-12-17 06:37:36.892] Checkpoint saved: -1
+[2026-12-17 06:37:36.898]
+[2026-12-17 06:37:36.898] Collecting trajectories
+[2026-12-17 06:38:00.624] Step: 3
+[2026-12-17 06:38:00.624] Collected    70 states from  11 games, 2.9 states/s. 2.9 states/(s*actor), game length: 6.4
+[2026-12-17 06:38:00.625] Buffer size: 203. States seen: 203
+[2026-12-17 06:38:00.861] Losses(total: 2.218, policy: 1.762, value: 0.431, l2: 0.026)
+[2026-12-17 06:38:00.864] Checkpoint saved: -1
+[2026-12-17 06:38:00.871]
+[2026-12-17 06:38:00.871] Collecting trajectories
+[2026-12-17 06:38:22.108] Step: 4
+[2026-12-17 06:38:22.109] Collected    67 states from  11 games, 3.1 states/s. 3.1 states/(s*actor), game length: 6.1
+[2026-12-17 06:38:22.109] Buffer size: 256. States seen: 270
+[2026-12-17 06:38:22.443] Losses(total: 2.192, policy: 1.751, value: 0.416, l2: 0.025)
+[2026-12-17 06:38:22.444] Checkpoint saved: -1
+[2026-12-17 06:38:22.451]
+[2026-12-17 06:38:22.453] Collecting trajectories
+[2026-12-17 06:38:43.135] Step: 5
+[2026-12-17 06:38:43.138] Collected    66 states from  11 games, 3.1 states/s. 3.1 states/(s*actor), game length: 6.0
+[2026-12-17 06:38:43.138] Buffer size: 256. States seen: 336
+[2026-12-17 06:38:43.363] Losses(total: 2.188, policy: 1.736, value: 0.427, l2: 0.025)
+[2026-12-17 06:38:43.366] Checkpoint saved: 5
+[2026-12-17 06:38:43.377]
+[2026-12-17 06:38:43.378] Collecting trajectories
+[2026-12-17 06:39:07.975] Step: 6
+[2026-12-17 06:39:07.975] Collected    65 states from   9 games, 2.6 states/s. 2.6 states/(s*actor), game length: 7.2
+[2026-12-17 06:39:07.975] Buffer size: 256. States seen: 401
+[2026-12-17 06:39:08.182] Losses(total: 2.116, policy: 1.692, value: 0.399, l2: 0.025)
+[2026-12-17 06:39:08.183] Checkpoint saved: -1
+[2026-12-17 06:39:08.191]
+[2026-12-17 06:39:08.191] Collecting trajectories
+[2026-12-17 06:39:26.928] Step: 7
+[2026-12-17 06:39:26.930] Collected    65 states from  11 games, 3.4 states/s. 3.4 states/(s*actor), game length: 5.9
+[2026-12-17 06:39:26.930] Buffer size: 256. States seen: 466
+[2026-12-17 06:39:27.234] Losses(total: 2.127, policy: 1.689, value: 0.414, l2: 0.024)
+[2026-12-17 06:39:27.236] Checkpoint saved: -1
+[2026-12-17 06:39:27.241]
+[2026-12-17 06:39:27.241] Collecting trajectories
+[2026-12-17 06:39:47.141] Step: 8
+[2026-12-17 06:39:47.143] Collected    69 states from  12 games, 3.4 states/s. 3.4 states/(s*actor), game length: 5.8
+[2026-12-17 06:39:47.143] Buffer size: 256. States seen: 535
+[2026-12-17 06:39:47.378] Losses(total: 2.163, policy: 1.697, value: 0.442, l2: 0.024)
+[2026-12-17 06:39:47.381] Checkpoint saved: -1
+[2026-12-17 06:39:47.385]
+[2026-12-17 06:39:47.385] Collecting trajectories
+[2026-12-17 06:40:08.155] Step: 9
+[2026-12-17 06:40:08.155] Collected    66 states from  11 games, 3.1 states/s. 3.1 states/(s*actor), game length: 6.0
+[2026-12-17 06:40:08.158] Buffer size: 256. States seen: 601
+[2026-12-17 06:40:08.406] Losses(total: 2.179, policy: 1.685, value: 0.470, l2: 0.024)
+[2026-12-17 06:40:08.406] Checkpoint saved: -1
+[2026-12-17 06:40:08.411]
+[2026-12-17 06:40:08.411] Collecting trajectories
+[2026-12-17 06:40:32.327] Step: 10
+[2026-12-17 06:40:32.330] Collected    64 states from   9 games, 2.6 states/s. 2.6 states/(s*actor), game length: 7.1
+[2026-12-17 06:40:32.331] Buffer size: 256. States seen: 665
+[2026-12-17 06:40:32.549] Losses(total: 2.084, policy: 1.633, value: 0.427, l2: 0.024)
+[2026-12-17 06:40:32.552] Checkpoint saved: 10
+[2026-12-17 06:40:32.559]
+[2026-12-17 06:40:32.586] learner exiting

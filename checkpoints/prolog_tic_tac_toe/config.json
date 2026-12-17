@@ -19,7 +19,7 @@
     3
   ],
   "output_size": 9,
-  "path": "checkpoints/prolog_tic_tac_toe",
+  "path": "/workspaces/rulesEngine/checkpoints/prolog_tic_tac_toe",
   "policy_alpha": 1.0,
   "policy_epsilon": 0.25,
   "quiet": true,

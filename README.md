@@ -5,8 +5,10 @@ rules engine prolog
 
 Abre el repositorio en GitHub Codespaces y espera a que se construya el contenedor.
 El contenedor instala SWI-Prolog, Python 3 y OpenSpiel, además de JAX, Flax,
-Chex, Optax y Orbax Checkpoint para el entrenamiento AlphaZero. Los paquetes
-Python quedan en un entorno virtual que se activa automáticamente mediante `PATH`.
+Chex, Optax y Orbax Checkpoint. El entrenamiento self-play descrito abajo usa
+el motor Prolog del proyecto y JAX/Flax/Optax; no importa ni usa OpenSpiel.
+Los paquetes Python quedan en un entorno virtual que se activa automáticamente
+mediante `PATH`.
 
 En la terminal, inicia SWI-Prolog con `swipl` y sal con `halt.`. Si cambias la
 configuración o el Dockerfile del contenedor, reconstruye el Codespace desde la
@@ -137,7 +139,25 @@ ejecutar las pruebas del cliente:
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-### Integración con OpenSpiel
+### Entrenamiento self-play con el juego Prolog
+
+`examples.train_prolog_self_play` entrena una red neuronal de política/valor
+mediante self-play. Ambos lados usan la misma red; el tablero, las jugadas
+legales y el resultado de cada partida los proporciona el motor Prolog mediante
+`python.GameEngine`. Este entrenamiento no importa ni llama a OpenSpiel.
+
+Desde la raíz del repositorio, ejecuta:
+
+```sh
+python3 -m examples.train_prolog_self_play --steps 10 --games-per-step 16
+```
+
+El modelo y las métricas se guardan en `checkpoints/prolog_self_play`. Se puede
+seleccionar otra ruta con `--path`.
+El módulo anterior `examples.train_openspiel_alpha_zero` se conserva como alias
+compatible y ejecuta este mismo entrenamiento Prolog, sin importar OpenSpiel.
+
+### Integración opcional con OpenSpiel
 
 `python.openspiel_tic_tac_toe` registra el juego `prolog_tic_tac_toe` en
 PySpiel. Cada estado guarda el historial de jugadas y consulta a Prolog para
@@ -148,15 +168,7 @@ través de un proceso SWI-Prolog, esta integración prioriza reutilizar las
 reglas sobre el rendimiento; la búsqueda MCTS y el entrenamiento serán mucho
 más lentos que con el Tic-Tac-Toe nativo de OpenSpiel.
 
-Instala OpenSpiel y las dependencias opcionales de AlphaZero siguiendo la
-[guía oficial de instalación](https://github.com/google-deepmind/open_spiel/blob/master/docs/install.md).
-Después, desde la raíz de este repositorio, entrena el modelo con:
-
-```sh
-python3 -m examples.train_openspiel_alpha_zero --steps 10
-```
-
-El ejemplo guarda los checkpoints en `checkpoints/prolog_tic_tac_toe`. Se puede
-seleccionar otra ruta con `--path`. Para cargar el juego en código propio,
-importa `python.openspiel_tic_tac_toe` antes de llamar
-`pyspiel.load_game("prolog_tic_tac_toe")`; la importación registra el juego.
+Esta integración es independiente del entrenamiento self-play anterior. Para
+cargar el juego en código propio, importa `python.openspiel_tic_tac_toe` antes
+de llamar `pyspiel.load_game("prolog_tic_tac_toe")`; la importación registra el
+juego.

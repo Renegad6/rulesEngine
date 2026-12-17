@@ -1,0 +1,1 @@
+Checkpoint commit was successful to /workspaces/rulesEngine/checkpoints/prolog_tic_tac_toe/checkpoint-0
