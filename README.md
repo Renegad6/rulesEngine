@@ -154,21 +154,21 @@ python3 -m examples.train_prolog_self_play --steps 10 --games-per-step 16
 
 El modelo y las métricas se guardan en `checkpoints/prolog_self_play`. Se puede
 seleccionar otra ruta con `--path`.
-El módulo anterior `examples.train_openspiel_alpha_zero` se conserva como alias
-compatible y ejecuta este mismo entrenamiento Prolog, sin importar OpenSpiel.
 
-### Integración opcional con OpenSpiel
+### Entrenamiento con algoritmos de OpenSpiel
 
-`python.openspiel_tic_tac_toe` registra el juego `prolog_tic_tac_toe` en
-PySpiel. Cada estado guarda el historial de jugadas y consulta a Prolog para
-reconstruir el tablero, las acciones legales y el resultado. Esto permite que
-OpenSpiel clone estados durante su búsqueda sin depender de un único estado
-mutable de Prolog. Como cada transición vuelve a reproducir el historial a
-través de un proceso SWI-Prolog, esta integración prioriza reutilizar las
-reglas sobre el rendimiento; la búsqueda MCTS y el entrenamiento serán mucho
-más lentos que con el Tic-Tac-Toe nativo de OpenSpiel.
+`python.openspiel_tic_tac_toe` registra `prolog_tic_tac_toe` como un juego
+personalizado de PySpiel. El entrenador usa AlphaZero de OpenSpiel (incluida su
+búsqueda MCTS), pero las reglas, las jugadas legales y los resultados siguen
+procediendo del motor Prolog. No carga el Tic-Tac-Toe predefinido de OpenSpiel.
 
-Esta integración es independiente del entrenamiento self-play anterior. Para
-cargar el juego en código propio, importa `python.openspiel_tic_tac_toe` antes
-de llamar `pyspiel.load_game("prolog_tic_tac_toe")`; la importación registra el
-juego.
+Desde la raíz del repositorio, ejecuta:
+
+```sh
+python3 -m examples.train_openspiel_alpha_zero --steps 10
+```
+
+Los checkpoints se guardan en `checkpoints/prolog_openspiel_alpha_zero`; se
+puede elegir otra carpeta con `--path`. Esta opción es independiente del
+entrenador self-play directo anterior. La adaptación repite el historial de
+jugadas en Prolog durante la búsqueda MCTS, por lo que puede ser lenta.

@@ -22,7 +22,7 @@ class OpenSpielTicTacToeTests(unittest.TestCase):
         self.assertEqual(state.legal_actions(), list(range(1, 9)))
         self.assertEqual(clone.legal_actions(), list(range(2, 9)))
 
-        pyspiel.random_sim_test(game, num_sims=10, serialize=False)
+        pyspiel.random_sim_test(game, num_sims=10, serialize=False, verbose=False)
 
 
 if __name__ == "__main__":
