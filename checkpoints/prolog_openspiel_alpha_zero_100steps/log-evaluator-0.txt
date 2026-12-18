@@ -1,0 +1,192 @@
+[2026-12-18 18:39:21.139] evaluator-0 started
+[2026-12-18 18:39:21.315] Initializing model
+[2026-12-18 18:39:28.115] Initializing bots
+[2026-12-18 18:39:28.115] Inference cache: CacheInfo(hits=0, misses=0, size=0, max_size=65536)
+[2026-12-18 18:39:28.116] Loading checkpoint 0
+[2026-12-18 18:39:34.486] Game 0: Returns: 1.0 -1.0; Actions: play(1,1) play(0,1) play(0,2) play(2,0) play(2,2) play(1,0) play(0,0)
+[2026-12-18 18:39:34.647] AZ: 1.0,      MCTS: -1.0,      AZ avg/1: 0.100
+[2026-12-18 18:39:38.931] Game 1: Returns: 1.0 -1.0; Actions: play(0,1) play(1,1) play(0,0) play(2,0) play(0,2)
+[2026-12-18 18:39:38.933] AZ: -1.0,      MCTS: 1.0,      AZ avg/2: 0.000
+[2026-12-18 18:39:55.710] Game 2: Returns: 0.0 0.0; Actions: play(1,1) play(2,2) play(0,2) play(2,0) play(2,1) play(0,1) play(0,0) play(1,2) play(1,0)
+[2026-12-18 18:39:55.711] AZ: 0.0,      MCTS: 0.0,      AZ avg/3: 0.000
+[2026-12-18 18:39:55.711] Inference cache: CacheInfo(hits=49, misses=52, size=52, max_size=65536)
+[2026-12-18 18:39:55.712] Loading checkpoint -1
+[2026-12-18 18:40:15.686] Game 3: Returns: 1.0 -1.0; Actions: play(1,1) play(2,0) play(0,2) play(0,0) play(1,0) play(1,2) play(0,1) play(2,2) play(2,1)
+[2026-12-18 18:40:15.821] AZ: -1.0,      MCTS: 1.0,      AZ avg/4: -0.100
+[2026-12-18 18:40:15.821] Inference cache: CacheInfo(hits=14, misses=24, size=24, max_size=65536)
+[2026-12-18 18:40:15.821] Loading checkpoint -1
+[2026-12-18 18:40:21.428] Game 4: Returns: -1.0 1.0; Actions: play(2,0) play(2,2) play(1,1) play(0,2) play(0,0) play(1,2)
+[2026-12-18 18:40:21.564] AZ: -1.0,      MCTS: 1.0,      AZ avg/5: -0.200
+[2026-12-18 18:40:25.970] Game 5: Returns: 1.0 -1.0; Actions: play(1,2) play(2,0) play(0,2) play(1,1) play(2,2)
+[2026-12-18 18:40:25.972] AZ: -1.0,      MCTS: 1.0,      AZ avg/6: -0.300
+[2026-12-18 18:40:36.677] Game 6: Returns: -1.0 1.0; Actions: play(2,0) play(0,1) play(1,1) play(0,2) play(2,2) play(0,0)
+[2026-12-18 18:40:36.677] AZ: -1.0,      MCTS: 1.0,      AZ avg/7: -0.400
+[2026-12-18 18:40:36.678] Inference cache: CacheInfo(hits=41, misses=40, size=40, max_size=65536)
+[2026-12-18 18:40:36.678] Loading checkpoint -1
+[2026-12-18 18:40:53.405] Game 7: Returns: 1.0 -1.0; Actions: play(2,1) play(2,0) play(0,0) play(1,1) play(0,2) play(1,2) play(0,1)
+[2026-12-18 18:40:53.561] AZ: -1.0,      MCTS: 1.0,      AZ avg/8: -0.500
+[2026-12-18 18:40:57.834] Game 8: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(0,1) play(0,2) play(2,1)
+[2026-12-18 18:40:57.835] AZ: -1.0,      MCTS: 1.0,      AZ avg/9: -0.600
+[2026-12-18 18:40:57.835] Inference cache: CacheInfo(hits=28, misses=38, size=38, max_size=65536)
+[2026-12-18 18:40:57.835] Loading checkpoint -1
+[2026-12-18 18:41:03.919] Game 9: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,1) play(2,2) play(1,2) play(0,0)
+[2026-12-18 18:41:04.050] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.500
+[2026-12-18 18:41:12.586] Game 10: Returns: -1.0 1.0; Actions: play(1,1) play(0,0) play(2,0) play(0,2) play(2,2) play(0,1)
+[2026-12-18 18:41:12.587] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.700
+[2026-12-18 18:41:29.755] Game 11: Returns: 0.0 0.0; Actions: play(2,2) play(2,0) play(1,0) play(1,1) play(0,2) play(1,2) play(0,1) play(0,0) play(2,1)
+[2026-12-18 18:41:29.756] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: -0.600
+[2026-12-18 18:41:29.756] Inference cache: CacheInfo(hits=43, misses=50, size=50, max_size=65536)
+[2026-12-18 18:41:29.756] Loading checkpoint 5
+[2026-12-18 18:41:33.844] Game 12: Returns: -1.0 1.0; Actions: play(1,1) play(2,2) play(2,0) play(0,2) play(0,0) play(1,2)
+[2026-12-18 18:41:33.964] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.700
+[2026-12-18 18:41:37.940] Game 13: Returns: 1.0 -1.0; Actions: play(0,2) play(1,1) play(2,2) play(2,0) play(1,2)
+[2026-12-18 18:41:37.941] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.700
+[2026-12-18 18:41:47.746] Game 14: Returns: -1.0 1.0; Actions: play(1,1) play(0,2) play(2,0) play(2,2) play(0,0) play(1,2)
+[2026-12-18 18:41:47.749] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.700
+[2026-12-18 18:41:47.750] Inference cache: CacheInfo(hits=52, misses=35, size=35, max_size=65536)
+[2026-12-18 18:41:47.750] Loading checkpoint -1
+[2026-12-18 18:41:58.401] Game 15: Returns: 1.0 -1.0; Actions: play(2,2) play(2,0) play(0,2) play(1,1) play(1,2)
+[2026-12-18 18:41:58.510] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.700
+[2026-12-18 18:42:01.889] Game 16: Returns: 1.0 -1.0; Actions: play(1,1) play(2,2) play(2,0) play(1,2) play(0,2)
+[2026-12-18 18:42:01.889] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.500
+[2026-12-18 18:42:09.441] Game 17: Returns: 0.0 0.0; Actions: play(1,0) play(1,1) play(0,1) play(2,0) play(2,2) play(0,0) play(0,2) play(1,2) play(2,1)
+[2026-12-18 18:42:09.442] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: -0.400
+[2026-12-18 18:42:09.442] Inference cache: CacheInfo(hits=42, misses=50, size=50, max_size=65536)
+[2026-12-18 18:42:09.442] Loading checkpoint -1
+[2026-12-18 18:42:19.314] Game 18: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(1,2) play(0,0) play(1,0)
+[2026-12-18 18:42:19.472] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.400
+[2026-12-18 18:42:29.493] Game 19: Returns: 1.0 -1.0; Actions: play(0,0) play(1,1) play(0,1) play(2,2) play(0,2)
+[2026-12-18 18:42:29.494] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.600
+[2026-12-18 18:42:33.274] Game 20: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(1,2) play(0,0) play(1,0)
+[2026-12-18 18:42:33.275] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.600
+[2026-12-18 18:42:40.694] Game 21: Returns: 0.0 0.0; Actions: play(2,1) play(1,1) play(0,0) play(2,0) play(1,2) play(2,2) play(0,2) play(0,1) play(1,0)
+[2026-12-18 18:42:40.695] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: -0.600
+[2026-12-18 18:42:40.695] Inference cache: CacheInfo(hits=76, misses=57, size=57, max_size=65536)
+[2026-12-18 18:42:40.695] Loading checkpoint -1
+[2026-12-18 18:42:53.842] Game 22: Returns: 1.0 -1.0; Actions: play(2,0) play(1,2) play(1,1) play(0,2) play(2,2) play(0,1) play(0,0)
+[2026-12-18 18:42:54.231] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.400
+[2026-12-18 18:43:04.134] Game 23: Returns: 1.0 -1.0; Actions: play(0,0) play(1,1) play(0,2) play(2,0) play(0,1)
+[2026-12-18 18:43:04.136] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.400
+[2026-12-18 18:43:04.137] Inference cache: CacheInfo(hits=24, misses=37, size=37, max_size=65536)
+[2026-12-18 18:43:04.137] Loading checkpoint -1
+[2026-12-18 18:43:09.063] Game 24: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(2,1) play(0,2) play(0,1)
+[2026-12-18 18:43:09.189] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.400
+[2026-12-18 18:43:15.927] Game 25: Returns: -1.0 1.0; Actions: play(1,0) play(1,1) play(2,1) play(2,0) play(0,1) play(2,2) play(0,2) play(0,0)
+[2026-12-18 18:43:15.928] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.200
+[2026-12-18 18:43:26.815] Game 26: Returns: 1.0 -1.0; Actions: play(2,0) play(1,2) play(1,1) play(0,2) play(2,2) play(1,0) play(0,0)
+[2026-12-18 18:43:26.816] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.200
+[2026-12-18 18:43:35.789] Game 27: Returns: 1.0 -1.0; Actions: play(1,2) play(2,0) play(1,1) play(0,0) play(1,0)
+[2026-12-18 18:43:35.790] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.300
+[2026-12-18 18:43:35.790] Inference cache: CacheInfo(hits=61, misses=64, size=64, max_size=65536)
+[2026-12-18 18:43:35.790] Loading checkpoint 10
+[2026-12-18 18:43:40.809] Game 28: Returns: 1.0 -1.0; Actions: play(2,0) play(2,2) play(1,1) play(1,0) play(0,2)
+[2026-12-18 18:43:40.950] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.100
+[2026-12-18 18:43:47.376] Game 29: Returns: -1.0 1.0; Actions: play(1,2) play(2,0) play(0,2) play(2,2) play(0,0) play(2,1)
+[2026-12-18 18:43:47.377] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:44:02.217] Game 30: Returns: 0.0 0.0; Actions: play(2,0) play(0,2) play(2,2) play(2,1) play(1,1) play(0,0) play(0,1) play(1,0) play(1,2)
+[2026-12-18 18:44:02.218] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: 0.200
+[2026-12-18 18:44:02.218] Inference cache: CacheInfo(hits=57, misses=48, size=48, max_size=65536)
+[2026-12-18 18:44:02.218] Loading checkpoint -1
+[2026-12-18 18:44:13.180] Game 31: Returns: 1.0 -1.0; Actions: play(0,0) play(2,0) play(0,2) play(2,2) play(0,1)
+[2026-12-18 18:44:13.351] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: 0.100
+[2026-12-18 18:44:17.592] Game 32: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(0,1) play(0,2) play(2,1)
+[2026-12-18 18:44:17.592] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:44:25.023] Game 33: Returns: -1.0 1.0; Actions: play(0,1) play(2,0) play(2,1) play(1,1) play(0,2) play(0,0) play(1,0) play(2,2)
+[2026-12-18 18:44:25.024] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:44:25.024] Inference cache: CacheInfo(hits=36, misses=52, size=52, max_size=65536)
+[2026-12-18 18:44:25.024] Loading checkpoint -1
+[2026-12-18 18:44:35.364] Game 34: Returns: -1.0 1.0; Actions: play(2,0) play(0,0) play(1,1) play(0,2) play(2,2) play(0,1)
+[2026-12-18 18:44:35.574] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: 0.100
+[2026-12-18 18:44:50.412] Game 35: Returns: -1.0 1.0; Actions: play(0,1) play(2,0) play(1,0) play(2,2) play(2,1) play(1,1) play(0,2) play(0,0)
+[2026-12-18 18:44:50.413] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:44:50.413] Inference cache: CacheInfo(hits=27, misses=41, size=41, max_size=65536)
+[2026-12-18 18:44:50.413] Loading checkpoint -1
+[2026-12-18 18:44:55.551] Game 36: Returns: -1.0 1.0; Actions: play(2,0) play(0,2) play(2,2) play(0,1) play(1,1) play(0,0)
+[2026-12-18 18:44:55.690] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:45:01.368] Game 37: Returns: -1.0 1.0; Actions: play(1,1) play(2,0) play(0,2) play(2,2) play(1,0) play(2,1)
+[2026-12-18 18:45:01.369] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:45:11.372] Game 38: Returns: 1.0 -1.0; Actions: play(2,0) play(2,2) play(0,2) play(1,1) play(0,0) play(0,1) play(1,0)
+[2026-12-18 18:45:11.372] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:45:11.373] Inference cache: CacheInfo(hits=55, misses=47, size=47, max_size=65536)
+[2026-12-18 18:45:11.373] Loading checkpoint -1
+[2026-12-18 18:45:22.408] Game 39: Returns: 1.0 -1.0; Actions: play(2,0) play(2,2) play(0,0) play(0,2) play(1,0)
+[2026-12-18 18:45:22.542] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:45:26.740] Game 40: Returns: -1.0 1.0; Actions: play(2,0) play(1,2) play(2,2) play(1,1) play(0,0) play(1,0)
+[2026-12-18 18:45:26.741] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.200
+[2026-12-18 18:45:32.050] Game 41: Returns: -1.0 1.0; Actions: play(1,2) play(2,0) play(0,0) play(2,2) play(0,1) play(2,1)
+[2026-12-18 18:45:32.051] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.000
+[2026-12-18 18:45:32.052] Inference cache: CacheInfo(hits=36, misses=47, size=47, max_size=65536)
+[2026-12-18 18:45:32.052] Loading checkpoint 15
+[2026-12-18 18:45:47.719] Game 42: Returns: 0.0 0.0; Actions: play(2,0) play(0,0) play(2,2) play(2,1) play(1,1) play(0,2) play(0,1) play(1,2) play(1,0)
+[2026-12-18 18:45:47.855] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: 0.100
+[2026-12-18 18:45:59.079] Game 43: Returns: 1.0 -1.0; Actions: play(2,0) play(2,2) play(0,0) play(0,2) play(1,0)
+[2026-12-18 18:45:59.080] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:45:59.081] Inference cache: CacheInfo(hits=37, misses=29, size=29, max_size=65536)
+[2026-12-18 18:45:59.081] Loading checkpoint -1
+[2026-12-18 18:46:05.008] Game 44: Returns: 1.0 -1.0; Actions: play(2,0) play(0,2) play(2,2) play(0,1) play(0,0) play(1,0) play(1,1)
+[2026-12-18 18:46:05.148] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:46:08.604] Game 45: Returns: 1.0 -1.0; Actions: play(1,2) play(2,0) play(2,2) play(0,0) play(0,2)
+[2026-12-18 18:46:08.604] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:46:18.355] Game 46: Returns: 1.0 -1.0; Actions: play(2,0) play(0,1) play(2,2) play(2,1) play(1,1) play(0,0) play(0,2)
+[2026-12-18 18:46:18.356] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:46:27.753] Game 47: Returns: 1.0 -1.0; Actions: play(0,1) play(2,0) play(0,2) play(2,2) play(0,0)
+[2026-12-18 18:46:27.754] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:46:27.754] Inference cache: CacheInfo(hits=52, misses=56, size=56, max_size=65536)
+[2026-12-18 18:46:27.754] Loading checkpoint -1
+[2026-12-18 18:46:33.521] Game 48: Returns: 1.0 -1.0; Actions: play(2,0) play(0,1) play(2,2) play(2,1) play(1,1) play(0,0) play(0,2)
+[2026-12-18 18:46:33.651] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.100
+[2026-12-18 18:46:41.148] Game 49: Returns: 0.0 0.0; Actions: play(1,2) play(2,0) play(0,2) play(2,2) play(2,1) play(1,1) play(0,0) play(0,1) play(1,0)
+[2026-12-18 18:46:41.148] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: 0.000
+[2026-12-18 18:46:54.954] Game 50: Returns: 0.0 0.0; Actions: play(2,0) play(0,2) play(2,2) play(2,1) play(1,1) play(0,0) play(0,1) play(1,0) play(1,2)
+[2026-12-18 18:46:54.955] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: 0.100
+[2026-12-18 18:46:54.955] Inference cache: CacheInfo(hits=57, misses=58, size=58, max_size=65536)
+[2026-12-18 18:46:54.955] Loading checkpoint -1
+[2026-12-18 18:47:05.354] Game 51: Returns: 1.0 -1.0; Actions: play(0,0) play(2,0) play(0,1) play(2,2) play(0,2)
+[2026-12-18 18:47:05.483] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:47:05.483] Inference cache: CacheInfo(hits=8, misses=14, size=14, max_size=65536)
+[2026-12-18 18:47:05.483] Loading checkpoint -1
+[2026-12-18 18:47:09.895] Game 52: Returns: 1.0 -1.0; Actions: play(2,0) play(2,2) play(0,2) play(1,0) play(1,1)
+[2026-12-18 18:47:10.055] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.000
+[2026-12-18 18:47:13.736] Game 53: Returns: 1.0 -1.0; Actions: play(2,2) play(2,0) play(0,0) play(2,1) play(1,1)
+[2026-12-18 18:47:13.739] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: 0.000
+[2026-12-18 18:47:24.144] Game 54: Returns: 1.0 -1.0; Actions: play(2,0) play(0,2) play(2,2) play(2,1) play(0,0) play(1,2) play(1,1)
+[2026-12-18 18:47:24.145] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.000
+[2026-12-18 18:47:33.023] Game 55: Returns: 1.0 -1.0; Actions: play(0,1) play(2,0) play(0,2) play(2,2) play(0,0)
+[2026-12-18 18:47:33.024] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: 0.000
+[2026-12-18 18:47:33.025] Inference cache: CacheInfo(hits=45, misses=62, size=62, max_size=65536)
+[2026-12-18 18:47:33.025] Loading checkpoint 20
+[2026-12-18 18:47:41.243] Game 56: Returns: 0.0 0.0; Actions: play(2,0) play(2,1) play(2,2) play(0,2) play(0,0) play(1,1) play(0,1) play(1,0) play(1,2)
+[2026-12-18 18:47:41.376] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: -0.100
+[2026-12-18 18:47:46.387] Game 57: Returns: -1.0 1.0; Actions: play(1,0) play(2,0) play(0,1) play(2,2) play(1,1) play(2,1)
+[2026-12-18 18:47:46.389] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: 0.100
+[2026-12-18 18:47:54.911] Game 58: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(2,1) play(0,0) play(0,1)
+[2026-12-18 18:47:54.912] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.100
+[2026-12-18 18:47:54.912] Inference cache: CacheInfo(hits=47, misses=50, size=50, max_size=65536)
+[2026-12-18 18:47:54.912] Loading checkpoint -1
+[2026-12-18 18:48:09.775] Game 59: Returns: 1.0 -1.0; Actions: play(1,0) play(2,0) play(2,2) play(0,0) play(0,2) play(2,1) play(1,2)
+[2026-12-18 18:48:09.890] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.200
+[2026-12-18 18:48:14.196] Game 60: Returns: -1.0 1.0; Actions: play(2,0) play(1,0) play(2,2) play(1,1) play(0,0) play(1,2)
+[2026-12-18 18:48:14.198] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.300
+[2026-12-18 18:48:14.198] Inference cache: CacheInfo(hits=21, misses=37, size=37, max_size=65536)
+[2026-12-18 18:48:14.198] Loading checkpoint -1
+[2026-12-18 18:48:19.635] Game 61: Returns: 1.0 -1.0; Actions: play(2,1) play(2,0) play(0,1) play(2,2) play(1,1)
+[2026-12-18 18:48:19.750] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.300
+[2026-12-18 18:48:28.482] Game 62: Returns: -1.0 1.0; Actions: play(2,0) play(1,1) play(2,2) play(2,1) play(0,0) play(0,1)
+[2026-12-18 18:48:28.483] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.500
+[2026-12-18 18:48:37.828] Game 63: Returns: 1.0 -1.0; Actions: play(0,2) play(2,0) play(2,2) play(2,1) play(1,2)
+[2026-12-18 18:48:37.828] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.500
+[2026-12-18 18:48:37.828] Inference cache: CacheInfo(hits=26, misses=46, size=46, max_size=65536)
+[2026-12-18 18:48:37.831] Loading checkpoint -1
+[2026-12-18 18:48:42.998] Game 64: Returns: 1.0 -1.0; Actions: play(2,0) play(0,2) play(2,2) play(0,1) play(0,0) play(1,0) play(1,1)
+[2026-12-18 18:48:43.118] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.500
+[2026-12-18 18:48:49.954] Game 65: Returns: 0.0 0.0; Actions: play(1,1) play(2,0) play(0,0) play(2,2) play(2,1) play(0,1) play(1,0) play(1,2) play(0,2)
+[2026-12-18 18:48:49.955] AZ: 0.0,      MCTS: 0.0,      AZ avg/10: -0.400
+[2026-12-18 18:49:00.534] Game 66: Returns: 1.0 -1.0; Actions: play(2,0) play(1,2) play(2,2) play(0,2) play(0,0) play(1,0) play(1,1)
+[2026-12-18 18:49:00.535] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.300
+[2026-12-18 18:49:00.535] Inference cache: CacheInfo(hits=51, misses=53, size=53, max_size=65536)
+[2026-12-18 18:49:00.536] Loading checkpoint -1
+[2026-12-18 18:49:09.892] Game 67: Returns: 1.0 -1.0; Actions: play(1,1) play(2,0) play(0,1) play(0,0) play(2,1)
+[2026-12-18 18:49:10.037] AZ: -1.0,      MCTS: 1.0,      AZ avg/10: -0.500
+[2026-12-18 18:49:15.456] Game 68: Returns: 1.0 -1.0; Actions: play(2,0) play(1,1) play(2,2) play(0,2) play(0,0) play(2,1) play(1,0)
+[2026-12-18 18:49:15.457] AZ: 1.0,      MCTS: -1.0,      AZ avg/10: -0.300
+[2026-12-18 18:49:15.458] evaluator-0 exiting

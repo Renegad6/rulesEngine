@@ -1,0 +1,181 @@
+[2026-12-18 18:39:18.270] learner started
+[2026-12-18 18:39:18.513] Initializing model
+[2026-12-18 18:39:26.666] Model type: mlp(64, 2)
+[2026-12-18 18:39:26.667] Model size: 14922 variables
+[2026-12-18 18:39:26.866] Initial checkpoint: 0
+[2026-12-18 18:39:26.872] Collecting trajectories
+[2026-12-18 18:39:49.291] Step: 1
+[2026-12-18 18:39:49.293] Collected    65 states from  10 games, 0.8 states/s. 0.8 states/(s*actor), game length: 6.5
+[2026-12-18 18:39:49.293] Buffer size: 65. States seen: 65
+[2026-12-18 18:39:53.532] Losses(total: 1.865, policy: 1.430, value: 0.410, l2: 0.025)
+[2026-12-18 18:39:53.534] Checkpoint saved: -1
+[2026-12-18 18:39:53.851]
+[2026-12-18 18:39:53.851] Collecting trajectories
+[2026-12-18 18:40:14.316] Step: 2
+[2026-12-18 18:40:14.316] Collected    64 states from  10 games, 2.6 states/s. 2.6 states/(s*actor), game length: 6.4
+[2026-12-18 18:40:14.318] Buffer size: 129. States seen: 129
+[2026-12-18 18:40:14.551] Losses(total: 1.639, policy: 1.216, value: 0.399, l2: 0.025)
+[2026-12-18 18:40:14.551] Checkpoint saved: -1
+[2026-12-18 18:40:14.556]
+[2026-12-18 18:40:14.557] Collecting trajectories
+[2026-12-18 18:40:35.631] Step: 3
+[2026-12-18 18:40:35.631] Collected    68 states from  12 games, 3.2 states/s. 3.2 states/(s*actor), game length: 5.7
+[2026-12-18 18:40:35.631] Buffer size: 197. States seen: 197
+[2026-12-18 18:40:35.838] Losses(total: 1.848, policy: 1.318, value: 0.505, l2: 0.025)
+[2026-12-18 18:40:35.841] Checkpoint saved: -1
+[2026-12-18 18:40:35.844]
+[2026-12-18 18:40:35.846] Collecting trajectories
+[2026-12-18 18:40:56.962] Step: 4
+[2026-12-18 18:40:56.962] Collected    68 states from  11 games, 3.2 states/s. 3.2 states/(s*actor), game length: 6.2
+[2026-12-18 18:40:56.962] Buffer size: 256. States seen: 265
+[2026-12-18 18:40:57.174] Losses(total: 1.772, policy: 1.265, value: 0.483, l2: 0.025)
+[2026-12-18 18:40:57.175] Checkpoint saved: -1
+[2026-12-18 18:40:57.179]
+[2026-12-18 18:40:57.179] Collecting trajectories
+[2026-12-18 18:41:17.147] Step: 5
+[2026-12-18 18:41:17.149] Collected    64 states from  10 games, 3.2 states/s. 3.2 states/(s*actor), game length: 6.4
+[2026-12-18 18:41:17.149] Buffer size: 256. States seen: 329
+[2026-12-18 18:41:17.418] Losses(total: 1.756, policy: 1.291, value: 0.441, l2: 0.025)
+[2026-12-18 18:41:17.420] Checkpoint saved: 5
+[2026-12-18 18:41:17.427]
+[2026-12-18 18:41:17.428] Collecting trajectories
+[2026-12-18 18:41:42.115] Step: 6
+[2026-12-18 18:41:42.119] Collected    70 states from  10 games, 2.8 states/s. 2.8 states/(s*actor), game length: 7.0
+[2026-12-18 18:41:42.124] Buffer size: 256. States seen: 399
+[2026-12-18 18:41:42.417] Losses(total: 1.785, policy: 1.346, value: 0.415, l2: 0.025)
+[2026-12-18 18:41:42.420] Checkpoint saved: -1
+[2026-12-18 18:41:42.425]
+[2026-12-18 18:41:42.426] Collecting trajectories
+[2026-12-18 18:42:08.587] Step: 7
+[2026-12-18 18:42:08.589] Collected    67 states from   9 games, 2.5 states/s. 2.5 states/(s*actor), game length: 7.4
+[2026-12-18 18:42:08.589] Buffer size: 256. States seen: 466
+[2026-12-18 18:42:08.797] Losses(total: 1.431, policy: 1.097, value: 0.309, l2: 0.025)
+[2026-12-18 18:42:08.798] Checkpoint saved: -1
+[2026-12-18 18:42:08.802]
+[2026-12-18 18:42:08.803] Collecting trajectories
+[2026-12-18 18:42:33.966] Step: 8
+[2026-12-18 18:42:33.967] Collected    65 states from   9 games, 2.6 states/s. 2.6 states/(s*actor), game length: 7.2
+[2026-12-18 18:42:33.967] Buffer size: 256. States seen: 531
+[2026-12-18 18:42:34.200] Losses(total: 1.397, policy: 1.103, value: 0.270, l2: 0.025)
+[2026-12-18 18:42:34.202] Checkpoint saved: -1
+[2026-12-18 18:42:34.206]
+[2026-12-18 18:42:34.206] Collecting trajectories
+[2026-12-18 18:43:02.638] Step: 9
+[2026-12-18 18:43:02.642] Collected    69 states from  10 games, 2.4 states/s. 2.4 states/(s*actor), game length: 6.9
+[2026-12-18 18:43:02.642] Buffer size: 256. States seen: 600
+[2026-12-18 18:43:02.826] Losses(total: 1.297, policy: 1.043, value: 0.229, l2: 0.025)
+[2026-12-18 18:43:02.828] Checkpoint saved: -1
+[2026-12-18 18:43:02.831]
+[2026-12-18 18:43:02.831] Collecting trajectories
+[2026-12-18 18:43:32.258] Step: 10
+[2026-12-18 18:43:32.261] Collected    70 states from   9 games, 2.4 states/s. 2.4 states/(s*actor), game length: 7.8
+[2026-12-18 18:43:32.261] Buffer size: 256. States seen: 670
+[2026-12-18 18:43:32.484] Losses(total: 1.154, policy: 0.934, value: 0.196, l2: 0.025)
+[2026-12-18 18:43:32.486] Checkpoint saved: 10
+[2026-12-18 18:43:32.494]
+[2026-12-18 18:43:32.494] Collecting trajectories
+[2026-12-18 18:43:54.273] Step: 11
+[2026-12-18 18:43:54.273] Collected    64 states from  10 games, 2.9 states/s. 2.9 states/(s*actor), game length: 6.4
+[2026-12-18 18:43:54.273] Buffer size: 256. States seen: 734
+[2026-12-18 18:43:54.476] Losses(total: 1.160, policy: 0.930, value: 0.205, l2: 0.025)
+[2026-12-18 18:43:54.479] Checkpoint saved: -1
+[2026-12-18 18:43:54.487]
+[2026-12-18 18:43:54.487] Collecting trajectories
+[2026-12-18 18:44:17.874] Step: 12
+[2026-12-18 18:44:17.874] Collected    67 states from  10 games, 2.8 states/s. 2.8 states/(s*actor), game length: 6.7
+[2026-12-18 18:44:17.874] Buffer size: 256. States seen: 801
+[2026-12-18 18:44:18.079] Losses(total: 1.175, policy: 0.920, value: 0.230, l2: 0.025)
+[2026-12-18 18:44:18.079] Checkpoint saved: -1
+[2026-12-18 18:44:18.085]
+[2026-12-18 18:44:18.085] Collecting trajectories
+[2026-12-18 18:44:41.249] Step: 13
+[2026-12-18 18:44:41.253] Collected    66 states from   9 games, 2.8 states/s. 2.8 states/(s*actor), game length: 7.3
+[2026-12-18 18:44:41.253] Buffer size: 256. States seen: 867
+[2026-12-18 18:44:41.504] Losses(total: 1.188, policy: 0.906, value: 0.257, l2: 0.025)
+[2026-12-18 18:44:41.504] Checkpoint saved: -1
+[2026-12-18 18:44:41.512]
+[2026-12-18 18:44:41.512] Collecting trajectories
+[2026-12-18 18:45:06.454] Step: 14
+[2026-12-18 18:45:06.454] Collected    65 states from   9 games, 2.6 states/s. 2.6 states/(s*actor), game length: 7.2
+[2026-12-18 18:45:06.454] Buffer size: 256. States seen: 932
+[2026-12-18 18:45:06.664] Losses(total: 1.233, policy: 0.930, value: 0.278, l2: 0.025)
+[2026-12-18 18:45:06.666] Checkpoint saved: -1
+[2026-12-18 18:45:06.671]
+[2026-12-18 18:45:06.673] Collecting trajectories
+[2026-12-18 18:45:29.885] Step: 15
+[2026-12-18 18:45:29.885] Collected    64 states from   9 games, 2.7 states/s. 2.7 states/(s*actor), game length: 7.1
+[2026-12-18 18:45:29.885] Buffer size: 256. States seen: 996
+[2026-12-18 18:45:30.110] Losses(total: 1.145, policy: 0.917, value: 0.203, l2: 0.025)
+[2026-12-18 18:45:30.110] Checkpoint saved: 15
+[2026-12-18 18:45:30.117]
+[2026-12-18 18:45:30.118] Collecting trajectories
+[2026-12-18 18:45:56.778] Step: 16
+[2026-12-18 18:45:56.780] Collected    69 states from  10 games, 2.6 states/s. 2.6 states/(s*actor), game length: 6.9
+[2026-12-18 18:45:56.784] Buffer size: 256. States seen: 1065
+[2026-12-18 18:45:57.182] Losses(total: 1.162, policy: 0.954, value: 0.184, l2: 0.025)
+[2026-12-18 18:45:57.182] Checkpoint saved: -1
+[2026-12-18 18:45:57.188]
+[2026-12-18 18:45:57.188] Collecting trajectories
+[2026-12-18 18:46:18.491] Step: 17
+[2026-12-18 18:46:18.493] Collected    65 states from  10 games, 3.0 states/s. 3.0 states/(s*actor), game length: 6.5
+[2026-12-18 18:46:18.493] Buffer size: 256. States seen: 1130
+[2026-12-18 18:46:18.722] Losses(total: 1.294, policy: 0.999, value: 0.270, l2: 0.025)
+[2026-12-18 18:46:18.725] Checkpoint saved: -1
+[2026-12-18 18:46:18.731]
+[2026-12-18 18:46:18.731] Collecting trajectories
+[2026-12-18 18:46:42.740] Step: 18
+[2026-12-18 18:46:42.742] Collected    65 states from   9 games, 2.7 states/s. 2.7 states/(s*actor), game length: 7.2
+[2026-12-18 18:46:42.742] Buffer size: 256. States seen: 1195
+[2026-12-18 18:46:42.975] Losses(total: 1.303, policy: 1.000, value: 0.278, l2: 0.025)
+[2026-12-18 18:46:42.979] Checkpoint saved: -1
+[2026-12-18 18:46:42.983]
+[2026-12-18 18:46:42.988] Collecting trajectories
+[2026-12-18 18:47:02.722] Step: 19
+[2026-12-18 18:47:02.722] Collected    64 states from  10 games, 3.2 states/s. 3.2 states/(s*actor), game length: 6.4
+[2026-12-18 18:47:02.722] Buffer size: 256. States seen: 1259
+[2026-12-18 18:47:02.933] Losses(total: 1.340, policy: 1.032, value: 0.283, l2: 0.025)
+[2026-12-18 18:47:02.935] Checkpoint saved: -1
+[2026-12-18 18:47:02.938]
+[2026-12-18 18:47:02.939] Collecting trajectories
+[2026-12-18 18:47:26.596] Step: 20
+[2026-12-18 18:47:26.598] Collected    65 states from   9 games, 2.7 states/s. 2.7 states/(s*actor), game length: 7.2
+[2026-12-18 18:47:26.598] Buffer size: 256. States seen: 1324
+[2026-12-18 18:47:26.824] Losses(total: 1.309, policy: 1.008, value: 0.277, l2: 0.025)
+[2026-12-18 18:47:26.825] Checkpoint saved: 20
+[2026-12-18 18:47:26.833]
+[2026-12-18 18:47:26.833] Collecting trajectories
+[2026-12-18 18:47:51.073] Step: 21
+[2026-12-18 18:47:51.074] Collected    67 states from   9 games, 2.7 states/s. 2.7 states/(s*actor), game length: 7.4
+[2026-12-18 18:47:51.074] Buffer size: 256. States seen: 1391
+[2026-12-18 18:47:51.306] Losses(total: 1.244, policy: 1.031, value: 0.189, l2: 0.025)
+[2026-12-18 18:47:51.308] Checkpoint saved: -1
+[2026-12-18 18:47:51.312]
+[2026-12-18 18:47:51.312] Collecting trajectories
+[2026-12-18 18:48:11.131] Step: 22
+[2026-12-18 18:48:11.135] Collected    70 states from  11 games, 3.5 states/s. 3.5 states/(s*actor), game length: 6.4
+[2026-12-18 18:48:11.135] Buffer size: 256. States seen: 1461
+[2026-12-18 18:48:11.453] Losses(total: 1.102, policy: 0.915, value: 0.162, l2: 0.025)
+[2026-12-18 18:48:11.453] Checkpoint saved: -1
+[2026-12-18 18:48:11.460]
+[2026-12-18 18:48:11.464] Collecting trajectories
+[2026-12-18 18:48:31.706] Step: 23
+[2026-12-18 18:48:31.706] Collected    68 states from  10 games, 3.3 states/s. 3.3 states/(s*actor), game length: 6.8
+[2026-12-18 18:48:31.706] Buffer size: 256. States seen: 1529
+[2026-12-18 18:48:31.974] Losses(total: 1.083, policy: 0.892, value: 0.166, l2: 0.025)
+[2026-12-18 18:48:31.977] Checkpoint saved: -1
+[2026-12-18 18:48:31.983]
+[2026-12-18 18:48:31.985] Collecting trajectories
+[2026-12-18 18:48:53.522] Step: 24
+[2026-12-18 18:48:53.523] Collected    68 states from  10 games, 3.1 states/s. 3.1 states/(s*actor), game length: 6.8
+[2026-12-18 18:48:53.523] Buffer size: 256. States seen: 1597
+[2026-12-18 18:48:53.765] Losses(total: 1.050, policy: 0.857, value: 0.168, l2: 0.025)
+[2026-12-18 18:48:53.770] Checkpoint saved: -1
+[2026-12-18 18:48:53.776]
+[2026-12-18 18:48:53.776] Collecting trajectories
+[2026-12-18 18:49:15.020] Step: 25
+[2026-12-18 18:49:15.022] Collected    68 states from  10 games, 3.2 states/s. 3.2 states/(s*actor), game length: 6.8
+[2026-12-18 18:49:15.022] Buffer size: 256. States seen: 1665
+[2026-12-18 18:49:15.256] Losses(total: 1.166, policy: 0.926, value: 0.214, l2: 0.025)
+[2026-12-18 18:49:15.258] Checkpoint saved: 25
+[2026-12-18 18:49:15.262]
+[2026-12-18 18:49:15.277] learner exiting

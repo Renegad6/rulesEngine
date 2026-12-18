@@ -9,11 +9,12 @@ main :-
     json_loop.
 
 json_loop :-
+    repeat,
     read_line_to_string(user_input, Line),
     (   Line == end_of_file
-    ->  true
-    ;   handle_line(Line),
-        json_loop
+    ->  !
+    ;   once(handle_line(Line)),
+        fail
     ).
 
 handle_line(Line) :-

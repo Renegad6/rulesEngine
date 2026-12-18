@@ -169,6 +169,8 @@ python3 -m examples.train_openspiel_alpha_zero --steps 10
 ```
 
 Los checkpoints se guardan en `checkpoints/prolog_openspiel_alpha_zero`; se
-puede elegir otra carpeta con `--path`. Esta opción es independiente del
-entrenador self-play directo anterior. La adaptación repite el historial de
-jugadas en Prolog durante la búsqueda MCTS, por lo que puede ser lenta.
+puede elegir otra carpeta con `--path`. Para continuar desde un checkpoint
+guardado en esa carpeta, añade, por ejemplo, `--resume-checkpoint 75`. Esta
+opción es independiente del entrenador self-play directo anterior. La adaptación
+repite el historial de jugadas en Prolog durante la búsqueda MCTS, por lo que
+puede ser lenta.

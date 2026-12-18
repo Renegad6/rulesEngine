@@ -31,6 +31,18 @@ class GameEngineTests(unittest.TestCase):
 
             self.assertEqual(len(engine.available_actions("python_error_test")), 9)
 
+    def test_many_requests_keep_the_prolog_session_usable(self) -> None:
+        with GameEngine() as engine:
+            for _ in range(1_000):
+                engine.reset()
+
+            snapshot = engine.replay_tic_tac_toe([1, 4, 2, 5, 3])
+            self.assertEqual(snapshot["status"], "finished")
+            self.assertEqual(
+                snapshot["result"],
+                {"outcome": "winner", "player": "player_0"},
+            )
+
     def test_replay_returns_terminal_state_and_resets_between_snapshots(self) -> None:
         with GameEngine() as engine:
             won = engine.replay_tic_tac_toe([1, 4, 2, 5, 3])
