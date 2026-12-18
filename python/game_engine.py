@@ -43,6 +43,24 @@ class GameEngine:
     def replay_tic_tac_toe(self, moves: Sequence[int]) -> Dict[str, Any]:
         return self._request("replay_tic_tac_toe", {"moves": list(moves)})
 
+    def available_games(self) -> List[str]:
+        return self._request("available_games", {})
+
+    def game_info(self, game_id: str) -> Dict[str, Any]:
+        return self._request("game_info", {"game_id": game_id})
+
+    def replay_game(
+        self, game_id: str, instance_id: str, moves: Sequence[int]
+    ) -> Dict[str, Any]:
+        return self._request(
+            "replay_game",
+            {
+                "game_id": game_id,
+                "instance_id": instance_id,
+                "moves": list(moves),
+            },
+        )
+
     def available_actions(self, game_id: str) -> List[Dict[str, Any]]:
         return self._request("available_actions", {"game_id": game_id})
 

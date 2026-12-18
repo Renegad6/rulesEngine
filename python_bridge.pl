@@ -3,6 +3,8 @@
 :- use_module(library(readutil)).
 :- use_module(tic_tac_toe).
 :- use_module(board_game, [available_actions/2]).
+:- use_module(prolog_game_registry).
+:- use_module(prolog_game_tic_tac_toe).
 :- use_module(rule_engine, [clear_knowledge_base/0]).
 
 main :-
@@ -67,6 +69,16 @@ dispatch_command(create_tic_tac_toe, Args, Result) :-
     argument(Args, players, Players),
     tic_tac_toe:create_game(GameId, Players),
     Result = _{game_id:GameId, status:active}.
+dispatch_command(available_games, _, Result) :-
+    available_games(Result).
+dispatch_command(game_info, Args, Result) :-
+    argument(Args, game_id, GameId),
+    game_info(GameId, Result).
+dispatch_command(replay_game, Args, Result) :-
+    argument(Args, game_id, GameId),
+    argument(Args, instance_id, InstanceId),
+    argument(Args, moves, Moves),
+    replay_game(GameId, InstanceId, Moves, Result).
 dispatch_command(replay_tic_tac_toe, Args, Result) :-
     argument(Args, moves, Moves),
     must_be(list, Moves),

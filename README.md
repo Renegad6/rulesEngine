@@ -155,22 +155,41 @@ python3 -m examples.train_prolog_self_play --steps 10 --games-per-step 16
 El modelo y las métricas se guardan en `checkpoints/prolog_self_play`. Se puede
 seleccionar otra ruta con `--path`.
 
-### Entrenamiento con algoritmos de OpenSpiel
+### Entrenador genérico AlphaZero de OpenSpiel para juegos Prolog
 
-`python.openspiel_tic_tac_toe` registra `prolog_tic_tac_toe` como un juego
-personalizado de PySpiel. El entrenador usa AlphaZero de OpenSpiel (incluida su
-búsqueda MCTS), pero las reglas, las jugadas legales y los resultados siguen
-procediendo del motor Prolog. No carga el Tic-Tac-Toe predefinido de OpenSpiel.
+`examples.train_openspiel_alpha_zero` consulta al motor Prolog por el catálogo
+de juegos y sus metadatos. Cada ID devuelve la forma de observación, el tamaño
+del espacio de acciones, los jugadores, las recompensas y las propiedades del
+juego que OpenSpiel necesita. El entrenador crea una red/checkpoint separado
+por ID; no usa los juegos predefinidos de OpenSpiel.
 
-Desde la raíz del repositorio, ejecuta:
+Lista los juegos registrados y entrena uno por ejecución:
 
 ```sh
-python3 -m examples.train_openspiel_alpha_zero --steps 10
+python3 -m examples.train_openspiel_alpha_zero --list-games
+python3 -m examples.train_openspiel_alpha_zero \
+    --game-id prolog_tic_tac_toe --steps 10
 ```
 
-Los checkpoints se guardan en `checkpoints/prolog_openspiel_alpha_zero`; se
-puede elegir otra carpeta con `--path`. Para continuar desde un checkpoint
-guardado en esa carpeta, añade, por ejemplo, `--resume-checkpoint 75`. Esta
-opción es independiente del entrenador self-play directo anterior. La adaptación
-repite el historial de jugadas en Prolog durante la búsqueda MCTS, por lo que
-puede ser lenta.
+Los modelos se guardan en `checkpoints/prolog_openspiel_alpha_zero/<game-id>`.
+Si el motor registra un solo juego, se selecciona automáticamente; con varios,
+`--game-id` es obligatorio. Para reanudar, añade `--resume-checkpoint N` al
+comando, usando un checkpoint de la carpeta de ese juego.
+
+Para incorporar otro juego, sus reglas Prolog también deben publicar el contrato
+de `prolog_game_registry`: `game_metadata/2` declara el ID, jugadores, tamaño
+de acciones, forma del tensor de observación y propiedades del juego;
+`game_snapshot/4` reconstruye el estado para un historial de acciones y devuelve
+la observación numérica, el jugador actual, acciones legales como índices
+enteros, estado terminal y retornos. El tensor devuelto debe ser una lista plana
+de tamaño igual al producto de `observation_shape`; los índices de acción van de
+0 a `num_distinct_actions - 1`, y `current_player` es el índice del jugador
+actual (`-4` cuando la partida terminó). `returns` contiene un valor por jugador
+en el mismo orden que `players`. Importa el módulo proveedor nuevo desde
+`python_bridge.pl`. Una vez implementado ese contrato, el adaptador y el
+entrenador Python no necesitan cambios. AlphaZero requiere partidas secuenciales
+de dos jugadores, información perfecta, suma cero y recompensas terminales;
+otras clases de juegos necesitan un algoritmo OpenSpiel compatible.
+
+La búsqueda MCTS repite el historial de jugadas en Prolog, por lo que el
+entrenamiento puede ser lento.

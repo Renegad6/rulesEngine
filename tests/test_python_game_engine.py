@@ -43,6 +43,30 @@ class GameEngineTests(unittest.TestCase):
                 {"outcome": "winner", "player": "player_0"},
             )
 
+    def test_generic_game_catalog_and_snapshots(self) -> None:
+        with GameEngine() as engine:
+            game_ids = engine.available_games()
+            self.assertEqual(game_ids, ["prolog_tic_tac_toe"])
+
+            metadata = engine.game_info(game_ids[0])
+            self.assertEqual(metadata["game_id"], game_ids[0])
+            self.assertEqual(metadata["observation_shape"], [3, 3, 3])
+            self.assertEqual(metadata["num_distinct_actions"], 9)
+
+            initial = engine.replay_game(game_ids[0], "generic_engine_test", [])
+            self.assertEqual(initial["current_player"], 0)
+            self.assertFalse(initial["terminal"])
+            self.assertEqual(initial["legal_actions"], list(range(9)))
+            self.assertEqual(len(initial["observation"]), 27)
+
+            terminal = engine.replay_game(
+                game_ids[0],
+                "generic_engine_test",
+                [0, 3, 1, 4, 2],
+            )
+            self.assertTrue(terminal["terminal"])
+            self.assertEqual(terminal["returns"], [1, -1])
+
     def test_replay_returns_terminal_state_and_resets_between_snapshots(self) -> None:
         with GameEngine() as engine:
             won = engine.replay_tic_tac_toe([1, 4, 2, 5, 3])
