@@ -72,6 +72,29 @@ consultar acciones derivadas con la forma
 reglas para derivar esos hechos; el motor no depende de la lógica particular
 del juego.
 
+### Núcleo genérico para distintos tipos de juego
+
+`generic_game_engine.pl` ofrece una interfaz de estados inmutables para módulos
+de juego Prolog. Un proveedor registra metadatos y define estado inicial,
+actor actual, acciones legales, transiciones, observaciones por jugador y
+condición/resultado terminal. El núcleo valida turnos, acciones, grupos de
+acciones simultáneas y distribuciones de azar; la geometría del tablero,
+recursos, fases y reglas concretas permanecen en el proveedor del juego.
+
+El contrato admite varios jugadores, turnos secuenciales o simultáneos,
+decisiones de azar, información pública o privada y estados que representen
+mapas, grafos, recursos e inventarios. Los juegos pueden mezclar actores
+secuenciales, simultáneos y de azar declarando `dynamics:mixed` junto con
+`chance_mode:stochastic`. Esto generaliza el motor Prolog; no cambia
+automáticamente el adaptador ni el entrenador AlphaZero, que siguen limitados
+a los tipos de juego que soporta OpenSpiel AlphaZero.
+
+Ejecuta sus pruebas de contrato junto con las demás pruebas Prolog:
+
+```sh
+swipl -q -g run_tests -t halt tests/*.pl
+```
+
 ## Tres en raya basado en reglas
 
 `tic_tac_toe.pl` implementa un tres en raya de dos jugadores. Las jugadas
