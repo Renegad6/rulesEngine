@@ -100,6 +100,7 @@ class GenericOpenSpielGameTests(unittest.TestCase):
         self.assertEqual(cat_observation[14:26], [0.0] * 12)
         self.assertEqual(mouse_observation[14 + 2], 1.0)
         self.assertEqual(cat_observation[26 + 1], 1.0)
+        self.assertEqual(cat_observation[43:55], [1.0, 1.0, 1.0] + [0.0] * 9)
 
         other_state = game.new_initial_state()
         other_state.apply_action(0)
@@ -113,6 +114,7 @@ class GenericOpenSpielGameTests(unittest.TestCase):
         state.apply_action(4)
         state.apply_action(2)
         self.assertEqual(state.observation_tensor(0)[33], 1.0)
+        self.assertEqual(state.observation_tensor(0)[43 + 4], 1.0)
 
         pyspiel.random_sim_test(game, num_sims=10, serialize=False, verbose=False)
 

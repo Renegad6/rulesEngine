@@ -120,7 +120,11 @@ Para consultar el estado y las acciones desde SWI-Prolog:
 El estado completo permanece en Prolog, pero la observación del Gato omite la
 posición del Ratón. El proveedor Python/OpenSpiel codifica una observación
 privada para cada jugador y representa la colocación inicial como una acción
-de azar.
+de azar. El Gato recibe también un conjunto de posiciones posibles: se actualiza
+con los movimientos adyacentes compatibles con cada pista de sector, se
+descartan nodos ocupados o salidas cuando la partida continúa y se filtra por
+los rastros encontrados. Es un conjunto de posibilidades, no una distribución
+de probabilidades.
 
 ## Tres en raya basado en reglas
 
@@ -193,7 +197,7 @@ ejecutar las pruebas del cliente:
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-### Entrenador genérico AlphaZero de OpenSpiel para juegos Prolog
+### Entrenamiento automático de juegos Prolog con OpenSpiel
 
 `python.openspiel_game` convierte proveedores del registro Prolog en juegos
 OpenSpiel secuenciales de dos jugadores y suma cero. El adaptador selecciona el
@@ -203,26 +207,35 @@ y acciones; en juegos imperfectos, los tensores de observación son específicos
 del jugador y el historial de información no incluye las acciones ocultas del
 rival.
 
-`examples.train_openspiel_alpha_zero` usa el mismo catálogo, pero solo entrena
-juegos deterministas de información perfecta. `cat_mouse` se puede cargar y
-simular desde OpenSpiel como juego de información imperfecta; AlphaZero lo
-rechaza intencionadamente.
+`examples.train_openspiel` selecciona el entrenador a partir de los metadatos:
+AlphaZero para juegos deterministas de información perfecta y una política
+directa REINFORCE para juegos estocásticos o de información imperfecta. Antes
+de empezar, registra la decisión en una línea de log. La política directa juega
+self-play con una red compartida por ambos jugadores; cada decisión usa solo la
+observación del jugador actual y enmascara las acciones ilegales. Los nodos de
+azar siguen las probabilidades declaradas por el juego.
 
 Lista los juegos registrados y entrena uno por ejecución:
 
 ```sh
-python3 -m examples.train_openspiel_alpha_zero --list-games
-python3 -m examples.train_openspiel_alpha_zero \
+python3 -m examples.train_openspiel --list-games
+python3 -m examples.train_openspiel --game-id cat_mouse --episodes 1000
+python3 -m examples.train_openspiel \
     --game-id prolog_tic_tac_toe --steps 10
 ```
 
-El catálogo incluye `prolog_tic_tac_toe` y `cat_mouse`. Este último requiere un
-algoritmo de política compatible con información imperfecta para entrenarse.
+El catálogo incluye `prolog_tic_tac_toe` y `cat_mouse`. Por sus metadatos,
+`cat_mouse` selecciona REINFORCE y `prolog_tic_tac_toe` selecciona AlphaZero.
+Los modelos se guardan bajo `checkpoints/prolog_openspiel/<game-id>`:
+`policy.msgpack` y `training_config.json` para REINFORCE. El parámetro
+`--episodes` controla las partidas de self-play; `--steps` controla las
+iteraciones de AlphaZero.
 
-Los modelos se guardan en `checkpoints/prolog_openspiel_alpha_zero/<game-id>`.
-Si el motor registra un solo juego, se selecciona automáticamente; con varios,
-`--game-id` es obligatorio. Para reanudar, añade `--resume-checkpoint N` al
-comando, usando un checkpoint de la carpeta de ese juego.
+El entrenador AlphaZero también se puede ejecutar por separado con
+`examples.train_openspiel_alpha_zero`; ese comando solo admite juegos
+deterministas de información perfecta y conserva la opción
+`--resume-checkpoint N`. Si el motor registra varios juegos, `--game-id` es
+obligatorio.
 
 Para incorporar otro juego, sus reglas Prolog también deben publicar el contrato
 de `prolog_game_registry`: `game_metadata/2` declara el ID, jugadores, tamaño
