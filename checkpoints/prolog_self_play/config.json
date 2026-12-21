@@ -1,9 +1,0 @@
-{
-  "steps": 10,
-  "games_per_step": 16,
-  "learning_rate": 0.001,
-  "entropy_weight": 0.01,
-  "seed": 0,
-  "game": "Prolog tic-tac-toe",
-  "players": "shared policy/value network self-play"
-}

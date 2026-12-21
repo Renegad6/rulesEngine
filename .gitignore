@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 *.tmp
+# Generated training runs; export only the chosen final model separately.
+checkpoints/
