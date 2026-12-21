@@ -95,6 +95,27 @@ Ejecuta sus pruebas de contrato junto con las demás pruebas Prolog:
 swipl -q -g run_tests -t halt tests/*.pl
 ```
 
+### Juego original Gato y Ratón
+
+`cat_mouse_game.pl` es un primer proveedor del núcleo genérico: dos jugadores
+alternan movimientos por un mapa original de 12 nodos. El Ratón conoce su
+ubicación; el Gato solo recibe la pista del sector después de cada movimiento.
+El Ratón gana al llegar a `harbor` o `tunnel` antes de acabar la ronda 8; el
+Gato gana al capturarlo o al agotarse las rondas.
+
+Para consultar el estado y las acciones desde SWI-Prolog:
+
+```prolog
+?- use_module(generic_game_engine).
+?- use_module(cat_mouse_game).
+?- initial_state(cat_mouse, State),
+   observation(cat_mouse, State, cat, CatView),
+   available_actions(cat_mouse, State, player(mouse), Actions).
+```
+
+Este proveedor ejercita observaciones privadas y no es compatible con el
+entrenador AlphaZero actual, que requiere información perfecta.
+
 ## Tres en raya basado en reglas
 
 `tic_tac_toe.pl` implementa un tres en raya de dos jugadores. Las jugadas
