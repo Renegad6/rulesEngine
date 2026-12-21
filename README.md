@@ -97,24 +97,28 @@ swipl -q -g run_tests -t halt tests/*.pl
 
 ### Juego original Gato y Ratón
 
-`cat_mouse_game.pl` es un primer proveedor del núcleo genérico: dos jugadores
-alternan movimientos por un mapa original de 12 nodos. El Ratón conoce su
-ubicación; el Gato solo recibe la pista del sector después de cada movimiento.
-El Ratón gana al llegar a `harbor` o `tunnel` antes de acabar la ronda 8; el
-Gato gana al capturarlo o al agotarse las rondas.
+`cat_mouse_game.pl` es un proveedor del núcleo genérico: dos jugadores alternan
+movimientos por un mapa original de 12 nodos. Al comenzar, un nodo se elige al
+azar entre seis opciones. El Ratón conoce su ubicación; el Gato solo recibe la
+pista del sector después de cada movimiento. El Ratón gana al llegar a `harbor`
+o `tunnel` antes de acabar la ronda 8; el Gato gana al capturarlo o al agotarse
+las rondas.
 
 Para consultar el estado y las acciones desde SWI-Prolog:
 
 ```prolog
 ?- use_module(generic_game_engine).
 ?- use_module(cat_mouse_game).
-?- initial_state(cat_mouse, State),
+?- initial_state(cat_mouse, Setup),
+   apply_chance_action(cat_mouse, Setup, place_mouse(garden), State),
    observation(cat_mouse, State, cat, CatView),
    available_actions(cat_mouse, State, player(mouse), Actions).
 ```
 
-Este proveedor ejercita observaciones privadas y no es compatible con el
-entrenador AlphaZero actual, que requiere información perfecta.
+El estado completo permanece en Prolog, pero la observación del Gato omite la
+posición del Ratón. El proveedor Python/OpenSpiel codifica una observación
+privada para cada jugador y representa la colocación inicial como una acción
+de azar.
 
 ## Tres en raya basado en reglas
 
@@ -152,9 +156,15 @@ swipl -q -s examples/random_tic_tac_toe.pl
 
 El cliente `python.GameEngine` mantiene un proceso SWI-Prolog abierto y usa un
 protocolo JSON Lines local, sin dependencias Python externas. Requiere que
-`swipl` esté disponible en el `PATH`. Por ahora expone las operaciones del
-tres en raya: crear una partida, consultar acciones y jugador, jugar, consultar
-el tablero y obtener el estado o resultado.
+`swipl` esté disponible en el `PATH`. El catálogo, los metadatos y la
+reconstrucción de partidas por historial son genéricos; las operaciones
+interactivas `create_tic_tac_toe`, `play` y `board` siguen siendo específicas
+del tres en raya.
+
+Para obtener un snapshot filtrado para un jugador, usa
+`GameEngine.replay_game_for_player(game_id, instance_id, moves, viewer)`. En
+juegos de información imperfecta, la respuesta incluye solo la observación de
+ese jugador, no las observaciones privadas de sus rivales.
 
 Desde la raíz del repositorio, ejecuta el ejemplo con:
 
@@ -183,11 +193,18 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ### Entrenador genérico AlphaZero de OpenSpiel para juegos Prolog
 
-`examples.train_openspiel_alpha_zero` consulta al motor Prolog por el catálogo
-de juegos y sus metadatos. Cada ID devuelve la forma de observación, el tamaño
-del espacio de acciones, los jugadores, las recompensas y las propiedades del
-juego que OpenSpiel necesita. El entrenador crea una red/checkpoint separado
-por ID; no usa los juegos predefinidos de OpenSpiel.
+`python.openspiel_game` convierte proveedores del registro Prolog en juegos
+OpenSpiel secuenciales de dos jugadores y suma cero. El adaptador selecciona el
+tipo OpenSpiel según información perfecta/imperfecta y azar determinista/
+explícito. Cada proveedor define la codificación numérica de sus observaciones
+y acciones; en juegos imperfectos, los tensores de observación son específicos
+del jugador y el historial de información no incluye las acciones ocultas del
+rival.
+
+`examples.train_openspiel_alpha_zero` usa el mismo catálogo, pero solo entrena
+juegos deterministas de información perfecta. `cat_mouse` se puede cargar y
+simular desde OpenSpiel como juego de información imperfecta; AlphaZero lo
+rechaza intencionadamente.
 
 Lista los juegos registrados y entrena uno por ejecución:
 
@@ -196,6 +213,9 @@ python3 -m examples.train_openspiel_alpha_zero --list-games
 python3 -m examples.train_openspiel_alpha_zero \
     --game-id prolog_tic_tac_toe --steps 10
 ```
+
+El catálogo incluye `prolog_tic_tac_toe` y `cat_mouse`. Este último requiere un
+algoritmo de política compatible con información imperfecta para entrenarse.
 
 Los modelos se guardan en `checkpoints/prolog_openspiel_alpha_zero/<game-id>`.
 Si el motor registra un solo juego, se selecciona automáticamente; con varios,
@@ -210,12 +230,13 @@ la observación numérica, el jugador actual, acciones legales como índices
 enteros, estado terminal y retornos. El tensor devuelto debe ser una lista plana
 de tamaño igual al producto de `observation_shape`; los índices de acción van de
 0 a `num_distinct_actions - 1`, y `current_player` es el índice del jugador
-actual (`-4` cuando la partida terminó). `returns` contiene un valor por jugador
-en el mismo orden que `players`. Importa el módulo proveedor nuevo desde
-`python_bridge.pl`. Una vez implementado ese contrato, el adaptador y el
-entrenador Python no necesitan cambios. AlphaZero requiere partidas secuenciales
-de dos jugadores, información perfecta, suma cero y recompensas terminales;
-otras clases de juegos necesitan un algoritmo OpenSpiel compatible.
+actual (`-1` para azar, `-4` cuando la partida terminó). Para información
+imperfecta, incluye `observations` en el mismo orden que `players`; en nodos de
+azar, incluye `chance_outcomes`. `returns` contiene un valor por jugador en el
+mismo orden que `players`. Importa el módulo proveedor nuevo desde
+`python_bridge.pl`. AlphaZero requiere partidas secuenciales de dos jugadores,
+información perfecta, suma cero y recompensas terminales; los juegos con
+información imperfecta necesitan un algoritmo OpenSpiel compatible.
 
 La búsqueda MCTS repite el historial de jugadas en Prolog, por lo que el
 entrenamiento puede ser lento. El adaptador mantiene una caché LRU de hasta

@@ -8,10 +8,23 @@ test(game_is_registered_as_imperfect_information) :-
     game_info(cat_mouse, Definition),
     assertion(Definition.players == [cat, mouse]),
     assertion(Definition.information == imperfect),
-    assertion(Definition.dynamics == sequential).
+    assertion(Definition.dynamics == sequential),
+    assertion(Definition.chance_mode == stochastic).
+
+test(mouse_start_is_sampled_and_hidden_from_cat) :-
+    initial_state(cat_mouse, SetupState),
+    available_actions(cat_mouse, SetupState, chance, StartActions),
+    assertion(length(StartActions, 6)),
+    apply_chance_action(
+        cat_mouse, SetupState, place_mouse(garden), State
+    ),
+    observation(cat_mouse, State, cat, CatObservation),
+    observation(cat_mouse, State, mouse, MouseObservation),
+    assertion(\+ sub_term(position(mouse, garden), CatObservation)),
+    assertion(sub_term(position(mouse, garden), MouseObservation)).
 
 test(cat_observation_does_not_reveal_mouse_location) :-
-    initial_state(cat_mouse, State),
+    started_state(State),
     observation(cat_mouse, State, cat, CatObservation),
     observation(cat_mouse, State, mouse, MouseObservation),
     assertion(\+ sub_term(position(mouse, garden), CatObservation)),
@@ -19,7 +32,7 @@ test(cat_observation_does_not_reveal_mouse_location) :-
     assertion(sub_term(hint(none), CatObservation)).
 
 test(mouse_move_emits_only_a_sector_hint) :-
-    initial_state(cat_mouse, State),
+    started_state(State),
     apply_action(cat_mouse, State, mouse, move(park), AfterMouseMove),
     current_actor(cat_mouse, AfterMouseMove, player(cat)),
     observation(cat_mouse, AfterMouseMove, cat, CatObservation),
@@ -27,14 +40,14 @@ test(mouse_move_emits_only_a_sector_hint) :-
     assertion(\+ sub_term(position(mouse, park), CatObservation)).
 
 test(cat_wins_by_entering_the_mouse_location) :-
-    initial_state(cat_mouse, State0),
+    started_state(State0),
     apply_action(cat_mouse, State0, mouse, move(bakery), State1),
     apply_action(cat_mouse, State1, cat, move(bakery), State2),
     is_terminal(cat_mouse, State2),
     game_result(cat_mouse, State2, finished(winner(cat))).
 
 test(mouse_wins_by_reaching_an_exit_before_round_limit) :-
-    initial_state(cat_mouse, State0),
+    started_state(State0),
     apply_action(cat_mouse, State0, mouse, move(attic), State1),
     apply_action(cat_mouse, State1, cat, move(market), State2),
     apply_action(cat_mouse, State2, mouse, move(garden), State3),
@@ -55,7 +68,13 @@ test(mouse_wins_by_reaching_an_exit_before_round_limit) :-
 
 test(non_adjacent_moves_are_rejected,
      [throws(error(permission_error(apply, illegal_action, _), _))]) :-
-    initial_state(cat_mouse, State),
+    started_state(State),
     apply_action(cat_mouse, State, mouse, move(tunnel), _).
+
+started_state(State) :-
+    initial_state(cat_mouse, SetupState),
+    apply_chance_action(
+        cat_mouse, SetupState, place_mouse(garden), State
+    ).
 
 :- end_tests(cat_mouse_game).

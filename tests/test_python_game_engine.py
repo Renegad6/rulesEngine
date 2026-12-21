@@ -47,26 +47,60 @@ class GameEngineTests(unittest.TestCase):
     def test_generic_game_catalog_and_snapshots(self) -> None:
         with GameEngine() as engine:
             game_ids = engine.available_games()
-            self.assertEqual(game_ids, ["prolog_tic_tac_toe"])
+            self.assertEqual(game_ids, ["cat_mouse", "prolog_tic_tac_toe"])
 
-            metadata = engine.game_info(game_ids[0])
-            self.assertEqual(metadata["game_id"], game_ids[0])
+            metadata = engine.game_info("prolog_tic_tac_toe")
+            self.assertEqual(metadata["game_id"], "prolog_tic_tac_toe")
             self.assertEqual(metadata["observation_shape"], [3, 3, 3])
             self.assertEqual(metadata["num_distinct_actions"], 9)
 
-            initial = engine.replay_game(game_ids[0], "generic_engine_test", [])
+            initial = engine.replay_game(
+                "prolog_tic_tac_toe", "generic_engine_test", []
+            )
             self.assertEqual(initial["current_player"], 0)
             self.assertFalse(initial["terminal"])
             self.assertEqual(initial["legal_actions"], list(range(9)))
             self.assertEqual(len(initial["observation"]), 27)
 
             terminal = engine.replay_game(
-                game_ids[0],
+                "prolog_tic_tac_toe",
                 "generic_engine_test",
                 [0, 3, 1, 4, 2],
             )
             self.assertTrue(terminal["terminal"])
             self.assertEqual(terminal["returns"], [1, -1])
+
+    def test_cat_mouse_snapshot_keeps_observations_private(self) -> None:
+        with GameEngine() as engine:
+            metadata = engine.game_info("cat_mouse")
+            setup = engine.replay_game("cat_mouse", "cat_mouse_test", [])
+            started = engine.replay_game(
+                "cat_mouse", "cat_mouse_test", [0]
+            )
+            after_mouse_move = engine.replay_game(
+                "cat_mouse", "cat_mouse_test", [0, 2]
+            )
+            cat_view = engine.replay_game_for_player(
+                "cat_mouse", "cat_mouse_test", [0, 2], "cat"
+            )
+            mouse_view = engine.replay_game_for_player(
+                "cat_mouse", "cat_mouse_test", [0, 2], "mouse"
+            )
+
+        self.assertEqual(metadata["information"], "imperfect")
+        self.assertEqual(metadata["observation_shape"], [198])
+        self.assertEqual(set(setup["legal_actions"]), set(range(6)))
+        self.assertEqual(setup["current_player"], -1)
+        self.assertEqual(started["current_player"], 1)
+        self.assertEqual(after_mouse_move["current_player"], 0)
+        self.assertEqual(after_mouse_move["observations"][0][14:26], [0.0] * 12)
+        self.assertEqual(after_mouse_move["observations"][1][16], 1.0)
+        self.assertNotIn("observations", cat_view)
+        self.assertEqual(cat_view["viewer"], "cat")
+        self.assertEqual(cat_view["observation"][14:26], [0.0] * 12)
+        self.assertNotIn("observations", mouse_view)
+        self.assertEqual(mouse_view["viewer"], "mouse")
+        self.assertEqual(mouse_view["observation"][16], 1.0)
 
 if __name__ == "__main__":
     unittest.main()

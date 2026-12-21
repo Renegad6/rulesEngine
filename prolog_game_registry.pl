@@ -1,7 +1,8 @@
 :- module(prolog_game_registry, [
     available_games/1,
     game_info/2,
-    replay_game/4
+    replay_game/4,
+    replay_game/5
 ]).
 
 :- use_module(library(error)).
@@ -31,6 +32,38 @@ replay_game(GameIdValue, InstanceId, Moves, Snapshot) :-
     ;   throw(error(existence_error(game_snapshot, GameId-Moves),
                     context(replay_game/4, 'Game provider could not replay moves')))
     ).
+
+replay_game(GameId, InstanceId, Moves, ViewerValue, Snapshot) :-
+    replay_game(GameId, InstanceId, Moves, FullSnapshot),
+    normalize_viewer(ViewerValue, Viewer),
+    game_info(GameId, Metadata),
+    get_dict(players, Metadata, Players),
+    (   nth0(ViewerIndex, Players, Viewer)
+    ->  true
+    ;   throw(error(domain_error(game_viewer, Viewer),
+                    context(replay_game/5, 'Viewer must be a game player')))
+    ),
+    (   get_dict(observations, FullSnapshot, Observations)
+    ->  nth0(ViewerIndex, Observations, Observation),
+        del_dict(observations, FullSnapshot, _, PlayerSnapshot)
+    ;   get_dict(observation, FullSnapshot, Observation)
+    ->  PlayerSnapshot = FullSnapshot
+    ),
+    Snapshot = PlayerSnapshot.put(_{
+        observation:Observation,
+        viewer:Viewer
+    }).
+
+normalize_viewer(Viewer, Viewer) :-
+    atom(Viewer),
+    !.
+normalize_viewer(ViewerString, Viewer) :-
+    string(ViewerString),
+    !,
+    atom_string(Viewer, ViewerString).
+normalize_viewer(Viewer, _) :-
+    throw(error(type_error(atom, Viewer),
+                context(replay_game/5, 'Viewer must be a player name'))).
 
 normalize_game_id(GameId, GameId) :-
     atom(GameId),

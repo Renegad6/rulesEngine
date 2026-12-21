@@ -64,6 +64,18 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 f"{', '.join(game_ids) or 'none'}"
             )
         metadata = engine.game_info(args.game_id)
+        if metadata["information"] != "perfect":
+            parser.error(
+                "The AlphaZero trainer requires perfect information; "
+                f"game {args.game_id!r} declares "
+                f"information={metadata['information']!r}"
+            )
+        if metadata["chance_mode"] != "deterministic":
+            parser.error(
+                "The AlphaZero trainer requires deterministic games; "
+                f"game {args.game_id!r} declares "
+                f"chance_mode={metadata['chance_mode']!r}"
+            )
 
     game_name = register_game(metadata)
     game_path = (args.path.expanduser().resolve() / metadata["game_id"])

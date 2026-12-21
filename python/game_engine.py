@@ -58,6 +58,23 @@ class GameEngine:
             },
         )
 
+    def replay_game_for_player(
+        self,
+        game_id: str,
+        instance_id: str,
+        moves: Sequence[int],
+        viewer: str,
+    ) -> Dict[str, Any]:
+        return self._request(
+            "replay_game_for_player",
+            {
+                "game_id": game_id,
+                "instance_id": instance_id,
+                "moves": list(moves),
+                "viewer": viewer,
+            },
+        )
+
     def available_actions(self, game_id: str) -> List[Dict[str, Any]]:
         return self._request("available_actions", {"game_id": game_id})
 

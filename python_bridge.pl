@@ -5,6 +5,7 @@
 :- use_module(board_game, [available_actions/2]).
 :- use_module(prolog_game_registry).
 :- use_module(prolog_game_tic_tac_toe).
+:- use_module(prolog_game_cat_mouse).
 :- use_module(rule_engine, [clear_knowledge_base/0]).
 
 main :-
@@ -79,6 +80,12 @@ dispatch_command(replay_game, Args, Result) :-
     argument(Args, instance_id, InstanceId),
     argument(Args, moves, Moves),
     replay_game(GameId, InstanceId, Moves, Result).
+dispatch_command(replay_game_for_player, Args, Result) :-
+    argument(Args, game_id, GameId),
+    argument(Args, instance_id, InstanceId),
+    argument(Args, moves, Moves),
+    argument(Args, viewer, Viewer),
+    replay_game(GameId, InstanceId, Moves, Viewer, Result).
 dispatch_command(available_actions, Args, Result) :-
     argument(Args, game_id, GameId),
     available_actions(GameId, Actions),

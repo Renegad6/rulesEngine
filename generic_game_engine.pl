@@ -3,6 +3,7 @@
     apply_joint_actions/4,
     apply_chance_action/4,
     available_actions/4,
+    chance_outcomes/3,
     current_actor/3,
     game_info/2,
     game_result/3,

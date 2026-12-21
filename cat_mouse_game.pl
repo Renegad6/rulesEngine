@@ -20,7 +20,7 @@ generic_game_engine:game_definition(
     _{
         players:[cat, mouse],
         dynamics:sequential,
-        chance_mode:deterministic,
+        chance_mode:stochastic,
         information:imperfect,
         mechanics:[board_graph, phases, hidden_information],
         max_rounds:8,
@@ -32,9 +32,9 @@ generic_game_engine:game_initial_state(
     cat_mouse,
     cat_mouse_state(
         1,
-        mouse,
+        chance,
         clock,
-        garden,
+        unset,
         none,
         running
     )
@@ -42,8 +42,37 @@ generic_game_engine:game_initial_state(
 
 generic_game_engine:game_current_actor(
     cat_mouse,
+    cat_mouse_state(_, chance, _, _, _, running),
+    chance
+).
+
+generic_game_engine:game_current_actor(
+    cat_mouse,
     cat_mouse_state(_, Actor, _, _, _, running),
     player(Actor)
+) :-
+    Actor \== chance.
+
+generic_game_engine:game_chance_outcomes(
+    cat_mouse,
+    cat_mouse_state(_, chance, _, _, _, running),
+    Outcomes
+) :-
+    starting_nodes(StartingNodes),
+    length(StartingNodes, Count),
+    Probability is 1.0 / Count,
+    maplist(chance_outcome(Probability), StartingNodes, Outcomes).
+
+chance_outcome(Probability, Node, place_mouse(Node)-Probability).
+
+starting_nodes([garden, park, bridge, canal, mill, square]).
+
+generic_game_engine:game_transition(
+    cat_mouse,
+    cat_mouse_state(Round, chance, CatPosition, unset, Hint, running),
+    chance,
+    place_mouse(MousePosition),
+    cat_mouse_state(Round, mouse, CatPosition, MousePosition, Hint, running)
 ).
 
 generic_game_engine:game_legal_actions(
