@@ -198,4 +198,5 @@ python3 -m examples.play_prolog_game \
 
 Puedes usar cualquier combinación de agentes en ambos lados. Minimax realiza
 búsqueda alfa-beta usando estados y acciones legales reconstruidos por Prolog;
-en juegos grandes, la búsqueda completa puede tardar mucho.
+en tres en raya reutiliza posiciones repetidas con una tabla de transposiciones.
+En juegos grandes, la búsqueda completa puede tardar mucho.

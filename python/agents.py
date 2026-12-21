@@ -6,12 +6,26 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Protocol, Sequence
 
-from python.game_engine import GameEngine
+
+@dataclass(frozen=True)
+class _TranspositionEntry:
+    lower: float
+    upper: float
+    action: int | None
+
+
+class SnapshotProvider(Protocol):
+    def replay_game(
+        self,
+        game_id: str,
+        instance_id: str,
+        moves: Sequence[int],
+    ) -> Dict[str, Any]: ...
 
 
 @dataclass
 class GameTurn:
-    engine: GameEngine
+    engine: SnapshotProvider
     game_id: str
     instance_id: str
     moves: List[int]
@@ -47,12 +61,18 @@ class MinimaxAgent:
 
     def __init__(self) -> None:
         self.visited_states = 0
+        self.cache_hits = 0
+        self._transpositions: dict[
+            tuple[tuple[Any, ...], int], _TranspositionEntry
+        ] = {}
 
     def choose_action(self, turn: GameTurn) -> int:
         if turn.snapshot["terminal"]:
             raise ValueError("Cannot choose an action in a terminal state")
 
         self.visited_states = 0
+        self.cache_hits = 0
+        self._transpositions.clear()
         root_player = turn.snapshot["current_player"]
         _, action = self._search(
             turn,
@@ -78,6 +98,20 @@ class MinimaxAgent:
         self.visited_states += 1
         if snapshot["terminal"]:
             return float(snapshot["returns"][root_player]), None
+
+        key = self._transposition_key(turn.game_id, snapshot)
+        entry = self._transpositions.get(key) if key is not None else None
+        if entry is not None:
+            self.cache_hits += 1
+            if entry.lower == entry.upper:
+                return entry.lower, entry.action
+            if entry.lower >= beta:
+                return entry.lower, entry.action
+            if entry.upper <= alpha:
+                return entry.upper, entry.action
+            alpha = max(alpha, entry.lower)
+            beta = min(beta, entry.upper)
+        search_alpha, search_beta = alpha, beta
 
         maximizing = snapshot["current_player"] == root_player
         best_value = -math.inf if maximizing else math.inf
@@ -116,7 +150,38 @@ class MinimaxAgent:
             if beta <= alpha:
                 break
 
+        if key is not None:
+            previous = self._transpositions.get(key)
+            lower = previous.lower if previous is not None else -math.inf
+            upper = previous.upper if previous is not None else math.inf
+            if best_value <= search_alpha:
+                upper = min(upper, best_value)
+            elif best_value >= search_beta:
+                lower = max(lower, best_value)
+            else:
+                lower = best_value
+                upper = best_value
+            if lower > upper:
+                raise RuntimeError("Minimax transposition bounds are inconsistent")
+            self._transpositions[key] = _TranspositionEntry(
+                lower,
+                upper,
+                best_action,
+            )
+
         return best_value, best_action
+
+    @staticmethod
+    def _transposition_key(
+        game_id: str,
+        snapshot: Mapping[str, Any],
+    ) -> tuple[tuple[Any, ...], int] | None:
+        if game_id != "prolog_tic_tac_toe":
+            return None
+        return (
+            tuple(snapshot["observation"]),
+            snapshot["current_player"],
+        )
 
 
 class AlphaZeroAgent:

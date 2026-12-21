@@ -154,7 +154,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
             if isinstance(agents[player], MinimaxAgent):
                 print(
-                    f"Minimax examinó {agents[player].visited_states} estados."
+                    f"Minimax examinó {agents[player].visited_states} estados y "
+                    f"reutilizó {agents[player].cache_hits} posiciones."
                 )
 
         print("\nPartida terminada.")
