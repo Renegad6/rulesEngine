@@ -109,6 +109,11 @@ class GenericOpenSpielGameTests(unittest.TestCase):
             other_state.information_state_string(0),
         )
 
+        state.apply_action(3)
+        state.apply_action(4)
+        state.apply_action(2)
+        self.assertEqual(state.observation_tensor(0)[33], 1.0)
+
         pyspiel.random_sim_test(game, num_sims=10, serialize=False, verbose=False)
 
 

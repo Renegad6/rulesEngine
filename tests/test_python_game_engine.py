@@ -80,6 +80,9 @@ class GameEngineTests(unittest.TestCase):
             after_mouse_move = engine.replay_game(
                 "cat_mouse", "cat_mouse_test", [0, 2]
             )
+            after_trail_found = engine.replay_game(
+                "cat_mouse", "cat_mouse_test", [0, 2, 3, 4, 2]
+            )
             cat_view = engine.replay_game_for_player(
                 "cat_mouse", "cat_mouse_test", [0, 2], "cat"
             )
@@ -88,13 +91,15 @@ class GameEngineTests(unittest.TestCase):
             )
 
         self.assertEqual(metadata["information"], "imperfect")
-        self.assertEqual(metadata["observation_shape"], [198])
+        self.assertEqual(metadata["observation_shape"], [210])
         self.assertEqual(set(setup["legal_actions"]), set(range(6)))
         self.assertEqual(setup["current_player"], -1)
         self.assertEqual(started["current_player"], 1)
         self.assertEqual(after_mouse_move["current_player"], 0)
         self.assertEqual(after_mouse_move["observations"][0][14:26], [0.0] * 12)
         self.assertEqual(after_mouse_move["observations"][1][16], 1.0)
+        self.assertEqual(after_mouse_move["observations"][0][31:43], [0.0] * 12)
+        self.assertEqual(after_trail_found["observations"][0][33], 1.0)
         self.assertNotIn("observations", cat_view)
         self.assertEqual(cat_view["viewer"], "cat")
         self.assertEqual(cat_view["observation"][14:26], [0.0] * 12)

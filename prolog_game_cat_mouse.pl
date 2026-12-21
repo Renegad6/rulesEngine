@@ -24,7 +24,7 @@ prolog_game_registry:game_metadata(
         utility_sum:0.0,
         max_game_length:17,
         num_distinct_actions:12,
-        observation_shape:[198],
+        observation_shape:[210],
         players:[cat, mouse]
     }
 ).
@@ -148,7 +148,9 @@ result_returns(winner(mouse), [-1.0, 1.0]).
 result_returns(draw, [0.0, 0.0]).
 
 encode_observation(
-    cat_mouse_state(Round, Actor, CatPosition, MousePosition, Hint, _),
+    cat_mouse_state(
+        Round, Actor, CatPosition, MousePosition, Hint, _, FoundTrails, _
+    ),
     Viewer,
     Observation
 ) :-
@@ -156,6 +158,7 @@ encode_observation(
     node_features(CatPosition, CatFeatures),
     visible_mouse_features(Viewer, MousePosition, MouseFeatures),
     hint_features(Hint, HintFeatures),
+    found_trail_features(FoundTrails, TrailFeatures),
     round_features(Round, RoundFeatures),
     exit_features(ExitFeatures),
     adjacency_features(AdjacencyFeatures),
@@ -166,6 +169,7 @@ encode_observation(
             CatFeatures,
             MouseFeatures,
             HintFeatures,
+            TrailFeatures,
             RoundFeatures,
             ExitFeatures,
             AdjacencyFeatures,
@@ -199,6 +203,16 @@ hint_features(Hint, Features) :-
         Value,
         ( member(Sector, [none, north, central, west, east]),
           ( Sector == Hint -> Value = 1.0 ; Value = 0.0 )
+        ),
+        Features
+    ).
+
+found_trail_features(FoundTrails, Features) :-
+    findall(
+        Value,
+        ( between(0, 11, Index),
+          node_at(Index, Node),
+          ( memberchk(Node, FoundTrails) -> Value = 1.0 ; Value = 0.0 )
         ),
         Features
     ).
