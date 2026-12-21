@@ -5,6 +5,7 @@ from __future__ import annotations
 import atexit
 import os
 import re
+from functools import lru_cache
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 import numpy as np
@@ -51,6 +52,15 @@ def _close_engine() -> None:
 
 
 atexit.register(_close_engine)
+
+
+@lru_cache(maxsize=4096)
+def _cached_snapshot(
+    game_id: str,
+    instance_id: str,
+    moves: tuple[int, ...],
+) -> Dict[str, Any]:
+    return _engine().replay_game(game_id, instance_id, moves)
 
 
 def _validate_metadata(metadata: Mapping[str, Any]) -> Dict[str, Any]:
@@ -228,10 +238,10 @@ class PrologState(pyspiel.State):
         }
 
     def _refresh(self) -> None:
-        snapshot = _engine().replay_game(
+        snapshot = _cached_snapshot(
             self._game_id,
             self._instance_id,
-            self._moves,
+            tuple(self._moves),
         )
         observation_size = int(np.prod(self._metadata["observation_shape"]))
         if len(snapshot["observation"]) != observation_size:

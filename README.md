@@ -174,7 +174,9 @@ de dos jugadores, información perfecta, suma cero y recompensas terminales;
 otras clases de juegos necesitan un algoritmo OpenSpiel compatible.
 
 La búsqueda MCTS repite el historial de jugadas en Prolog, por lo que el
-entrenamiento puede ser lento.
+entrenamiento puede ser lento. El adaptador mantiene una caché LRU de hasta
+4096 snapshots por proceso, identificados por juego, instancia e historial,
+para reutilizar estados repetidos durante la búsqueda.
 
 ### Jugar contra agentes Python
 

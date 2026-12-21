@@ -1,6 +1,7 @@
 import importlib.util
 import shutil
 import unittest
+from unittest.mock import patch
 
 
 @unittest.skipUnless(
@@ -8,6 +9,37 @@ import unittest
     "PySpiel and SWI-Prolog are required",
 )
 class GenericOpenSpielGameTests(unittest.TestCase):
+    def test_snapshot_cache_reuses_only_identical_requests(self) -> None:
+        from python.openspiel_game import _cached_snapshot
+
+        class FakeEngine:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def replay_game(self, game_id, instance_id, moves):
+                self.calls += 1
+                return {
+                    "game_id": game_id,
+                    "instance_id": instance_id,
+                    "moves": list(moves),
+                }
+
+        fake_engine = FakeEngine()
+        _cached_snapshot.cache_clear()
+        self.addCleanup(_cached_snapshot.cache_clear)
+
+        with patch("python.openspiel_game._engine", return_value=fake_engine):
+            first = _cached_snapshot("game", "instance", (0, 1))
+            second = _cached_snapshot("game", "instance", (0, 1))
+            other_instance = _cached_snapshot("game", "other", (0, 1))
+            other_history = _cached_snapshot("game", "instance", (0, 2))
+
+        self.assertEqual(first, second)
+        self.assertNotEqual(first["instance_id"], other_instance["instance_id"])
+        self.assertNotEqual(first["moves"], other_history["moves"])
+        self.assertEqual(fake_engine.calls, 3)
+        self.assertEqual(_cached_snapshot.cache_info().hits, 1)
+
     def test_engine_metadata_registers_a_simulatable_game(self) -> None:
         import pyspiel
 
