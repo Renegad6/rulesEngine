@@ -1,0 +1,19 @@
+{
+  "decouple_weight_decay": false,
+  "game": "prolog_generic(game_id=prolog_tic_tac_toe)",
+  "learning_rate": 0.001,
+  "max_simulations": 8,
+  "nn_api_version": "linen",
+  "nn_depth": 2,
+  "nn_model": "mlp",
+  "nn_width": 64,
+  "observation_shape": [
+    3,
+    3,
+    3
+  ],
+  "output_size": 9,
+  "training_updates_total": 300,
+  "uct_c": 1.41,
+  "weight_decay": 0.0001
+}
