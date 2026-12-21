@@ -120,7 +120,11 @@ Para consultar el estado y las acciones desde SWI-Prolog:
 El estado completo permanece en Prolog, pero la observación del Gato omite la
 posición del Ratón. El proveedor Python/OpenSpiel codifica una observación
 privada para cada jugador y representa la colocación inicial como una acción
-de azar.
+de azar. El Gato recibe también un conjunto de posiciones posibles: se actualiza
+con los movimientos adyacentes compatibles con cada pista de sector, se
+descartan nodos ocupados o salidas cuando la partida continúa y se filtra por
+los rastros encontrados. Es un conjunto de posibilidades, no una distribución
+de probabilidades.
 
 ## Tres en raya basado en reglas
 

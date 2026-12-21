@@ -41,6 +41,19 @@ test(mouse_move_emits_only_a_sector_hint) :-
     assertion(sub_term(hint(north), CatObservation)),
     assertion(\+ sub_term(position(mouse, park), CatObservation)).
 
+test(possible_positions_follow_the_sector_and_movement_graph) :-
+    started_state(State0),
+    apply_action(cat_mouse, State0, mouse, move(park), State1),
+    observation(cat_mouse, State1, cat, CatObservation),
+    assertion(
+        sub_term(
+            possible_mouse_nodes([attic, garden, park]),
+            CatObservation
+        )
+    ),
+    assertion(\+ sub_term(position(mouse, park), CatObservation)),
+    assert_actual_mouse_is_possible(State1).
+
 test(cat_finds_a_trail_only_after_entering_its_node) :-
     started_state(State0),
     apply_action(cat_mouse, State0, mouse, move(park), State1),
@@ -51,11 +64,18 @@ test(cat_finds_a_trail_only_after_entering_its_node) :-
     apply_action(cat_mouse, State3, cat, move(park), State4),
     observation(cat_mouse, State4, cat, AfterFinding),
     assertion(sub_term(found_trails([park]), AfterFinding)),
-    assertion(\+ sub_term(position(mouse, square), AfterFinding)).
+    assertion(\+ sub_term(position(mouse, square), AfterFinding)),
+    State4 = cat_mouse_state(
+        _, _, _, MousePosition, _, _, _, BeliefHistories, running
+    ),
+    possible_mouse_nodes(BeliefHistories, PossibleNodes),
+    assertion(memberchk(MousePosition, PossibleNodes)),
+    assertion(PossibleNodes == [bakery, square]).
 
 test(trail_survives_two_following_mouse_moves) :-
     State0 = cat_mouse_state(
-        3, mouse, park, attic, north, [trail(garden, 1)], [], running
+        3, mouse, park, attic, north, [trail(garden, 1)], [],
+        [[attic, garden]], running
     ),
     apply_action(cat_mouse, State0, mouse, move(garden), State1),
     apply_action(cat_mouse, State1, cat, move(garden), State2),
@@ -64,7 +84,8 @@ test(trail_survives_two_following_mouse_moves) :-
 
 test(expired_trail_is_not_discovered) :-
     State0 = cat_mouse_state(
-        3, mouse, park, attic, north, [trail(garden, 0)], [], running
+        3, mouse, park, attic, north, [trail(garden, 0)], [],
+        [[attic, garden]], running
     ),
     apply_action(cat_mouse, State0, mouse, move(garden), State1),
     apply_action(cat_mouse, State1, cat, move(garden), State2),
@@ -108,5 +129,11 @@ started_state(State) :-
     apply_chance_action(
         cat_mouse, SetupState, place_mouse(garden), State
     ).
+
+assert_actual_mouse_is_possible(
+    cat_mouse_state(_, _, _, MousePosition, _, _, _, BeliefHistories, running)
+) :-
+    possible_mouse_nodes(BeliefHistories, PossibleNodes),
+    assertion(memberchk(MousePosition, PossibleNodes)).
 
 :- end_tests(cat_mouse_game).
