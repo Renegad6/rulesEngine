@@ -175,3 +175,27 @@ otras clases de juegos necesitan un algoritmo OpenSpiel compatible.
 
 La búsqueda MCTS repite el historial de jugadas en Prolog, por lo que el
 entrenamiento puede ser lento.
+
+### Jugar contra agentes Python
+
+El motor Prolog sigue siendo la autoridad para las reglas, el estado y las
+acciones legales. Puedes jugar desde la terminal contra minimax:
+
+```sh
+python3 -m examples.play_prolog_game \
+    --game-id prolog_tic_tac_toe --player-0 human --player-1 minimax
+```
+
+Los jugadores pueden ser `human`, `minimax` o `alphazero`. Para usar la red,
+indica el directorio del juego que contiene `config.json` y los checkpoints:
+
+```sh
+python3 -m examples.play_prolog_game \
+    --game-id prolog_tic_tac_toe \
+    --player-0 human --player-1 alphazero \
+    --weights checkpoints/<entrenamiento>/prolog_tic_tac_toe
+```
+
+Puedes usar cualquier combinación de agentes en ambos lados. Minimax realiza
+búsqueda alfa-beta usando estados y acciones legales reconstruidos por Prolog;
+en juegos grandes, la búsqueda completa puede tardar mucho.
