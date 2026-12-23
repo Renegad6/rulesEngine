@@ -14,9 +14,9 @@ paleta de comandos con **Codespaces: Rebuild Container**.
 
 ## Motor de reglas (MVP)
 
-El motor admite hechos ground, reglas con varias premisas, encadenamiento hacia delante hasta que no se deriven hechos nuevos y consultas que pueden devolver variables. Las premisas se comprueban en orden; usa `test(Goal)` para condiciones Prolog como comparaciones aritméticas.
+El motor admite hechos ground, reglas con varias premisas, encadenamiento hacia delante hasta que no se deriven hechos nuevos y consultas que pueden devolver variables. Las premisas se comprueban en orden; usa `test(Goal)` para condiciones Prolog como comparaciones aritméticas y `not(Goal)` para negación estratificada. Una premisa negada debe quedar ground al evaluarse, por lo que sus variables deben ligarse en premisas anteriores.
 
-Esta primera versión está pensada para reglas que derivan un conjunto finito de hechos; todavía no incluye negación ni prioridades de reglas.
+El motor rechaza ciclos de dependencias negativas. `test/1` es opaco para el análisis de estratos y debe reservarse para condiciones puras que no consulten hechos del motor. Las altas positivas amplían el cierre derivado sin borrar conclusiones; retirar un hecho usado por una regla, añadir uno usado bajo negación o cambiar reglas invalida el cierre afectado y lo reconstruye de forma diferida.
 Registrar una regla idéntica más de una vez no crea duplicados.
 
 Ejecuta el ejemplo con:
@@ -145,10 +145,13 @@ Ejecuta sus pruebas con:
 swipl -q -s tests/tic_tac_toe_event_sourced_tests.pl -g run_tests -t halt
 ```
 
-El motor actual no tiene negación estratificada ni mantenimiento de
-dependencias: el prototipo usa `test/1` para comprobar que un tablero completo
-no tenga ganador. Esa limitación debe resolverse antes de generalizar el patrón
-a juegos más grandes.
+La regla de empate usa `not/1` sobre un predicado positivo que resume si hay
+ganador. La cascada deriva un candidato a siguiente turno positivamente; la API
+comprueba primero si hay resultado terminal y no ofrece acciones en ese caso.
+Así evita introducir una dependencia negativa recursiva entre turnos. Las
+condiciones `test/1` restantes son cálculos puros. La invalidación por retirada
+o negación todavía reconstruye el cierre completo, no solo las conclusiones
+afectadas.
 
 Para enfrentar dos agentes que eligen al azar entre las acciones legales:
 

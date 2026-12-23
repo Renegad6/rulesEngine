@@ -123,14 +123,12 @@ register_rules :-
     add_rule(cm_turn_actor_rule,
              game_turn_actor(GameId, Turn, Actor),
              [
-                 turn_number(GameId, Turn),
                  cm_state(GameId, Turn, State),
                  test(cat_mouse_game:state_actor(State, Actor))
              ]),
     add_rule(cm_chance_outcome_rule,
              cm_chance_outcome(GameId, Turn, place_mouse(Node), Probability),
              [
-                 turn_number(GameId, Turn),
                  cm_state(GameId, Turn, State),
                  test(cat_mouse_game:state_actor(State, chance)),
                  cm_starting_node(GameId, Node),
@@ -139,13 +137,11 @@ register_rules :-
     add_rule(cm_legal_chance_action_rule,
              legal_action(GameId, Turn, chance, Action),
              [
-                 turn_number(GameId, Turn),
                  cm_chance_outcome(GameId, Turn, Action, _)
              ]),
     add_rule(cm_legal_mouse_move_rule,
              legal_action(GameId, Turn, mouse, move(Destination)),
              [
-                 turn_number(GameId, Turn),
                  cm_state(GameId, Turn, State),
                  test(cat_mouse_game:state_actor(State, mouse)),
                  test(cat_mouse_game:state_mouse_pos(State, MousePosition)),
@@ -154,7 +150,6 @@ register_rules :-
     add_rule(cm_legal_cat_move_rule,
              legal_action(GameId, Turn, cat, move(Destination)),
              [
-                 turn_number(GameId, Turn),
                  cm_state(GameId, Turn, State),
                  test(cat_mouse_game:state_actor(State, cat)),
                  test(cat_mouse_game:state_cat_pos(State, CatPosition)),
@@ -163,14 +158,12 @@ register_rules :-
     add_rule(cm_accept_move_rule,
              cm_accepted_move(GameId, Turn, Actor, Action),
              [
-                 turn_number(GameId, Turn),
                  cm_move_request(GameId, Turn, Actor, Action),
                  legal_action(GameId, Turn, Actor, Action)
              ]),
     add_rule(cm_next_state_rule,
              cm_state(GameId, NextTurn, NextState),
              [
-                 turn_number(GameId, Turn),
                  cm_accepted_move(GameId, Turn, Actor, Action),
                  cm_state(GameId, Turn, State),
                  test(cat_mouse_game:transition_state(State, Actor, Action, NextState)),

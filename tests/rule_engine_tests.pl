@@ -27,4 +27,38 @@ test(comparison_conditions_filter_facts) :-
 test(non_ground_facts_are_rejected, [throws(error(instantiation_error, _))]) :-
     add_fact(person(_)).
 
+test(stratified_negation_updates_after_fact_removal) :-
+    clear_knowledge_base,
+    add_fact(person(alice)),
+    add_fact(person(bob)),
+    add_fact(has_pass(alice)),
+    add_rule(can_enter_rule, can_enter(Person), [
+        person(Person),
+        not(has_pass(Person))
+    ]),
+    once(infer(can_enter(bob))),
+    assertion(\+ infer(can_enter(alice))),
+    remove_fact(has_pass(alice)),
+    once(infer(can_enter(alice))).
+
+test(retracting_base_fact_rebuilds_all_derived_facts) :-
+    clear_knowledge_base,
+    add_fact(source(a)),
+    add_fact(alternate_source(a)),
+    add_rule(derived_from_source_rule, derived(a), [source(a)]),
+    add_rule(derived_from_alternate_rule, derived(a), [alternate_source(a)]),
+    add_rule(result_rule, result(a), [derived(a)]),
+    once(infer(result(a))),
+    remove_fact(source(a)),
+    once(infer(result(a))),
+    remove_fact(alternate_source(a)),
+    assertion(\+ infer(result(a))).
+
+test(negative_dependency_cycle_is_rejected,
+     [throws(error(domain_error(stratified_rules, negative_dependency_cycle), _))]) :-
+    clear_knowledge_base,
+    add_rule(p_from_q_rule, p(X), [q(X)]),
+    add_rule(q_not_p_rule, q(X), [not(p(X))]),
+    infer(p(_)).
+
 :- end_tests(rule_engine).

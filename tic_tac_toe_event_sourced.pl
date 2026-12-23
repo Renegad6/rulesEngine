@@ -61,7 +61,12 @@ current_player(GameId, Player) :-
 current_turn(GameId, Turn, Player) :-
     require_game(GameId),
     current_version(GameId, Version),
-    (   infer(event_ttt_turn_started(GameId, Version, Player))
+    (   infer(event_ttt_result(GameId, Version, _))
+    ->  throw(error(
+            permission_error(read, current_turn, GameId),
+            context(current_turn/3, 'The game has already finished')
+        ))
+    ;   infer(event_ttt_turn_candidate(GameId, Version, Player))
     ->  Turn = Version
     ;   throw(error(
             permission_error(read, current_turn, GameId),
@@ -72,8 +77,10 @@ current_turn(GameId, Turn, Player) :-
 available_actions(GameId, Actions) :-
     require_game(GameId),
     current_version(GameId, Version),
-    (   infer(event_ttt_game_active(GameId, Version))
-    ->  infer(event_ttt_turn_started(GameId, Version, Player)),
+    (   infer(event_ttt_result(GameId, Version, _))
+    ->  Actions = []
+    ;   infer(event_ttt_turn_candidate(GameId, Version, Player))
+    ->  true,
         findall(
             play(Cell),
             infer(event_ttt_legal_action(GameId, Version, Player, Cell)),
@@ -148,17 +155,12 @@ play(GameId, Cell) :-
 
 register_rules :-
     add_rule(event_ttt_start_turn_rule,
-             event_ttt_turn_started(GameId, 1, FirstPlayer),
+             event_ttt_turn_candidate(GameId, 1, FirstPlayer),
              [
                  game_event(GameId, 0, 0, system, start(FirstPlayer))
              ]),
     add_rule(event_ttt_start_version_rule,
              event_ttt_game_version(GameId, 1),
-             [
-                 game_event(GameId, 0, 0, system, start(_))
-             ]),
-    add_rule(event_ttt_start_active_rule,
-             event_ttt_game_active(GameId, 1),
              [
                  game_event(GameId, 0, 0, system, start(_))
              ]),
@@ -171,8 +173,7 @@ register_rules :-
     add_rule(event_ttt_legal_action_rule,
              event_ttt_legal_action(GameId, Turn, Player, Cell),
              [
-                 event_ttt_game_active(GameId, Turn),
-                 event_ttt_turn_started(GameId, Turn, Player),
+                 event_ttt_turn_candidate(GameId, Turn, Player),
                  event_ttt_cell(GameId, Turn, Cell, empty)
              ]),
     add_rule(event_ttt_accept_play_rule,
@@ -227,30 +228,25 @@ register_rules :-
              [
                  event_ttt_winner(GameId, Version, Player)
              ]),
+    add_rule(event_ttt_has_winner_rule,
+             event_ttt_has_winner(GameId, Version),
+             [
+                 event_ttt_winner(GameId, Version, _)
+             ]),
     add_rule(event_ttt_draw_result_rule,
              event_ttt_result(GameId, Version, draw),
              [
                  event_ttt_full_board(GameId, Version),
-                 test(tic_tac_toe_event_sourced:no_winner(GameId, Version))
+                 not(event_ttt_has_winner(GameId, Version))
              ]),
     add_rule(event_ttt_next_turn_rule,
-             event_ttt_turn_started(GameId, NextVersion, NextPlayer),
+             event_ttt_turn_candidate(GameId, NextVersion, NextPlayer),
              [
                  event_ttt_accepted_play(GameId, Turn, Player, _),
                  event_ttt_next_player(GameId, Player, NextPlayer),
                  event_ttt_cell(GameId, NextVersion, _, empty),
-                 test(NextVersion is Turn + 1),
-                 test(tic_tac_toe_event_sourced:no_winner(GameId, NextVersion))
-             ]),
-    add_rule(event_ttt_next_active_rule,
-             event_ttt_game_active(GameId, NextVersion),
-             [
-                 event_ttt_turn_started(GameId, NextVersion, _)
+                 test(NextVersion is Turn + 1)
              ]).
-
-no_winner(GameId, Version) :-
-    facts(Facts),
-    \+ member(event_ttt_winner(GameId, Version, _), Facts).
 
 current_version(GameId, Version) :-
     findall(

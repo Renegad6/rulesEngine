@@ -161,14 +161,12 @@ register_rules :-
     add_rule(wc_turn_actor_rule,
              game_turn_actor(GameId, Turn, Actor),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_actor(State, Actor))
              ]),
     add_rule(wc_legal_choose_hideout_rule,
              legal_action(GameId, Turn, jack, choose_hideout(Circle)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, choose_hideout)),
                  test(whitechapel_game:state_actor(State, jack)),
@@ -177,7 +175,6 @@ register_rules :-
     add_rule(wc_legal_choose_crime_spot_rule,
              legal_action(GameId, Turn, jack, choose_crime_spot(Circle)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, choose_crime_spot)),
                  test(whitechapel_game:state_actor(State, jack)),
@@ -187,7 +184,6 @@ register_rules :-
     add_rule(wc_legal_place_investigator_rule,
              legal_action(GameId, Turn, investigators, place_investigator(Id, Crossing)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, place_investigators)),
                  test(whitechapel_game:state_next_investigator(State, Id)),
@@ -197,7 +193,6 @@ register_rules :-
     add_rule(wc_legal_move_jack_rule,
              legal_action(GameId, Turn, jack, move_jack(Destination)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, jack_move)),
                  test(whitechapel_game:state_actor(State, jack)),
@@ -207,7 +202,6 @@ register_rules :-
     add_rule(wc_legal_stay_investigator_rule,
              legal_action(GameId, Turn, investigators, stay(Id)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, investigators_move)),
                  test(whitechapel_game:state_next_investigator(State, Id))
@@ -215,7 +209,6 @@ register_rules :-
     add_rule(wc_legal_move_investigator_rule,
              legal_action(GameId, Turn, investigators, move_investigator(Id, Destination)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, investigators_move)),
                  test(whitechapel_game:state_next_investigator(State, Id)),
@@ -226,7 +219,6 @@ register_rules :-
     add_rule(wc_legal_search_clue_rule,
              legal_action(GameId, Turn, investigators, search_clue(Id, Circle)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, investigators_action)),
                  test(whitechapel_game:state_next_investigator(State, Id)),
@@ -236,7 +228,6 @@ register_rules :-
     add_rule(wc_legal_arrest_rule,
              legal_action(GameId, Turn, investigators, arrest(Id, Circle)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, investigators_action)),
                  test(whitechapel_game:state_next_investigator(State, Id)),
@@ -246,7 +237,6 @@ register_rules :-
     add_rule(wc_legal_pass_rule,
              legal_action(GameId, Turn, investigators, pass(Id)),
              [
-                 turn_number(GameId, Turn),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:state_phase(State, investigators_action)),
                  test(whitechapel_game:state_next_investigator(State, Id))
@@ -254,14 +244,12 @@ register_rules :-
     add_rule(wc_accept_move_rule,
              wc_accepted_move(GameId, Turn, Actor, Action),
              [
-                 turn_number(GameId, Turn),
                  wc_move_request(GameId, Turn, Actor, Action),
                  legal_action(GameId, Turn, Actor, Action)
              ]),
     add_rule(wc_next_state_rule,
              wc_state(GameId, NextTurn, NextState),
              [
-                 turn_number(GameId, Turn),
                  wc_accepted_move(GameId, Turn, Actor, Action),
                  wc_state(GameId, Turn, State),
                  test(whitechapel_game:transition_state(State, Actor, Action, NextState)),
