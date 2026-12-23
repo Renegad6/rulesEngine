@@ -18,7 +18,7 @@ prolog_game_registry:game_metadata(
         num_players:2,
         min_num_players:2,
         max_num_players:2,
-        max_chance_outcomes:6,
+        max_chance_outcomes:2,
         min_utility: -1.0,
         max_utility:1.0,
         utility_sum:0.0,
@@ -81,7 +81,7 @@ action_id(place_mouse(Node), ActionId) :-
     starting_nodes(StartingNodes),
     nth0(ActionId, StartingNodes, Node).
 
-starting_nodes([garden, park, bridge, canal, mill, square]).
+starting_nodes([garden, canal]).
 
 node_index(Node, Index) :-
     cat_mouse_game:map(Nodes, _),

@@ -99,11 +99,11 @@ swipl -q -g run_tests -t halt tests/*.pl
 
 `cat_mouse_game.pl` es un proveedor del núcleo genérico: dos jugadores alternan
 movimientos por un mapa original de 12 nodos. Al comenzar, un nodo se elige al
-azar entre seis opciones. El Ratón conoce su ubicación; el Gato solo recibe la
+azar entre `garden` y `canal`. El Ratón conoce su ubicación; el Gato solo recibe la
 pista del sector después de cada movimiento. Al moverse, el Ratón deja un rastro
 de queso en el nodo que abandona; el Gato lo descubre al entrar en ese nodo. El
 rastro dura las dos siguientes jugadas del Ratón y, al descubrirse, queda como
-pista conocida. El Ratón gana al llegar a `harbor` o `tunnel` antes de acabar la
+pista conocida. El Ratón gana al llegar a `market` o `tunnel` antes de acabar la
 ronda 8; el Gato gana al capturarlo o al agotarse las rondas.
 
 Para consultar el estado y las acciones desde SWI-Prolog:

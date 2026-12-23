@@ -87,7 +87,7 @@ class GenericOpenSpielGameTests(unittest.TestCase):
         state = game.new_initial_state()
         self.assertEqual(state.current_player(), pyspiel.PlayerId.CHANCE)
         outcomes = state.chance_outcomes()
-        self.assertEqual(len(outcomes), 6)
+        self.assertEqual(len(outcomes), 2)
         self.assertAlmostEqual(sum(probability for _, probability in outcomes), 1.0)
 
         state.apply_action(0)
@@ -100,7 +100,10 @@ class GenericOpenSpielGameTests(unittest.TestCase):
         self.assertEqual(cat_observation[14:26], [0.0] * 12)
         self.assertEqual(mouse_observation[14 + 2], 1.0)
         self.assertEqual(cat_observation[26 + 1], 1.0)
-        self.assertEqual(cat_observation[43:55], [1.0, 1.0, 1.0] + [0.0] * 9)
+        self.assertEqual(
+            cat_observation[43:55],
+            [1.0, 0.0, 1.0] + [0.0] * 9,
+        )
 
         other_state = game.new_initial_state()
         other_state.apply_action(0)

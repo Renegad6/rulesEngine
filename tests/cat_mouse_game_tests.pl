@@ -16,7 +16,9 @@ test(game_is_registered_as_imperfect_information) :-
 test(mouse_start_is_sampled_and_hidden_from_cat) :-
     initial_state(cat_mouse, SetupState),
     available_actions(cat_mouse, SetupState, chance, StartActions),
-    assertion(length(StartActions, 6)),
+    assertion(length(StartActions, 2)),
+    assertion(memberchk(place_mouse(garden), StartActions)),
+    assertion(memberchk(place_mouse(canal), StartActions)),
     apply_chance_action(
         cat_mouse, SetupState, place_mouse(garden), State
     ),
@@ -24,6 +26,24 @@ test(mouse_start_is_sampled_and_hidden_from_cat) :-
     observation(cat_mouse, State, mouse, MouseObservation),
     assertion(\+ sub_term(position(mouse, garden), CatObservation)),
     assertion(sub_term(position(mouse, garden), MouseObservation)).
+
+test(mouse_cannot_escape_on_its_first_move_from_either_start) :-
+    map(_, Exits),
+    forall(
+        member(Start, [garden, canal]),
+        ( initial_state(cat_mouse, SetupState),
+          apply_chance_action(
+              cat_mouse, SetupState, place_mouse(Start), State
+          ),
+          available_actions(cat_mouse, State, player(mouse), Actions),
+          assertion(
+              forall(
+                  member(move(Destination), Actions),
+                  \+ memberchk(Destination, Exits)
+              )
+          )
+        )
+    ).
 
 test(cat_observation_does_not_reveal_mouse_location) :-
     started_state(State),
@@ -47,7 +67,7 @@ test(possible_positions_follow_the_sector_and_movement_graph) :-
     observation(cat_mouse, State1, cat, CatObservation),
     assertion(
         sub_term(
-            possible_mouse_nodes([attic, garden, park]),
+            possible_mouse_nodes([attic, park]),
             CatObservation
         )
     ),
@@ -70,7 +90,7 @@ test(cat_finds_a_trail_only_after_entering_its_node) :-
     ),
     possible_mouse_nodes(BeliefHistories, PossibleNodes),
     assertion(memberchk(MousePosition, PossibleNodes)),
-    assertion(PossibleNodes == [bakery, square]).
+    assertion(PossibleNodes == [square]).
 
 test(trail_survives_two_following_mouse_moves) :-
     State0 = cat_mouse_state(

@@ -26,7 +26,7 @@ generic_game_engine:game_definition(
         mechanics:[board_graph, phases, hidden_information, cheese_trails],
         max_rounds:8,
         trail_lifetime_mouse_moves:2,
-        exits:[harbor, tunnel]
+        exits:[market, tunnel]
     }
 ).
 
@@ -70,7 +70,7 @@ generic_game_engine:game_chance_outcomes(
 
 chance_outcome(Probability, Node, place_mouse(Node)-Probability).
 
-starting_nodes([garden, park, bridge, canal, mill, square]).
+starting_nodes([garden, canal]).
 
 generic_game_engine:game_transition(
     cat_mouse,
@@ -389,7 +389,7 @@ map(
         node(harbor, east),
         node(tunnel, east)
     ],
-    [harbor, tunnel]
+    [market, tunnel]
 ).
 
 adjacent(First, Second) :-
