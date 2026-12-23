@@ -28,6 +28,10 @@ class CatMouseCliTests(unittest.TestCase):
     def test_cat_view_does_not_render_the_hidden_mouse_position(self) -> None:
         observation = [0.0] * 222
         observation[2] = 1.0
+        observation[43 + 1] = 1.0
+        observation[63 + 10] = 1.0
+        observation[75 + 1] = 1.0
+        observation[75 + 11] = 1.0
         observation[14 + 10] = 1.0
 
         class FakeState:
@@ -40,7 +44,32 @@ class CatMouseCliTests(unittest.TestCase):
             _render_turn(FakeState(), 0)
 
         self.assertIn("Ratón: posición oculta", output.getvalue())
-        self.assertNotIn("harbor", output.getvalue())
+        self.assertIn("[C] attic", output.getvalue())
+        self.assertIn("[?] garden", output.getvalue())
+        self.assertIn("[E] harbor (salida)", output.getvalue())
+        self.assertIn("[C] attic -> garden", output.getvalue())
+        self.assertNotIn("[M] harbor", output.getvalue())
+
+    def test_mouse_view_marks_its_position_and_discovered_trails(self) -> None:
+        observation = [0.0] * 222
+        observation[2 + 3] = 1.0
+        observation[14 + 4] = 1.0
+        observation[31 + 1] = 1.0
+        observation[75 + 3 * 12 + 4] = 1.0
+
+        class FakeState:
+            def observation_tensor(self, player: int) -> list[float]:
+                del player
+                return observation
+
+        output = StringIO()
+        with redirect_stdout(output):
+            _render_turn(FakeState(), 1)
+
+        self.assertIn("[C] market", output.getvalue())
+        self.assertIn("[M] square", output.getvalue())
+        self.assertIn("[*] garden", output.getvalue())
+        self.assertIn("[C] market -> square", output.getvalue())
 
 
 if __name__ == "__main__":

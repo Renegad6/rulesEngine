@@ -291,6 +291,7 @@ python3 -m examples.play_cat_mouse
 ```
 
 Usa `--human-player mouse` para intercambiar los roles o `--weights RUTA` para
-cargar otro directorio de entrenamiento. La interfaz muestra solo la
-observación del jugador activo; la posición del ratón se oculta durante el
-turno del gato.
+cargar otro directorio de entrenamiento. La interfaz muestra un mapa textual
+de nodos y conexiones, marcando las posiciones, rastros, posibles ubicaciones
+y salidas visibles para el jugador. La posición real del ratón se oculta durante
+el turno del gato.
