@@ -38,7 +38,14 @@ class GameEngineTests(unittest.TestCase):
     def test_generic_game_catalog_and_snapshots(self) -> None:
         with GameEngine() as engine:
             game_ids = engine.available_games()
-            self.assertEqual(game_ids, ["cat_mouse", "prolog_tic_tac_toe"])
+            self.assertEqual(
+                game_ids,
+                [
+                    "cat_mouse",
+                    "letters_from_whitechapel",
+                    "prolog_tic_tac_toe",
+                ],
+            )
 
             metadata = engine.game_info("prolog_tic_tac_toe")
             self.assertEqual(metadata["game_id"], "prolog_tic_tac_toe")

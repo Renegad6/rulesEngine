@@ -199,11 +199,16 @@ Lista los juegos registrados y entrena uno por ejecución:
 python3 -m examples.train_openspiel --list-games
 python3 -m examples.train_openspiel --game-id cat_mouse --episodes 1000
 python3 -m examples.train_openspiel \
+    --game-id letters_from_whitechapel --episodes 1000
+python3 -m examples.train_openspiel \
     --game-id prolog_tic_tac_toe --steps 10
 ```
 
-El catálogo incluye `prolog_tic_tac_toe` y `cat_mouse`. Por sus metadatos,
-`cat_mouse` selecciona REINFORCE y `prolog_tic_tac_toe` selecciona AlphaZero.
+El catálogo incluye `prolog_tic_tac_toe`, `cat_mouse` y
+`letters_from_whitechapel`. Este último codifica las acciones de Jack e
+investigadores y sus observaciones privadas desde `whitechapel_game.pl`;
+el selector elige REINFORCE por su información imperfecta.
+`cat_mouse` también selecciona REINFORCE y `prolog_tic_tac_toe` selecciona AlphaZero.
 Los modelos se guardan bajo `checkpoints/prolog_openspiel/<game-id>`:
 `policy.msgpack` y `training_config.json` para REINFORCE. El parámetro
 `--episodes` controla las partidas de self-play; `--steps` controla las
