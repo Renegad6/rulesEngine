@@ -130,6 +130,26 @@ Player = bob.
 Las casillas se numeran del 1 al 9, de izquierda a derecha y de arriba abajo.
 `game_result/2` devuelve `winner(Player)` o `draw` cuando la partida termina.
 
+### Prototipo de tres en raya dirigido por eventos
+
+`tic_tac_toe_event_sourced.pl` es un prototipo aislado: el evento `start` deriva
+el primer turno y el tablero inicial; cada evento `play(Cell)` incluye el ID de
+juego y turno, y desencadena en cascada la validación, la nueva versión del
+tablero, la victoria o el empate y, si corresponde, el siguiente turno. Las
+reglas se ordenan por dependencias y versiones, no por efectos secundarios de
+ejecución. El tres en raya existente no se reemplaza con este prototipo.
+
+Ejecuta sus pruebas con:
+
+```sh
+swipl -q -s tests/tic_tac_toe_event_sourced_tests.pl -g run_tests -t halt
+```
+
+El motor actual no tiene negación estratificada ni mantenimiento de
+dependencias: el prototipo usa `test/1` para comprobar que un tablero completo
+no tenga ganador. Esa limitación debe resolverse antes de generalizar el patrón
+a juegos más grandes.
+
 Para enfrentar dos agentes que eligen al azar entre las acciones legales:
 
 ```sh

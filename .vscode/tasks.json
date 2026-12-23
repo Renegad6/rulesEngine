@@ -43,6 +43,23 @@
 			],
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Entrenar Whitechapel (100 episodios)",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"-m",
+				"examples.train_openspiel",
+				"--game-id",
+				"letters_from_whitechapel",
+				"--episodes",
+				"100",
+				"--seed",
+				"1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }
