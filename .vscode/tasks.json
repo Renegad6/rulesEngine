@@ -30,6 +30,19 @@
 			],
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Jugar Gato y Ratón como Ratón contra la red",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"-m",
+				"examples.play_cat_mouse",
+				"--human-player",
+				"mouse"
+			],
+			"isBackground": true,
+			"problemMatcher": []
 		}
 	]
 }
