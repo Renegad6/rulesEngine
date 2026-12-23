@@ -1,7 +1,6 @@
 :- use_module(library(error)).
 :- use_module(library(http/json)).
 :- use_module(library(readutil)).
-:- use_module(tic_tac_toe).
 :- use_module(board_game, [available_actions/2]).
 :- use_module(prolog_game_registry).
 :- use_module(prolog_game_tic_tac_toe).
@@ -65,11 +64,6 @@ dispatch(Request, Result) :-
     ),
     dispatch_command(Command, Args, Result).
 
-dispatch_command(create_tic_tac_toe, Args, Result) :-
-    argument(Args, game_id, GameId),
-    argument(Args, players, Players),
-    tic_tac_toe:create_game(GameId, Players),
-    Result = _{game_id:GameId, status:active}.
 dispatch_command(available_games, _, Result) :-
     available_games(Result).
 dispatch_command(game_info, Args, Result) :-
@@ -90,26 +84,6 @@ dispatch_command(available_actions, Args, Result) :-
     argument(Args, game_id, GameId),
     available_actions(GameId, Actions),
     maplist(action_json, Actions, Result).
-dispatch_command(play, Args, Result) :-
-    argument(Args, game_id, GameId),
-    argument(Args, cell, Cell),
-    tic_tac_toe:play(GameId, Cell),
-    tic_tac_toe:game_status(GameId, Status),
-    Result = _{status:Status}.
-dispatch_command(current_player, Args, Player) :-
-    argument(Args, game_id, GameId),
-    tic_tac_toe:current_player(GameId, Player).
-dispatch_command(board, Args, Result) :-
-    argument(Args, game_id, GameId),
-    tic_tac_toe:board(GameId, Cells),
-    maplist(board_cell_json, Cells, Result).
-dispatch_command(game_status, Args, Status) :-
-    argument(Args, game_id, GameId),
-    tic_tac_toe:game_status(GameId, Status).
-dispatch_command(game_result, Args, Result) :-
-    argument(Args, game_id, GameId),
-    tic_tac_toe:game_result(GameId, GameResult),
-    result_json(GameResult, Result).
 dispatch_command(reset, _, true) :-
     clear_knowledge_base.
 dispatch_command(Command, _, _) :-
@@ -132,16 +106,8 @@ command_atom(Value, Command) :-
                     context(dispatch/2, 'Command must be a string')))
     ).
 
-action_json(play(_, Cell), _{type:play, cell:Cell}) :-
-    !.
 action_json(Action, _{term:Term}) :-
     term_string(Action, Term).
-
-board_cell_json(cell(Cell, empty), _{cell:Cell, value:empty}).
-board_cell_json(cell(Cell, mark(Player)), _{cell:Cell, value:Player}).
-
-result_json(winner(Player), _{outcome:winner, player:Player}).
-result_json(draw, _{outcome:draw}).
 
 error_response(Id, Error, _{id:Id, error:Message}) :-
     term_string(Error, Message, [quoted(true)]).

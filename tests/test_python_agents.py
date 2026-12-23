@@ -180,7 +180,7 @@ class PrologAgentTests(unittest.TestCase):
     def test_human_agent_retries_invalid_input(self) -> None:
         from python.agents import HumanAgent
 
-        with patch("builtins.input", side_effect=["invalid", "10", "5"]):
+        with patch("builtins.input", side_effect=["invalid", "10", "4"]):
             with patch("builtins.print"):
                 action = HumanAgent().choose_action(self._turn([]))
 

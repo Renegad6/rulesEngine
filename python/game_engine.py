@@ -32,14 +32,6 @@ class GameEngine:
         self._lock = threading.Lock()
         self._closed = False
 
-    def create_tic_tac_toe(
-        self, game_id: str, players: Sequence[str]
-    ) -> Dict[str, Any]:
-        return self._request(
-            "create_tic_tac_toe",
-            {"game_id": game_id, "players": list(players)},
-        )
-
     def available_games(self) -> List[str]:
         return self._request("available_games", {})
 
@@ -77,21 +69,6 @@ class GameEngine:
 
     def available_actions(self, game_id: str) -> List[Dict[str, Any]]:
         return self._request("available_actions", {"game_id": game_id})
-
-    def play(self, game_id: str, cell: int) -> Dict[str, Any]:
-        return self._request("play", {"game_id": game_id, "cell": cell})
-
-    def current_player(self, game_id: str) -> str:
-        return self._request("current_player", {"game_id": game_id})
-
-    def board(self, game_id: str) -> List[Dict[str, Any]]:
-        return self._request("board", {"game_id": game_id})
-
-    def game_status(self, game_id: str) -> str:
-        return self._request("game_status", {"game_id": game_id})
-
-    def game_result(self, game_id: str) -> Dict[str, Any]:
-        return self._request("game_result", {"game_id": game_id})
 
     def reset(self) -> None:
         self._request("reset", {})

@@ -58,10 +58,13 @@ game_status(GameId, Status) :-
 current_player(GameId, Player) :-
     require_status(GameId, active, current_player/2),
     infer(turn_number(GameId, Turn)),
-    infer(board_game(GameId, Players)),
-    length(Players, PlayerCount),
-    PlayerIndex is ((Turn - 1) mod PlayerCount) + 1,
-    nth1(PlayerIndex, Players, Player).
+    (   infer(game_turn_actor(GameId, Turn, Actor))
+    ->  Player = Actor
+    ;   infer(board_game(GameId, Players)),
+        length(Players, PlayerCount),
+        PlayerIndex is ((Turn - 1) mod PlayerCount) + 1,
+        nth1(PlayerIndex, Players, Player)
+    ).
 
 current_turn(GameId, Turn) :-
     require_status(GameId, active, current_turn/2),

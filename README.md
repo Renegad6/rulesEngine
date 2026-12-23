@@ -72,49 +72,27 @@ consultar acciones derivadas con la forma
 reglas para derivar esos hechos; el motor no depende de la lógica particular
 del juego.
 
-### Núcleo genérico para distintos tipos de juego
-
-`generic_game_engine.pl` ofrece una interfaz de estados inmutables para módulos
-de juego Prolog. Un proveedor registra metadatos y define estado inicial,
-actor actual, acciones legales, transiciones, observaciones por jugador y
-condición/resultado terminal. El núcleo valida turnos, acciones, grupos de
-acciones simultáneas y distribuciones de azar; la geometría del tablero,
-recursos, fases y reglas concretas permanecen en el proveedor del juego.
-
-El contrato admite varios jugadores, turnos secuenciales o simultáneos,
-decisiones de azar, información pública o privada y estados que representen
-mapas, grafos, recursos e inventarios. Los juegos pueden mezclar actores
-secuenciales, simultáneos y de azar declarando `dynamics:mixed` junto con
-`chance_mode:stochastic`. Esto generaliza el motor Prolog; no cambia
-automáticamente el adaptador ni el entrenador AlphaZero, que siguen limitados
-a los tipos de juego que soporta OpenSpiel AlphaZero.
-
-Ejecuta sus pruebas de contrato junto con las demás pruebas Prolog:
-
-```sh
-swipl -q -g run_tests -t halt tests/*.pl
-```
-
 ### Juego original Gato y Ratón
 
-`cat_mouse_game.pl` es un proveedor del núcleo genérico: dos jugadores alternan
-movimientos por un mapa original de 12 nodos. Al comenzar, un nodo se elige al
-azar entre `garden` y `canal`. El Ratón conoce su ubicación; el Gato solo recibe la
-pista del sector después de cada movimiento. Al moverse, el Ratón deja un rastro
-de queso en el nodo que abandona; el Gato lo descubre al entrar en ese nodo. El
-rastro dura las dos siguientes jugadas del Ratón y, al descubrirse, queda como
-pista conocida. El Ratón gana al llegar a `market` o `tunnel` antes de acabar la
-ronda 8; el Gato gana al capturarlo o al agotarse las rondas.
+`cat_mouse_game.pl` usa el motor de reglas y `board_game.pl` (misma
+arquitectura que `tic_tac_toe.pl`): dos jugadores alternan movimientos por un
+mapa original de 12 nodos. Al comenzar, un nodo se elige al azar entre `garden`
+y `canal`. El Ratón conoce su ubicación; el Gato solo recibe la pista del sector
+después de cada movimiento. Al moverse, el Ratón deja un rastro de queso en el
+nodo que abandona; el Gato lo descubre al entrar en ese nodo. El rastro dura las
+dos siguientes jugadas del Ratón y, al descubrirse, queda como pista conocida.
+El Ratón gana al llegar a `market` o `tunnel` antes de acabar la ronda 8; el
+Gato gana al capturarlo o al agotarse las rondas.
 
 Para consultar el estado y las acciones desde SWI-Prolog:
 
 ```prolog
-?- use_module(generic_game_engine).
 ?- use_module(cat_mouse_game).
-?- initial_state(cat_mouse, Setup),
-   apply_chance_action(cat_mouse, Setup, place_mouse(garden), State),
-   observation(cat_mouse, State, cat, CatView),
-   available_actions(cat_mouse, State, player(mouse), Actions).
+?- use_module(board_game).
+?- create_game(partida),
+   play(partida, place_mouse(garden)),
+   observation(partida, cat, CatView),
+   available_actions(partida, Actions).
 ```
 
 El estado completo permanece en Prolog, pero la observación del Gato omite la
@@ -162,10 +140,11 @@ swipl -q -s examples/random_tic_tac_toe.pl
 
 El cliente `python.GameEngine` mantiene un proceso SWI-Prolog abierto y usa un
 protocolo JSON Lines local, sin dependencias Python externas. Requiere que
-`swipl` esté disponible en el `PATH`. El catálogo, los metadatos y la
-reconstrucción de partidas por historial son genéricos; las operaciones
-interactivas `create_tic_tac_toe`, `play` y `board` siguen siendo específicas
-del tres en raya.
+`swipl` esté disponible en el `PATH`. Toda la API del cliente y de
+`python_bridge.pl` es genérica: catálogo (`available_games`), metadatos
+(`game_info`), reconstrucción por historial (`replay_game` y
+`replay_game_for_player`), acciones legales (`available_actions`) y reinicio
+(`reset`).
 
 Para obtener un snapshot filtrado para un jugador, usa
 `GameEngine.replay_game_for_player(game_id, instance_id, moves, viewer)`. En
@@ -184,10 +163,9 @@ También se puede usar directamente:
 from python import GameEngine
 
 with GameEngine() as engine:
-    engine.create_tic_tac_toe("partida", ["alice", "bob"])
-    acciones = engine.available_actions("partida")
-    engine.play("partida", acciones[0]["cell"])
-    print(engine.board("partida"))
+    games = engine.available_games()
+    snapshot = engine.replay_game(games[0], "partida", [])
+    print(snapshot["legal_actions"])
 ```
 
 Las excepciones del motor Prolog se propagan como `PrologEngineError`. Para

@@ -1,119 +1,231 @@
 :- module(cat_mouse_game, [
-    map/2,
+    adjacent/2,
+    chance_outcomes/2,
+    create_game/1,
+    create_game/2,
+    current_player/2,
     game_id/1,
-    possible_mouse_nodes/2
+    game_result/2,
+    game_status/2,
+    map/2,
+    observation/3,
+    play/2,
+    possible_mouse_nodes/2,
+    state/2
 ]).
 
-:- use_module(generic_game_engine, []).
-
-:- multifile generic_game_engine:game_definition/2.
-:- multifile generic_game_engine:game_initial_state/2.
-:- multifile generic_game_engine:game_current_actor/3.
-:- multifile generic_game_engine:game_legal_actions/4.
-:- multifile generic_game_engine:game_transition/5.
-:- multifile generic_game_engine:game_observation/4.
-:- multifile generic_game_engine:game_terminal/3.
+:- use_module(library(error)).
+:- use_module(board_game, [
+    advance_turn/1,
+    finish_game/2,
+    record_action/2,
+    start_game/1
+]).
+:- use_module(rule_engine, [add_fact/1, add_rule/3, infer/1]).
 
 game_id(cat_mouse).
 
-generic_game_engine:game_definition(
-    cat_mouse,
-    _{
-        players:[cat, mouse],
-        dynamics:sequential,
-        chance_mode:stochastic,
-        information:imperfect,
-        mechanics:[board_graph, phases, hidden_information, cheese_trails],
-        max_rounds:8,
-        trail_lifetime_mouse_moves:2,
-        exits:[market, tunnel]
-    }
-).
-
-generic_game_engine:game_initial_state(
-    cat_mouse,
-    cat_mouse_state(
-        1,
-        chance,
-        clock,
-        unset,
-        none,
-        [],
-        [],
-        [],
-        running
-    )
-).
-
-generic_game_engine:game_current_actor(
-    cat_mouse,
-    cat_mouse_state(_, chance, _, _, _, _, _, _, running),
-    chance
-).
-
-generic_game_engine:game_current_actor(
-    cat_mouse,
-    cat_mouse_state(_, Actor, _, _, _, _, _, _, running),
-    player(Actor)
-) :-
-    Actor \== chance.
-
-generic_game_engine:game_chance_outcomes(
-    cat_mouse,
-    cat_mouse_state(_, chance, _, _, _, _, _, _, running),
-    Outcomes
-) :-
-    starting_nodes(StartingNodes),
-    length(StartingNodes, Count),
-    Probability is 1.0 / Count,
-    maplist(chance_outcome(Probability), StartingNodes, Outcomes).
-
-chance_outcome(Probability, Node, place_mouse(Node)-Probability).
-
 starting_nodes([garden, canal]).
 
-generic_game_engine:game_transition(
-    cat_mouse,
+create_game(GameId) :-
+    create_game(GameId, [cat, mouse]).
+
+create_game(GameId, Players) :-
+    validate_ground(GameId, create_game/2),
+    must_be(list, Players),
+    (   Players == [cat, mouse]
+    ->  true
+    ;   throw(error(domain_error(cat_mouse_players, Players),
+                    context(create_game/2, 'Cat and Mouse requires players [cat, mouse]')))
+    ),
+    (   infer(cm_players(GameId, _))
+    ->  throw(error(permission_error(create, cat_mouse, GameId),
+                    context(create_game/2, 'Game ID is already in use')))
+    ;   true
+    ),
+    register_rules,
+    board_game:create_game(GameId, Players),
+    add_fact(cm_players(GameId, Players)),
+    starting_nodes(StartingNodes),
+    forall(member(Node, StartingNodes), add_fact(cm_starting_node(GameId, Node))),
+    forall(adjacent(First, Second), add_fact(cm_adjacent(GameId, First, Second))),
+    InitialState = cat_mouse_state(
+        1, chance, clock, unset, none, [], [], [], running
+    ),
+    add_fact(cm_state(GameId, 1, InitialState)),
+    start_game(GameId).
+
+current_player(GameId, Player) :-
+    require_game(GameId),
+    board_game:current_player(GameId, Player).
+
+game_status(GameId, Status) :-
+    require_game(GameId),
+    board_game:game_status(GameId, Status).
+
+game_result(GameId, Result) :-
+    require_game(GameId),
+    current_version(GameId, Turn),
+    (   once(infer(cm_result(GameId, Turn, Result)))
+    ->  true
+    ;   throw(error(permission_error(read, game_result, GameId),
+                    context(game_result/2, 'Game has not finished')))
+    ).
+
+state(GameId, State) :-
+    require_game(GameId),
+    current_version(GameId, Turn),
+    infer(cm_state(GameId, Turn, State)).
+
+chance_outcomes(GameId, Outcomes) :-
+    require_game(GameId),
+    current_version(GameId, Turn),
+    findall(
+        Action-Probability,
+        infer(cm_chance_outcome(GameId, Turn, Action, Probability)),
+        RawOutcomes
+    ),
+    sort(RawOutcomes, Outcomes).
+
+observation(GameId, Viewer, Observation) :-
+    validate_viewer(Viewer),
+    state(GameId, State),
+    build_observation(State, Viewer, Observation).
+
+play(GameId, Action) :-
+    require_game(GameId),
+    validate_ground(Action, play/2),
+    (   board_game:game_status(GameId, active)
+    ->  true
+    ;   throw(error(permission_error(play, finished_game, GameId),
+                    context(play/2, 'No moves are allowed after the game ends')))
+    ),
+    board_game:current_turn(GameId, Turn),
+    board_game:current_player(GameId, Actor),
+    board_game:available_actions(GameId, AvailableActions),
+    (   memberchk(Action, AvailableActions)
+    ->  true
+    ;   throw(error(permission_error(apply, illegal_action, Action),
+                    context(cat_mouse, 'Action is not legal in this state')))
+    ),
+    add_fact(cm_move_request(GameId, Turn, Actor, Action)),
+    once(infer(cm_accepted_move(GameId, Turn, Actor, Action))),
+    record_action(GameId, Action),
+    NextTurn is Turn + 1,
+    (   once(infer(cm_result(GameId, NextTurn, Result)))
+    ->  finish_game(GameId, Result)
+    ;   advance_turn(GameId)
+    ).
+
+% --- Declarative rule_engine rules ---
+
+register_rules :-
+    add_rule(cm_turn_actor_rule,
+             game_turn_actor(GameId, Turn, Actor),
+             [
+                 turn_number(GameId, Turn),
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_actor(State, Actor))
+             ]),
+    add_rule(cm_chance_outcome_rule,
+             cm_chance_outcome(GameId, Turn, place_mouse(Node), Probability),
+             [
+                 turn_number(GameId, Turn),
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_actor(State, chance)),
+                 cm_starting_node(GameId, Node),
+                 test(cat_mouse_game:starting_probability(Probability))
+             ]),
+    add_rule(cm_legal_chance_action_rule,
+             legal_action(GameId, Turn, chance, Action),
+             [
+                 turn_number(GameId, Turn),
+                 cm_chance_outcome(GameId, Turn, Action, _)
+             ]),
+    add_rule(cm_legal_mouse_move_rule,
+             legal_action(GameId, Turn, mouse, move(Destination)),
+             [
+                 turn_number(GameId, Turn),
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_actor(State, mouse)),
+                 test(cat_mouse_game:state_mouse_pos(State, MousePosition)),
+                 cm_adjacent(GameId, MousePosition, Destination)
+             ]),
+    add_rule(cm_legal_cat_move_rule,
+             legal_action(GameId, Turn, cat, move(Destination)),
+             [
+                 turn_number(GameId, Turn),
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_actor(State, cat)),
+                 test(cat_mouse_game:state_cat_pos(State, CatPosition)),
+                 cm_adjacent(GameId, CatPosition, Destination)
+             ]),
+    add_rule(cm_accept_move_rule,
+             cm_accepted_move(GameId, Turn, Actor, Action),
+             [
+                 turn_number(GameId, Turn),
+                 cm_move_request(GameId, Turn, Actor, Action),
+                 legal_action(GameId, Turn, Actor, Action)
+             ]),
+    add_rule(cm_next_state_rule,
+             cm_state(GameId, NextTurn, NextState),
+             [
+                 turn_number(GameId, Turn),
+                 cm_accepted_move(GameId, Turn, Actor, Action),
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:transition_state(State, Actor, Action, NextState)),
+                 test(NextTurn is Turn + 1)
+             ]),
+    add_rule(cm_winner_cat_captured_rule,
+             cm_result(GameId, Turn, winner(cat)),
+             [
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_status(State, captured))
+             ]),
+    add_rule(cm_winner_cat_timeout_rule,
+             cm_result(GameId, Turn, winner(cat)),
+             [
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_status(State, timeout))
+             ]),
+    add_rule(cm_winner_mouse_escaped_rule,
+             cm_result(GameId, Turn, winner(mouse)),
+             [
+                 cm_state(GameId, Turn, State),
+                 test(cat_mouse_game:state_status(State, escaped))
+             ]).
+
+% --- State accessors & transitions ---
+
+state_actor(cat_mouse_state(_, Actor, _, _, _, _, _, _, running), Actor).
+state_cat_pos(cat_mouse_state(_, _, CatPosition, _, _, _, _, _, _), CatPosition).
+state_mouse_pos(cat_mouse_state(_, _, _, MousePosition, _, _, _, _, _), MousePosition).
+state_status(cat_mouse_state(_, _, _, _, _, _, _, _, Status), Status).
+
+starting_probability(Probability) :-
+    starting_nodes(StartingNodes),
+    length(StartingNodes, Count),
+    Probability is 1.0 / Count.
+
+transition_state(
     cat_mouse_state(
         Round, chance, CatPosition, unset, Hint, Trails, FoundTrails, _, running
     ),
     chance,
     place_mouse(MousePosition),
-    NextState
-) :-
-    initial_belief_histories(BeliefHistories),
-    NextState = cat_mouse_state(
+    cat_mouse_state(
         Round, mouse, CatPosition, MousePosition, Hint,
         Trails, FoundTrails, BeliefHistories, running
-    ).
-
-generic_game_engine:game_legal_actions(
-    cat_mouse,
-    cat_mouse_state(_, mouse, _, MousePosition, _, _, _, _, running),
-    player(mouse),
-    Actions
+    )
 ) :-
-    findall(
-        move(Destination),
-        adjacent(MousePosition, Destination),
-        Actions
-    ).
+    initial_belief_histories(BeliefHistories).
 
-generic_game_engine:game_legal_actions(
-    cat_mouse,
-    cat_mouse_state(_, cat, CatPosition, _, _, _, _, _, running),
-    player(cat),
-    Actions
-) :-
-    findall(move(Destination), adjacent(CatPosition, Destination), Actions).
-
-generic_game_engine:game_transition(
-    cat_mouse,
+transition_state(
     cat_mouse_state(
         Round, mouse, CatPosition, MousePosition, _, Trails,
         FoundTrails, BeliefHistories, running
     ),
-    player(mouse),
+    mouse,
     move(Destination),
     NextState
 ) :-
@@ -139,13 +251,12 @@ generic_game_engine:game_transition(
         )
     ).
 
-generic_game_engine:game_transition(
-    cat_mouse,
+transition_state(
     cat_mouse_state(
         Round, cat, _, MousePosition, Hint, Trails,
         FoundTrails, BeliefHistories, running
     ),
-    player(cat),
+    cat,
     move(Destination),
     NextState
 ) :-
@@ -175,6 +286,8 @@ generic_game_engine:game_transition(
             NextTrails, NextFoundTrails, NextBeliefHistories, running
         )
     ).
+
+% --- Belief & trail helpers ---
 
 initial_belief_histories(BeliefHistories) :-
     starting_nodes(StartingNodes),
@@ -249,7 +362,7 @@ require_belief([_|_], _) :-
 require_belief([], Context) :-
     throw(error(
         domain_error(non_empty_mouse_belief, []),
-        context(game_transition/5, Context)
+        context(cat_mouse_game, Context)
     )).
 
 possible_mouse_nodes(BeliefHistories, PossibleNodes) :-
@@ -286,8 +399,9 @@ discover_trail(
         UpdatedFoundTrails = FoundTrails
     ).
 
-generic_game_engine:game_observation(
-    cat_mouse,
+% --- Observations ---
+
+build_observation(
     cat_mouse_state(
         Round, Actor, CatPosition, MousePosition, Hint, _, FoundTrails,
         BeliefHistories, Status
@@ -310,8 +424,7 @@ generic_game_engine:game_observation(
     possible_mouse_nodes(BeliefHistories, PossibleNodes),
     map(Map, Exits).
 
-generic_game_engine:game_observation(
-    cat_mouse,
+build_observation(
     cat_mouse_state(
         Round, Actor, CatPosition, _, Hint, _, FoundTrails,
         BeliefHistories, Status
@@ -333,8 +446,7 @@ generic_game_engine:game_observation(
     possible_mouse_nodes(BeliefHistories, PossibleNodes),
     map(Map, Exits).
 
-generic_game_engine:game_observation(
-    cat_mouse,
+build_observation(
     cat_mouse_state(
         Round, Actor, CatPosition, _, Hint, _, FoundTrails,
         BeliefHistories, Status
@@ -353,26 +465,34 @@ generic_game_engine:game_observation(
 ) :-
     possible_mouse_nodes(BeliefHistories, PossibleNodes).
 
-generic_game_engine:game_terminal(
-    cat_mouse,
-    cat_mouse_state(_, _, _, _, _, _, _, _, running),
-    ongoing
-).
-generic_game_engine:game_terminal(
-    cat_mouse,
-    cat_mouse_state(_, _, _, _, _, _, _, _, captured),
-    finished(winner(cat))
-).
-generic_game_engine:game_terminal(
-    cat_mouse,
-    cat_mouse_state(_, _, _, _, _, _, _, _, escaped),
-    finished(winner(mouse))
-).
-generic_game_engine:game_terminal(
-    cat_mouse,
-    cat_mouse_state(_, _, _, _, _, _, _, _, timeout),
-    finished(winner(cat))
-).
+% --- Validation helpers ---
+
+current_version(GameId, Turn) :-
+    findall(Version, infer(cm_state(GameId, Version, _)), Versions),
+    max_list(Versions, Turn).
+
+require_game(GameId) :-
+    validate_ground(GameId, cat_mouse_game),
+    (   infer(cm_players(GameId, _))
+    ->  true
+    ;   throw(error(existence_error(cat_mouse, GameId),
+                    context(cat_mouse_game, 'Game does not exist')))
+    ).
+
+validate_viewer(Viewer) :-
+    (   memberchk(Viewer, [cat, mouse, public])
+    ->  true
+    ;   throw(error(domain_error(game_viewer, Viewer),
+                    context(observation/3, 'Viewer must be public, cat, or mouse')))
+    ).
+
+validate_ground(Value, Context) :-
+    (   ground(Value)
+    ->  true
+    ;   throw(error(instantiation_error, context(Context, Value)))
+    ).
+
+% --- Map definition ---
 
 map(
     [

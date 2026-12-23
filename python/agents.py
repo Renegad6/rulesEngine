@@ -41,16 +41,12 @@ class HumanAgent:
     def choose_action(self, turn: GameTurn) -> int:
         legal_actions = turn.snapshot["legal_actions"]
         while True:
-            if turn.game_id == "prolog_tic_tac_toe":
-                prompt = "Elige casilla (1-9): "
-            else:
-                prompt = f"Elige una acción legal {legal_actions}: "
+            prompt = f"Elige una acción legal {legal_actions}: "
             try:
-                chosen = int(input(prompt))
+                action = int(input(prompt))
             except ValueError:
                 print("Introduce un número.")
                 continue
-            action = chosen - 1 if turn.game_id == "prolog_tic_tac_toe" else chosen
             if action in legal_actions:
                 return action
             print("Esa acción no es legal.")
@@ -117,12 +113,6 @@ class MinimaxAgent:
         best_value = -math.inf if maximizing else math.inf
         best_action: int | None = None
         actions = list(snapshot["legal_actions"])
-        if turn.game_id == "prolog_tic_tac_toe":
-            priority = {
-                action: index
-                for index, action in enumerate((4, 0, 2, 6, 8, 1, 3, 5, 7))
-            }
-            actions.sort(key=lambda action: priority[action])
 
         for action in actions:
             child_moves = [*moves, action]
@@ -176,7 +166,8 @@ class MinimaxAgent:
         game_id: str,
         snapshot: Mapping[str, Any],
     ) -> tuple[tuple[Any, ...], int] | None:
-        if game_id != "prolog_tic_tac_toe":
+        del game_id
+        if "observations" in snapshot:
             return None
         return (
             tuple(snapshot["observation"]),

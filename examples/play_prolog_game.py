@@ -4,22 +4,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 
-def _render(metadata: dict, snapshot: dict) -> None:
-    if metadata["game_id"] == "prolog_tic_tac_toe":
-        observation = snapshot["observation"]
-        symbols = []
-        for cell in range(9):
-            if observation[9 + cell]:
-                symbols.append("X")
-            elif observation[18 + cell]:
-                symbols.append("O")
-            else:
-                symbols.append(str(cell + 1))
-        for row in range(3):
-            print(" | ".join(symbols[row * 3 : row * 3 + 3]))
-            if row < 2:
-                print("--+---+--")
-        return
+def _render(snapshot: dict) -> None:
     print(f"Observación: {snapshot['observation']}")
     print(f"Acciones legales: {snapshot['legal_actions']}")
 
@@ -131,7 +116,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         while not snapshot["terminal"]:
             player = snapshot["current_player"]
             print(f"\nTurno de {metadata['players'][player]}")
-            _render(metadata, snapshot)
+            _render(snapshot)
             turn = GameTurn(
                 engine=engine,
                 game_id=game_id,
@@ -159,7 +144,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 )
 
         print("\nPartida terminada.")
-        _render(metadata, snapshot)
+        _render(snapshot)
         print(f"Resultado (retornos por jugador): {snapshot['returns']}")
 
 

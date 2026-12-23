@@ -421,8 +421,6 @@ class PrologObserver:
     ) -> None:
         if params:
             raise ValueError(f"Observation parameters not supported: {params}")
-        if params:
-            raise ValueError(f"Observation parameters not supported: {params}")
         self._shape = tuple(observation_shape)
         self._size = int(np.prod(self._shape))
         self.tensor = np.zeros(self._size, dtype=np.float32)

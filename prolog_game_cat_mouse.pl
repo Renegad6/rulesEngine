@@ -1,6 +1,8 @@
 :- module(prolog_game_cat_mouse, []).
 
-:- use_module(generic_game_engine, []).
+:- use_module(library(error)).
+:- use_module(board_game, [available_actions/2]).
+:- use_module(rule_engine, [clear_knowledge_base/0]).
 :- use_module(cat_mouse_game, []).
 
 :- multifile prolog_game_registry:game_metadata/2.
@@ -30,14 +32,17 @@ prolog_game_registry:game_metadata(
 ).
 
 prolog_game_registry:game_snapshot(cat_mouse, InstanceId, Moves, Snapshot) :-
-    generic_game_engine:initial_state(cat_mouse, InitialState),
-    replay_moves(Moves, InitialState, State),
+    clear_knowledge_base,
+    cat_mouse_game:create_game(InstanceId),
+    maplist(replay_action(InstanceId), Moves),
+    cat_mouse_game:game_status(InstanceId, Status),
+    cat_mouse_game:state(InstanceId, State),
     encode_observation(State, cat, CatObservation),
     encode_observation(State, mouse, MouseObservation),
-    current_player_index(State, CurrentPlayer),
-    legal_action_ids(State, LegalActions),
-    chance_action_probabilities(State, ChanceOutcomes),
-    game_returns(State, Returns, Terminal),
+    current_player_index(Status, InstanceId, CurrentPlayer),
+    legal_action_ids(Status, InstanceId, LegalActions),
+    chance_action_probabilities(Status, InstanceId, ChanceOutcomes),
+    game_returns(Status, InstanceId, Returns, Terminal),
     Snapshot = _{
         game_id:cat_mouse,
         instance_id:InstanceId,
@@ -50,30 +55,19 @@ prolog_game_registry:game_snapshot(cat_mouse, InstanceId, Moves, Snapshot) :-
         returns:Returns
     }.
 
-replay_moves([], State, State).
-replay_moves([ActionId|Moves], State, FinalState) :-
+replay_action(GameId, ActionId) :-
     must_be(integer, ActionId),
-    generic_game_engine:current_actor(cat_mouse, State, Actor),
-    replay_action(Actor, State, ActionId, NextState),
-    replay_moves(Moves, NextState, FinalState).
+    cat_mouse_game:current_player(GameId, Actor),
+    action_term_for_actor(Actor, ActionId, Action),
+    cat_mouse_game:play(GameId, Action).
 
-replay_action(chance, State, ActionId, NextState) :-
-    action_term(ActionId, place_mouse(Node)),
-    generic_game_engine:apply_chance_action(
-        cat_mouse, State, place_mouse(Node), NextState
-    ).
-replay_action(player(Player), State, ActionId, NextState) :-
-    action_term(ActionId, move(Node)),
-    generic_game_engine:apply_action(
-        cat_mouse, State, Player, move(Node), NextState
-    ).
-
-action_term(ActionId, move(Node)) :-
-    between(0, 11, ActionId),
-    node_at(ActionId, Node).
-action_term(ActionId, place_mouse(Node)) :-
+action_term_for_actor(chance, ActionId, place_mouse(Node)) :-
     starting_nodes(StartingNodes),
     nth0(ActionId, StartingNodes, Node).
+action_term_for_actor(Actor, ActionId, move(Node)) :-
+    Actor \== chance,
+    between(0, 11, ActionId),
+    node_at(ActionId, Node).
 
 action_id(move(Node), ActionId) :-
     node_index(Node, ActionId).
@@ -91,38 +85,29 @@ node_at(Index, Node) :-
     cat_mouse_game:map(Nodes, _),
     nth0(Index, Nodes, node(Node, _)).
 
-current_player_index(State, -4) :-
-    generic_game_engine:is_terminal(cat_mouse, State),
+current_player_index(finished, _, -4) :-
     !.
-current_player_index(State, Index) :-
-    generic_game_engine:current_actor(cat_mouse, State, Actor),
+current_player_index(active, GameId, Index) :-
+    cat_mouse_game:current_player(GameId, Actor),
     actor_index(Actor, Index).
 
 actor_index(chance, -1).
-actor_index(player(Player), Index) :-
-    player_index(Player, Index).
-player_index(cat, 0).
-player_index(mouse, 1).
+actor_index(cat, 0).
+actor_index(mouse, 1).
 
-legal_action_ids(State, []) :-
-    generic_game_engine:is_terminal(cat_mouse, State),
+legal_action_ids(finished, _, []) :-
     !.
-legal_action_ids(State, ActionIds) :-
-    generic_game_engine:current_actor(cat_mouse, State, Actor),
-    generic_game_engine:available_actions(cat_mouse, State, Actor, Actions),
+legal_action_ids(active, GameId, ActionIds) :-
+    available_actions(GameId, Actions),
     maplist(action_id, Actions, ActionIdsUnsorted),
     sort(ActionIdsUnsorted, ActionIds).
 
-chance_action_probabilities(State, Outcomes) :-
-    generic_game_engine:is_terminal(cat_mouse, State),
-    !,
-    Outcomes = [].
-chance_action_probabilities(State, Outcomes) :-
-    generic_game_engine:current_actor(cat_mouse, State, Actor),
+chance_action_probabilities(finished, _, []) :-
+    !.
+chance_action_probabilities(active, GameId, Outcomes) :-
+    cat_mouse_game:current_player(GameId, Actor),
     (   Actor == chance
-    ->  generic_game_engine:chance_outcomes(
-            cat_mouse, State, ActionProbabilities
-        ),
+    ->  cat_mouse_game:chance_outcomes(GameId, ActionProbabilities),
         maplist(chance_outcome_json, ActionProbabilities, Outcomes)
     ;   Outcomes = []
     ).
@@ -133,15 +118,11 @@ chance_outcome_json(Action-Probability, _{
 }) :-
     action_id(Action, ActionId).
 
-game_returns(State, Returns, Terminal) :-
-    generic_game_engine:game_result(cat_mouse, State, Result),
-    (   Result == ongoing
-    ->  Returns = [0.0, 0.0],
-        Terminal = false
-    ;   Result = finished(GameResult),
-        result_returns(GameResult, Returns),
-        Terminal = true
-    ).
+game_returns(active, _, [0.0, 0.0], false) :-
+    !.
+game_returns(finished, GameId, Returns, true) :-
+    cat_mouse_game:game_result(GameId, Result),
+    result_returns(Result, Returns).
 
 result_returns(winner(cat), [1.0, -1.0]).
 result_returns(winner(mouse), [-1.0, 1.0]).
