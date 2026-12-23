@@ -282,3 +282,15 @@ Puedes usar cualquier combinación de agentes en ambos lados. Minimax realiza
 búsqueda alfa-beta usando estados y acciones legales reconstruidos por Prolog;
 en tres en raya reutiliza posiciones repetidas con una tabla de transposiciones.
 En juegos grandes, la búsqueda completa puede tardar mucho.
+
+Para jugar Gato y Ratón contra la política directa entrenada (por defecto, el
+humano controla al gato y la red al ratón):
+
+```sh
+python3 -m examples.play_cat_mouse
+```
+
+Usa `--human-player mouse` para intercambiar los roles o `--weights RUTA` para
+cargar otro directorio de entrenamiento. La interfaz muestra solo la
+observación del jugador activo; la posición del ratón se oculta durante el
+turno del gato.

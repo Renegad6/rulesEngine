@@ -35,9 +35,13 @@ class PolicyActionMaskTests(unittest.TestCase):
     "JAX, Flax, Optax, PySpiel and SWI-Prolog are required",
 )
 class DirectPolicyTrainingTests(unittest.TestCase):
-    def test_self_play_saves_policy_and_training_metadata(self) -> None:
+    def test_saved_policy_can_choose_for_both_players(self) -> None:
         from python import GameEngine
+        from python.openspiel_game import register_game
+        from python.policy_agent import DirectPolicyAgent
         from python.policy_training import train_direct_policy
+
+        import pyspiel
 
         with GameEngine() as engine:
             metadata = engine.game_info("cat_mouse")
@@ -58,6 +62,21 @@ class DirectPolicyTrainingTests(unittest.TestCase):
             )
             self.assertEqual(config["algorithm"], "reinforce")
             self.assertEqual(config["episodes"], 1)
+
+            game = pyspiel.load_game(register_game(metadata))
+            policy = DirectPolicyAgent.load(
+                game,
+                weights_path.parent,
+                metadata,
+                seed=2,
+            )
+            state = game.new_initial_state()
+            state.apply_action(state.chance_outcomes()[0][0])
+            mouse_action = policy.choose_action(state, 1)
+            self.assertIn(mouse_action, state.legal_actions())
+            state.apply_action(mouse_action)
+            cat_action = policy.choose_action(state, 0)
+            self.assertIn(cat_action, state.legal_actions())
 
 
 if __name__ == "__main__":
