@@ -41,7 +41,6 @@ class GameEngineTests(unittest.TestCase):
             self.assertEqual(
                 game_ids,
                 [
-                    "cat_mouse",
                     "letters_from_whitechapel",
                     "prolog_tic_tac_toe",
                 ],
@@ -68,51 +67,6 @@ class GameEngineTests(unittest.TestCase):
             self.assertTrue(terminal["terminal"])
             self.assertEqual(terminal["returns"], [1, -1])
 
-    def test_cat_mouse_snapshot_keeps_observations_private(self) -> None:
-        with GameEngine() as engine:
-            metadata = engine.game_info("cat_mouse")
-            setup = engine.replay_game("cat_mouse", "cat_mouse_test", [])
-            started = engine.replay_game(
-                "cat_mouse", "cat_mouse_test", [0]
-            )
-            after_mouse_move = engine.replay_game(
-                "cat_mouse", "cat_mouse_test", [0, 2]
-            )
-            after_trail_found = engine.replay_game(
-                "cat_mouse", "cat_mouse_test", [0, 2, 3, 4, 2]
-            )
-            cat_view = engine.replay_game_for_player(
-                "cat_mouse", "cat_mouse_test", [0, 2], "cat"
-            )
-            mouse_view = engine.replay_game_for_player(
-                "cat_mouse", "cat_mouse_test", [0, 2], "mouse"
-            )
-
-        self.assertEqual(metadata["information"], "imperfect")
-        self.assertEqual(metadata["observation_shape"], [222])
-        self.assertEqual(metadata["max_chance_outcomes"], 2)
-        self.assertEqual(set(setup["legal_actions"]), {0, 1})
-        self.assertEqual(setup["current_player"], -1)
-        self.assertEqual(started["current_player"], 1)
-        self.assertEqual(after_mouse_move["current_player"], 0)
-        self.assertEqual(after_mouse_move["observations"][0][14:26], [0.0] * 12)
-        self.assertEqual(after_mouse_move["observations"][1][16], 1.0)
-        self.assertEqual(after_mouse_move["observations"][0][31:43], [0.0] * 12)
-        self.assertEqual(
-            after_mouse_move["observations"][0][43:55],
-            [1.0, 0.0, 1.0] + [0.0] * 9,
-        )
-        self.assertEqual(after_trail_found["observations"][0][33], 1.0)
-        self.assertNotIn("observations", cat_view)
-        self.assertEqual(cat_view["viewer"], "cat")
-        self.assertEqual(cat_view["observation"][14:26], [0.0] * 12)
-        self.assertEqual(
-            cat_view["observation"][43:55],
-            [1.0, 0.0, 1.0] + [0.0] * 9,
-        )
-        self.assertNotIn("observations", mouse_view)
-        self.assertEqual(mouse_view["viewer"], "mouse")
-        self.assertEqual(mouse_view["observation"][16], 1.0)
 
 if __name__ == "__main__":
     unittest.main()

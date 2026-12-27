@@ -72,38 +72,6 @@ consultar acciones derivadas con la forma
 reglas para derivar esos hechos; el motor no depende de la lógica particular
 del juego.
 
-### Juego original Gato y Ratón
-
-`cat_mouse_game.pl` usa el motor de reglas y `board_game.pl` (misma
-arquitectura que `tic_tac_toe.pl`): dos jugadores alternan movimientos por un
-mapa original de 12 nodos. Al comenzar, un nodo se elige al azar entre `garden`
-y `canal`. El Ratón conoce su ubicación; el Gato solo recibe la pista del sector
-después de cada movimiento. Al moverse, el Ratón deja un rastro de queso en el
-nodo que abandona; el Gato lo descubre al entrar en ese nodo. El rastro dura las
-dos siguientes jugadas del Ratón y, al descubrirse, queda como pista conocida.
-El Ratón gana al llegar a `market` o `tunnel` antes de acabar la ronda 8; el
-Gato gana al capturarlo o al agotarse las rondas.
-
-Para consultar el estado y las acciones desde SWI-Prolog:
-
-```prolog
-?- use_module(cat_mouse_game).
-?- use_module(board_game).
-?- create_game(partida),
-   play(partida, place_mouse(garden)),
-   observation(partida, cat, CatView),
-   available_actions(partida, Actions).
-```
-
-El estado completo permanece en Prolog, pero la observación del Gato omite la
-posición del Ratón. El proveedor Python/OpenSpiel codifica una observación
-privada para cada jugador y representa la colocación inicial como una acción
-de azar. El Gato recibe también un conjunto de posiciones posibles: se actualiza
-con los movimientos adyacentes compatibles con cada pista de sector, se
-descartan nodos ocupados o salidas cuando la partida continúa y se filtra por
-los rastros encontrados. Es un conjunto de posibilidades, no una distribución
-de probabilidades.
-
 ## Tres en raya basado en reglas
 
 `tic_tac_toe.pl` implementa un tres en raya de dos jugadores. Las jugadas
@@ -220,18 +188,17 @@ Lista los juegos registrados y entrena uno por ejecución:
 
 ```sh
 python3 -m examples.train_openspiel --list-games
-python3 -m examples.train_openspiel --game-id cat_mouse --episodes 1000
 python3 -m examples.train_openspiel \
     --game-id letters_from_whitechapel --episodes 1000
 python3 -m examples.train_openspiel \
     --game-id prolog_tic_tac_toe --steps 10
 ```
 
-El catálogo incluye `prolog_tic_tac_toe`, `cat_mouse` y
+El catálogo incluye `prolog_tic_tac_toe` y
 `letters_from_whitechapel`. Este último codifica las acciones de Jack e
 investigadores y sus observaciones privadas desde `whitechapel_game.pl`;
 el selector elige REINFORCE por su información imperfecta.
-`cat_mouse` también selecciona REINFORCE y `prolog_tic_tac_toe` selecciona AlphaZero.
+`prolog_tic_tac_toe` selecciona AlphaZero.
 Los modelos se guardan bajo `checkpoints/prolog_openspiel/<game-id>`:
 `policy.msgpack` y `training_config.json` para REINFORCE. El parámetro
 `--episodes` controla las partidas de self-play; `--steps` controla las
@@ -288,16 +255,3 @@ Puedes usar cualquier combinación de agentes en ambos lados. Minimax realiza
 búsqueda alfa-beta usando estados y acciones legales reconstruidos por Prolog;
 en tres en raya reutiliza posiciones repetidas con una tabla de transposiciones.
 En juegos grandes, la búsqueda completa puede tardar mucho.
-
-Para jugar Gato y Ratón contra la política directa entrenada (por defecto, el
-humano controla al gato y la red al ratón):
-
-```sh
-python3 -m examples.play_cat_mouse
-```
-
-Usa `--human-player mouse` para intercambiar los roles o `--weights RUTA` para
-cargar otro directorio de entrenamiento. La interfaz muestra un mapa textual
-de nodos y conexiones, marcando las posiciones, rastros, posibles ubicaciones
-y salidas visibles para el jugador. La posición real del ratón se oculta durante
-el turno del gato.

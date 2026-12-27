@@ -50,7 +50,6 @@ class GenericOpenSpielGameTests(unittest.TestCase):
             self.assertEqual(
                 engine.available_games(),
                 [
-                    "cat_mouse",
                     "letters_from_whitechapel",
                     "prolog_tic_tac_toe",
                 ],
@@ -111,62 +110,6 @@ class GenericOpenSpielGameTests(unittest.TestCase):
         state.apply_action(state.legal_actions()[0])
         self.assertEqual(state.current_player(), 1)
         self.assertTrue(all(40 <= action < 100 for action in state.legal_actions()))
-
-    def test_cat_mouse_uses_private_observations_and_chance_setup(self) -> None:
-        import pyspiel
-
-        from python import GameEngine
-        from python.openspiel_game import register_game
-
-        with GameEngine() as engine:
-            metadata = engine.game_info("cat_mouse")
-
-        game = pyspiel.load_game(register_game(metadata))
-        self.assertEqual(
-            game.get_type().information,
-            pyspiel.GameType.Information.IMPERFECT_INFORMATION,
-        )
-        self.assertEqual(
-            game.get_type().chance_mode,
-            pyspiel.GameType.ChanceMode.EXPLICIT_STOCHASTIC,
-        )
-
-        state = game.new_initial_state()
-        self.assertEqual(state.current_player(), pyspiel.PlayerId.CHANCE)
-        outcomes = state.chance_outcomes()
-        self.assertEqual(len(outcomes), 2)
-        self.assertAlmostEqual(sum(probability for _, probability in outcomes), 1.0)
-
-        state.apply_action(0)
-        self.assertEqual(state.current_player(), 1)
-        state.apply_action(2)
-        self.assertEqual(state.current_player(), 0)
-
-        cat_observation = list(state.observation_tensor(0))
-        mouse_observation = list(state.observation_tensor(1))
-        self.assertEqual(cat_observation[14:26], [0.0] * 12)
-        self.assertEqual(mouse_observation[14 + 2], 1.0)
-        self.assertEqual(cat_observation[26 + 1], 1.0)
-        self.assertEqual(
-            cat_observation[43:55],
-            [1.0, 0.0, 1.0] + [0.0] * 9,
-        )
-
-        other_state = game.new_initial_state()
-        other_state.apply_action(0)
-        other_state.apply_action(0)
-        self.assertEqual(
-            state.information_state_string(0),
-            other_state.information_state_string(0),
-        )
-
-        state.apply_action(3)
-        state.apply_action(4)
-        state.apply_action(2)
-        self.assertEqual(state.observation_tensor(0)[33], 1.0)
-        self.assertEqual(state.observation_tensor(0)[43 + 4], 1.0)
-
-        pyspiel.random_sim_test(game, num_sims=10, serialize=False, verbose=False)
 
 
 if __name__ == "__main__":

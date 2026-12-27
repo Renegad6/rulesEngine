@@ -26,7 +26,7 @@
 :- use_module(rule_engine, [add_fact/1, add_rule/3, infer/1]).
 
 % Basic rules module for Letters from Whitechapel built on rule_engine.pl +
-% board_game.pl (same architecture as tic_tac_toe.pl and cat_mouse_game.pl):
+% board_game.pl (same architecture as tic_tac_toe.pl):
 % - 2 logical players: jack vs investigators (controlling i1..i5 internally).
 % - 4 nights; night 3 has 2 crimes (all crime spots are distinct across nights).
 % - Jack picks a secret fixed hideout on night 1 (never revealed to investigators).

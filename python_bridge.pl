@@ -4,7 +4,6 @@
 :- use_module(board_game, [available_actions/2]).
 :- use_module(prolog_game_registry).
 :- use_module(prolog_game_tic_tac_toe).
-:- use_module(prolog_game_cat_mouse).
 :- use_module(prolog_game_whitechapel).
 :- use_module(rule_engine, [clear_knowledge_base/0]).
 
