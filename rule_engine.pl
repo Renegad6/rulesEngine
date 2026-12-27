@@ -1,13 +1,15 @@
 :- module(rule_engine, [
     add_fact/1,
+    add_game_players/2,
     add_rule/3,
+    active_player/2,
     clear_knowledge_base/0,
     facts/1,
     infer/1,
     remove_fact/1,
-    reset_ticks/0,
-    tick/0,
-    tick_count/1
+    reset_ticks/1,
+    tick/1,
+    tick_count/2
 ]).
 
 :- use_module(library(error)).
@@ -16,7 +18,8 @@
 :- dynamic derived_fact/1.
 :- dynamic inference_complete/0.
 :- dynamic rule/3.
-:- dynamic tick_counter/1.
+:- dynamic game_players/2.
+:- dynamic tick_counter/2.
 
 add_fact(Fact) :-
     must_be(callable, Fact),
@@ -51,7 +54,9 @@ clear_knowledge_base :-
     retractall(base_fact(_)),
     retractall(derived_fact(_)),
     retractall(inference_complete),
-    retractall(rule(_, _, _)).
+    retractall(rule(_, _, _)),
+    retractall(game_players(_, _)),
+    retractall(tick_counter(_, _)).
 
 facts(Facts) :-
     findall(Fact, fact(Fact), Facts).
@@ -258,6 +263,41 @@ fact_removed(Fact) :-
     ;   true
     ).
 
+add_game_players(GameId, Players) :-
+    must_be(atom, GameId),
+    must_be(list, Players),
+    (   game_players(GameId, _)
+    ->  true
+    ;   assertz(game_players(GameId, Players))
+    ).
+
+reset_ticks(GameId) :-
+    retractall(tick_counter(GameId, _)),
+    assertz(tick_counter(GameId, 0)).
+
+tick(GameId) :-
+    infer_all,
+    (   tick_counter(GameId, N)
+    ->  N1 is N + 1, retractall(tick_counter(GameId, _)), assertz(tick_counter(GameId, N1))
+    ;   assertz(tick_counter(GameId, 1))
+    ).
+
+tick_count(GameId, N) :-
+    (   tick_counter(GameId, N)
+    ->  true
+    ;   N = 0
+    ).
+
+active_player(GameId, Player) :-
+    game_players(GameId, Players),
+    length(Players, N),
+    (   tick_counter(GameId, Tick)
+    ->  true
+    ;   Tick = 0
+    ),
+    Index is ((Tick) mod N) + 1,
+    nth1(Index, Players, Player).
+
 predicate_used(Fact) :-
     predicate_indicator(Fact, Predicate),
     rule(_, _, Premises),
@@ -271,20 +311,3 @@ predicate_used_negatively(Fact) :-
     member(Premise, Premises),
     premise_dependency(Premise, Predicate, 1),
     !.
-
-reset_ticks :-
-    retractall(tick_counter(_)),
-    assertz(tick_counter(0)).
-
-tick :-
-    infer_all,
-    (   tick_counter(N)
-    ->  N1 is N + 1, retractall(tick_counter(_)), assertz(tick_counter(N1))
-    ;   assertz(tick_counter(1))
-    ).
-
-tick_count(N) :-
-    (   tick_counter(N)
-    ->  true
-    ;   N = 0
-    ).

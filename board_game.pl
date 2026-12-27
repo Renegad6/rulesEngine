@@ -18,12 +18,14 @@
 :- use_module(library(lists)).
 :- use_module(rule_engine, [
     add_fact/1,
+    add_game_players/2,
+    active_player/2,
     facts/1,
     infer/1,
     remove_fact/1,
-    reset_ticks/0,
-    tick/0,
-    tick_count/1
+    reset_ticks/1,
+    tick/1,
+    tick_count/2
 ]).
 
 create_game(GameId, Players) :-
@@ -45,6 +47,8 @@ create_game(GameId, Players) :-
     ;   true
     ),
     add_fact(board_game(GameId, Players)),
+    add_game_players(GameId, Players),
+    reset_ticks(GameId),
     add_fact(game_status(GameId, waiting)).
 
 start_game(GameId) :-
@@ -87,7 +91,8 @@ advance_turn(GameId) :-
     infer(turn_number(GameId, Turn)),
     NextTurn is Turn + 1,
     remove_fact(turn_number(GameId, Turn)),
-    add_fact(turn_number(GameId, NextTurn)).
+    add_fact(turn_number(GameId, NextTurn)),
+    tick(GameId).
 
 record_action(GameId, Action) :-
     validate_ground(Action, record_action/2),
@@ -180,9 +185,9 @@ validate_ground_player(Player) :-
 
 run_game_until_finished(GameId, Ticks) :-
     require_game(GameId),
-    reset_ticks,
+    reset_ticks(GameId),
     % Primer tick para estabilizar inference_complete tras create_game
-    tick,
+    tick(GameId),
     run_ticks_loop(GameId, 1, Ticks).
 
 run_ticks_loop(GameId, N, Ticks) :-
@@ -190,13 +195,13 @@ run_ticks_loop(GameId, N, Ticks) :-
     (   Status == finished
     ->  Ticks = N
     ;   facts(FactsBefore),
-        tick,
+        tick(GameId),
         facts(FactsAfter),
         (   subtract(FactsAfter, FactsBefore, NewFacts),
             NewFacts \== []
-        ->  tick_count(N1),
+        ->  tick_count(GameId, N1),
             run_ticks_loop(GameId, N1, Ticks)
-        ;   tick_count(N1),
+        ;   tick_count(GameId, N1),
             Ticks = N1
         )
     ).
