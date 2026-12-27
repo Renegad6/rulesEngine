@@ -15,10 +15,15 @@
 
 :- use_module(library(error)).
 :- use_module(library(pairs)).
+:- use_module(library(lists)).
 :- use_module(rule_engine, [
     add_fact/1,
+    facts/1,
     infer/1,
-    remove_fact/1
+    remove_fact/1,
+    reset_ticks/0,
+    tick/0,
+    tick_count/1
 ]).
 
 create_game(GameId, Players) :-
@@ -172,3 +177,26 @@ validate_ground(Value, Context) :-
 
 validate_ground_player(Player) :-
     validate_ground(Player, create_game/2).
+
+run_game_until_finished(GameId, Ticks) :-
+    require_game(GameId),
+    reset_ticks,
+    % Primer tick para estabilizar inference_complete tras create_game
+    tick,
+    run_ticks_loop(GameId, 1, Ticks).
+
+run_ticks_loop(GameId, N, Ticks) :-
+    game_status(GameId, Status),
+    (   Status == finished
+    ->  Ticks = N
+    ;   facts(FactsBefore),
+        tick,
+        facts(FactsAfter),
+        (   subtract(FactsAfter, FactsBefore, NewFacts),
+            NewFacts \== []
+        ->  tick_count(N1),
+            run_ticks_loop(GameId, N1, Ticks)
+        ;   tick_count(N1),
+            Ticks = N1
+        )
+    ).

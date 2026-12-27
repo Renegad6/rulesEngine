@@ -4,7 +4,10 @@
     clear_knowledge_base/0,
     facts/1,
     infer/1,
-    remove_fact/1
+    remove_fact/1,
+    reset_ticks/0,
+    tick/0,
+    tick_count/1
 ]).
 
 :- use_module(library(error)).
@@ -13,6 +16,7 @@
 :- dynamic derived_fact/1.
 :- dynamic inference_complete/0.
 :- dynamic rule/3.
+:- dynamic tick_counter/1.
 
 add_fact(Fact) :-
     must_be(callable, Fact),
@@ -267,3 +271,20 @@ predicate_used_negatively(Fact) :-
     member(Premise, Premises),
     premise_dependency(Premise, Predicate, 1),
     !.
+
+reset_ticks :-
+    retractall(tick_counter(_)),
+    assertz(tick_counter(0)).
+
+tick :-
+    infer_all,
+    (   tick_counter(N)
+    ->  N1 is N + 1, retractall(tick_counter(_)), assertz(tick_counter(N1))
+    ;   assertz(tick_counter(1))
+    ).
+
+tick_count(N) :-
+    (   tick_counter(N)
+    ->  true
+    ;   N = 0
+    ).
