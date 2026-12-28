@@ -1,0 +1,172 @@
+LETTERS FROM WHITECHAPEL
+Guía explicativa en español para aprender a jugar
+
+Esta guía está redactada de forma original a partir de la hoja de ayuda en inglés aportada. No es una traducción literal ni sustituye al reglamento oficial. Incluye el desarrollo completo del juego básico y las variantes descritas en la hoja.
+
+1. ¿DE QUÉ TRATA EL JUEGO?
+
+Una persona interpreta a Jack el Destripador; las demás cooperan como detectives. Jack actúa en secreto: comete un asesinato y trata de regresar a un escondite cuya ubicación solo él conoce. Los detectives intentan reconstruir sus movimientos y detenerlo. La partida comprende cuatro noches. Jack necesita sobrevivir a todas y regresar al escondite en cada una; la policía gana si lo arresta o impide que vuelva a tiempo.
+
+En el tablero hay dos tipos de lugares: círculos numerados, por los que se desplaza Jack y donde aparecen las víctimas, y cruces (cuadrados negros), por las que se desplazan los policías. Las líneas de puntos indican conexiones. Es fundamental no confundir un círculo numerado con un cruce.
+
+2. PREPARACIÓN INICIAL
+
+- Repartid los cinco colores de policía entre quienes jueguen como detectives. Cada detective recibe sus peones y ayuda de referencia.
+- Jack recibe una hoja para anotar recorridos, un lápiz y una pantalla que oculte sus anotaciones. Coloca un peón negro en la primera noche del marcador de noches.
+- Jack escoge secretamente su escondite y escribe el número en la casilla ovalada superior de su hoja. Puede escoger cualquier círculo numerado que NO sea rojo. Ese escondite permanece como su destino secreto.
+- Jack dispone de cinco marcadores rojos de escena del crimen, diecinueve pistas amarillas, ocho fichas de mujer, tres fichas de carruaje, dos de callejón y un marcador rojo del momento del crimen.
+- Los detectives preparan cinco losetas de jefe de investigación, mezcladas boca abajo; también toman cinco peones de víctima y siete fichas de patrulla policial.
+- De las siete patrullas, cinco representan policías reales identificados por color y dos son señuelos. Solo el jefe de investigación sabe cuáles son cuáles mientras estén boca abajo.
+
+3. ESTRUCTURA GENERAL DE UNA NOCHE
+
+Cada noche consta de dos partes:
+A. INFIERNO: se preparan las víctimas, se colocan patrullas y Jack decide cuándo y dónde matar.
+B. CAZA: Jack avanza ocultamente hacia su escondite y la policía busca pistas o intenta arrestarlo.
+
+Las cuatro noches son: 31 de agosto, 8 de septiembre, 30 de septiembre (dos asesinatos) y 9 de noviembre de 1888.
+
+4. PRIMERA PARTE: INFIERNO (NUEVE FASES)
+
+FASE 1. Jack prepara sus recursos.
+Al inicio de cada noche dispone de los siguientes movimientos especiales:
+- Noche 1: tres carruajes y dos callejones.
+- Noche 2: dos carruajes y dos callejones.
+- Noche 3: dos carruajes y un callejón.
+- Noche 4: un carruaje y un callejón.
+Son recursos de esa noche; no se guardan los no utilizados para otra.
+
+FASE 2. Jack coloca posibles víctimas.
+Elige las fichas de mujer correspondientes y las distribuye boca abajo en círculos numerados rojos. Algunas tienen una marca roja y son objetivos auténticos; las otras son señuelos.
+- Noche 1: ocho fichas, cinco auténticas.
+- Noche 2: siete fichas, cuatro auténticas.
+- Noche 3: seis fichas, tres auténticas.
+- Noche 4: cuatro fichas, una auténtica.
+Desde la segunda noche no puede colocarlas sobre círculos rojos que ya contengan una escena del crimen. Jack mantiene oculto cuáles son los objetivos reales hasta que se revelen.
+
+FASE 3. La policía establece las patrullas.
+Se revela la siguiente loseta de jefe de investigación. El detective que controla ese color dirige la noche.
+- Noche 1: el jefe coloca las siete fichas de patrulla boca abajo en cruces con borde amarillo.
+- Noches posteriores: cinco fichas van a los cruces donde acabaron los cinco policías la noche anterior; las otras dos van a cruces amarillos que no estaban ocupados al finalizar esa noche. Los colores no tienen por qué coincidir con los policías que ocuparon antes esos cruces, y cualquiera puede ser un señuelo.
+
+FASE 4. Se revelan las víctimas.
+Se ponen boca arriba las fichas de mujer. Las que tienen marca roja se sustituyen por peones de víctima; las demás se retiran. El marcador del momento del crimen se coloca en el número romano I del registro de movimientos.
+
+FASE 5. Jack decide matar o esperar.
+Puede elegir una de las víctimas presentes y sustituir su peón por un marcador rojo de escena del crimen. Si mata, se retira el peón correspondiente y una ficha de mujer marcada, y se pasa a la fase 8. Si espera, se pasa a la fase 6. Al llegar el marcador del momento del crimen al número romano V, ya no puede esperar: debe matar. En la tercera noche hay dos asesinatos, como se explica más adelante.
+
+FASE 6. La tensión aumenta.
+La policía adelanta el marcador del momento del crimen al siguiente número romano. El jefe mueve cada víctima a un círculo numerado vecino y libre, siguiendo las líneas de puntos. Una víctima no puede terminar junto a una ficha de patrulla, atravesar una patrulla ni terminar sobre una escena del crimen. Si no tiene ningún destino permitido, permanece donde está.
+
+FASE 7. Jack revela una patrulla.
+Jack escoge una ficha de patrulla y la pone boca arriba. Si es un señuelo, se retira; si representa a un policía, permanece visible. Se vuelve a la fase 5 para que Jack decida nuevamente si mata o espera.
+
+FASE 8. Se establece el punto de partida de Jack.
+Jack anota en secreto el número del círculo donde ha dejado la escena del crimen, en la casilla de la noche correspondiente al número romano del momento del crimen. Esa es su posición inicial real. Coloca su segundo peón negro sobre ese mismo número del registro de movimientos del tablero.
+
+FASE 9. Aparece la policía.
+Se revelan las patrullas restantes. Las fichas auténticas se sustituyen por los peones policiales de su color y los señuelos se retiran. También se retiran todas las víctimas que aún queden. Empieza la caza.
+
+5. SEGUNDA PARTE: CAZA (TRES FASES QUE SE REPITEN)
+
+FASE 1. Movimiento secreto de Jack.
+Jack pasa de su círculo numerado actual a otro conectado por las líneas de puntos. No puede atravesar un cruce ocupado por un policía. Escribe el número de destino en la siguiente casilla libre de la fila de esa noche, sin enseñarlo, y adelanta su peón una posición en el registro de movimientos. Puede gastar un movimiento especial en lugar de un movimiento normal.
+
+Si llega a su escondite mediante un movimiento NORMAL, puede anunciar que ha escapado: termina la noche. No puede declarar la huida en el mismo movimiento especial con el que entra en su escondite.
+
+Jack pierde si queda sin movimientos legales o si agota las quince casillas de su hoja sin regresar y declarar su escape.
+
+FASE 2. Desplazamiento de los detectives.
+Empezando por el jefe y continuando en sentido horario, los jugadores mueven sus peones policiales. Cada peón puede desplazarse cero, uno o dos cruces por las conexiones, sin contar los círculos numerados como pasos. Puede atravesar cruces ocupados por otros policías, pero no terminar en uno ocupado. Si alguien controla varios peones, decide en qué orden moverlos.
+
+FASE 3. Acción de cada policía.
+De nuevo desde el jefe y en sentido horario, cada peón realiza UNA acción: buscar pistas O intentar un arresto. Solo puede actuar sobre círculos numerados conectados directamente al cruce donde está.
+
+BUSCAR PISTAS:
+El detective anuncia un círculo adyacente. Jack consulta toda la fila de la noche actual, no solo su posición más reciente. Si alguna de las posiciones registradas coincide, coloca allí una pista amarilla y termina la acción de ese policía. Si no coincide, el detective puede probar otro círculo adyacente, y así hasta hallar una pista o agotar los círculos que puede revisar. Una pista indica que Jack estuvo allí en algún momento de esa noche, no necesariamente que siga allí.
+
+INTENTAR ARRESTAR:
+El detective anuncia UN solo círculo adyacente. Si coincide exactamente con la posición actual de Jack (última casilla escrita en su hoja), Jack es detenido y gana la policía. Si no coincide, termina la acción de ese policía. No se prueban otros círculos con esa misma acción.
+
+Si todos los policías han actuado y no hay victoria ni huida, se vuelve a la fase 1: Jack vuelve a desplazarse.
+
+6. FIN DE UNA NOCHE Y FIN DE LA PARTIDA
+
+Cuando Jack declara correctamente que ha llegado a su escondite, se termina la caza. Se quitan las pistas amarillas del tablero, pero se conservan los policías en sus cruces y los marcadores rojos de escena del crimen. Se retiran del registro de movimientos el peón de Jack y las fichas especiales empleadas. Si se juega con pistas falsas, se descartan las que no se hayan utilizado. Jack avanza el indicador a la siguiente noche y se comienza otra vez por la fase 1 de Infierno.
+
+Jack gana al concluir la cuarta noche si ha cometido los cinco asesinatos previstos y ha regresado a su escondite sin ser arrestado. La policía gana inmediatamente al arrestarlo o si Jack no puede regresar dentro de los movimientos disponibles.
+
+7. MOVIMIENTOS ESPECIALES DE JACK
+
+CARRUAJE:
+Jack recorre dos tramos consecutivos entre círculos numerados en una única acción especial. Puede pasar por cruces ocupados por policías. Los dos círculos de destino deben ser diferentes entre sí y distintos del círculo inicial. Escribe ambos destinos, por orden, en dos casillas sucesivas de su hoja; adelanta dos posiciones su peón en el registro y coloca la ficha de carruaje sobre ambas posiciones. Consume, por tanto, dos espacios del límite de movimientos.
+
+CALLEJÓN:
+Jack cruza una manzana de edificios desde un círculo de su perímetro hasta cualquier otro círculo numerado del perímetro de esa misma manzana. Una manzana es una zona cerrada sin interrupciones por líneas de puntos. Anota el destino y coloca la ficha de callejón sobre la posición correspondiente del registro.
+
+IMPORTANTE: los movimientos especiales no son opcionales una vez anunciados: se aplica íntegramente su efecto. Nunca sirven como último movimiento para declarar la llegada al escondite.
+
+8. PARTICULARIDAD DE LA TERCERA NOCHE
+
+El 30 de septiembre Jack debe elegir DOS víctimas en la fase 5 de Infierno y colocar dos escenas del crimen. Anota los dos círculos en casillas consecutivas de su hoja, empezando por la casilla del momento del crimen; puede decidir el orden. El segundo círculo se considera su posición actual, y el desplazamiento entre ambas escenas consume su primer movimiento de esa noche.
+
+Por ello, la caza de esa noche NO empieza con otro movimiento de Jack: empieza directamente por la fase 2, movimiento de los policías. Jack sitúa su peón de registro una posición a la derecha del marcador del momento del crimen. La policía conoce los dos lugares del crimen, pero no cuál de los dos es el último lugar de Jack.
+
+9. REGLAS OPCIONALES: RECURSOS DE JACK
+
+CARTAS DE JACK:
+Si se incluyen, Jack recibe las cartas al preparar la partida. En las noches 2, 3 y 4 puede usar como máximo una carta por noche, después de que se hayan colocado las patrullas. Cada carta se descarta tras aplicarse.
+
+- Dear Boss: durante la fase 3 de Infierno, mueve sin consultar su cara una patrulla situada en la sección A/a o C/b a un cruce amarillo libre.
+- Saucy Jacky: durante la fase 3 de Infierno, Jack selecciona dos patrullas de las secciones B/a o B/b; el jefe de investigación traslada ambas a otros cruces amarillos libres.
+- From Hell: durante la fase 3 de Infierno, Jack mueve sin consultar su cara una patrulla de A/b o C/a a un cruce amarillo libre.
+- Goulston Street: se juega durante la caza, entre el movimiento de Jack y el de la policía. Jack señala un policía rojo, verde o azul; el jefe decide si mueve ese policía o el marrón al cruce de borde rojo de Goulston Street (A5/b8). El movimiento se realiza inmediatamente.
+
+PISTAS FALSAS:
+Jack comienza con tres marcadores azules de pista falsa. Por cada cinco pistas amarillas que haya tenido que revelar a la policía durante una noche, obtiene un marcador azul. Al inicio de la fase 3 de Caza puede colocarlo sobre cualquier círculo numerado. Ese círculo queda bloqueado durante el resto de la noche para búsquedas y arrestos policiales.
+
+10. REGLAS OPCIONALES: VENTAJAS POLICIALES
+
+APRESURARSE:
+Durante la fase 3 de Caza, un policía que aún no haya actuado puede optar por desplazarse a un cruce vecino, en lugar de buscar o arrestar.
+
+ARRESTOS POR ZONA:
+En lugar de declarar un único círculo, el policía declara todos los círculos numerados adyacentes a su cruce. Si Jack está en cualquiera de ellos, es detenido. En caso contrario, no se revela información adicional.
+
+ATRÁPAME SI PUEDES:
+Al escoger el escondite, Jack no puede elegir ni un círculo rojo ni ningún círculo numerado adyacente a uno rojo.
+
+SÉ DÓNDE VIVES:
+En la fase 3 de Infierno, si la loseta del jefe revelada es Swanson (marrón) o Abberline (rojo), el jefe puede intentar una vez en toda la partida adivinar el escondite de Jack, anunciando cualquier círculo numerado del tablero. Si acierta, la policía gana de inmediato.
+
+11. EJEMPLO DIDÁCTICO DE UNA RONDA DE CAZA
+
+Supongamos que Jack ha anotado en secreto 40, luego 41 y después 42 durante esta noche. Su posición actual es 42. Un policía se encuentra en un cruce conectado con los círculos 41 y 42.
+
+- Si ese policía busca pistas en 41, Jack debe colocar una pista, porque pasó por allí. La búsqueda de ese policía termina.
+- Si, en cambio, intenta arrestar en 41, falla, porque Jack ya no está allí.
+- Si intenta arrestar en 42, acierta y gana la policía.
+
+Los números del ejemplo son ilustrativos: hay que verificar las conexiones reales en el tablero antes de aplicar cualquier movimiento o acción.
+
+12. RECORDATORIO PARA LA PRIMERA PARTIDA
+
+1) Jack elige escondite secreto; la policía reparte colores.
+2) Infierno: recursos, mujeres, patrullas, revelación de víctimas.
+3) Jack mata o espera; si espera, las víctimas se mueven y se revela una patrulla.
+4) Tras el crimen, Jack registra dónde empieza y la policía aparece.
+5) Caza: Jack se mueve en secreto; los policías se desplazan; cada policía busca pistas o arresta.
+6) Se repite la caza hasta que Jack escapa, es detenido o agota sus movimientos.
+7) Si escapa, se conservan policías y escenas del crimen para la noche siguiente.
+8) En la tercera noche se cometen dos asesinatos y la caza comienza con el movimiento policial.
+
+DUDAS QUE CONVIENE EVITAR
+
+- Una pista demuestra presencia durante la noche, no presencia actual.
+- Buscar permite comprobar varios círculos vecinos hasta encontrar una pista; arrestar normalmente permite comprobar solo uno.
+- Jack usa círculos numerados; los policías ocupan cruces.
+- El carruaje gasta dos posiciones del registro, aunque sea una sola acción especial.
+- Jack no puede completar la huida con un movimiento especial.
+- Los marcadores de escena del crimen permanecen entre noches; las pistas amarillas no.
+
+Fuente de trabajo: hoja de ayuda «Letters from Whitechapel», v1 (abril de 2016), The Esoteric Order of Gamers / Universal Head, aportada por el usuario. Es un resumen de reglas, no el reglamento oficial completo.
