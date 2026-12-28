@@ -208,7 +208,8 @@ El entrenador AlphaZero también se puede ejecutar por separado con
 `examples.train_openspiel_alpha_zero`; ese comando solo admite juegos
 deterministas de información perfecta y conserva la opción
 `--resume-checkpoint N`. Si el motor registra varios juegos, `--game-id` es
-obligatorio.
+obligatorio. Guarda un checkpoint con número propio en cada paso para evitar
+que los actores lean un checkpoint temporal mientras se está sobrescribiendo.
 
 Para incorporar otro juego, sus reglas Prolog también deben publicar el contrato
 de `prolog_game_registry`: `game_metadata/2` declara el ID, jugadores, tamaño
