@@ -19,7 +19,6 @@
 :- use_module(rule_engine, [
     add_fact/1,
     add_game_players/2,
-    active_player/2,
     facts/1,
     infer/1,
     remove_fact/1,
@@ -91,8 +90,7 @@ advance_turn(GameId) :-
     infer(turn_number(GameId, Turn)),
     NextTurn is Turn + 1,
     remove_fact(turn_number(GameId, Turn)),
-    add_fact(turn_number(GameId, NextTurn)),
-    tick(GameId).
+    add_fact(turn_number(GameId, NextTurn)).
 
 record_action(GameId, Action) :-
     validate_ground(Action, record_action/2),
@@ -107,7 +105,8 @@ record_action(GameId, Action) :-
     ;   max_list(Sequences, LastSequence),
         Sequence is LastSequence + 1
     ),
-    add_fact(game_action(GameId, Turn, Sequence, Player, Action)).
+    add_fact(game_action(GameId, Turn, Sequence, Player, Action)),
+    tick(GameId).
 
 actions(GameId, Actions) :-
     require_game(GameId),

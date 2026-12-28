@@ -60,7 +60,7 @@ board(GameId, Cells) :-
 
 current_player(GameId, Player) :-
     require_game(GameId),
-    rule_engine:active_player(GameId, Player).
+    board_game:current_player(GameId, Player).
 
 game_status(GameId, Status) :-
     require_game(GameId),

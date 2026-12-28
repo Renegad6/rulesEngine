@@ -65,6 +65,10 @@ al motor retirar un hecho ground concreto al actualizar estado mutable.
 Cada `GameId` debe ser único dentro de la base de conocimiento. `clear_knowledge_base/0`
 borra todas las partidas además de las reglas y hechos de la aplicación.
 
+El reloj de simulación es independiente del turno lógico: cada acción registrada
+avanza un tick; `advance_turn/1` solo cambia el turno. El jugador actual se
+determina por el turno, no por el contador de ticks.
+
 `board_game:available_actions(GameId, Actions)` es la consulta común para todos
 los juegos. El motor obtiene el jugador y turno actuales y usa `infer/1` para
 consultar acciones derivadas con la forma

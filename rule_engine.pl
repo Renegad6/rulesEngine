@@ -295,7 +295,7 @@ active_player(GameId, Player) :-
     ->  true
     ;   Tick = 0
     ),
-    Index is ((Tick) mod N) + 1,
+    Index is (Tick mod N) + 1,
     nth1(Index, Players, Player).
 
 predicate_used(Fact) :-

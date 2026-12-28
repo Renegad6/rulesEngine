@@ -2,7 +2,7 @@
 
 :- use_module('../tic_tac_toe').
 :- use_module('../board_game', [available_actions/2]).
-:- use_module('../rule_engine', [clear_knowledge_base/0]).
+:- use_module('../rule_engine', [clear_knowledge_base/0, tick/1, tick_count/2]).
 
 test(legal_moves_are_inferred_and_play_updates_the_board,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
@@ -24,6 +24,16 @@ test(legal_moves_are_inferred_and_play_updates_the_board,
         play(game, 4), play(game, 6), play(game, 7),
         play(game, 8), play(game, 9)
     ]).
+
+test(simulation_tick_does_not_change_the_current_player,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
+    create_game(game, [alice, bob]),
+    tick(game),
+    current_player(game, alice),
+    tick_count(game, 1),
+    play(game, 5),
+    current_player(game, bob),
+    tick_count(game, 2).
 
 test(winning_line_finishes_game,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-

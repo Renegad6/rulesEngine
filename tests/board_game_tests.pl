@@ -1,7 +1,13 @@
 :- begin_tests(board_game).
 
 :- use_module('../board_game').
-:- use_module('../rule_engine', [add_fact/1, add_rule/3, clear_knowledge_base/0, infer/1]).
+:- use_module('../rule_engine', [
+    add_fact/1,
+    add_rule/3,
+    clear_knowledge_base/0,
+    infer/1,
+    tick_count/2
+]).
 
 test(turns_rounds_and_action_history,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
@@ -22,6 +28,21 @@ test(turns_rounds_and_action_history,
         action(1, 1, alice, move(1, 2)),
         action(1, 2, alice, move(3, 4))
     ]).
+
+test(simulation_ticks_advance_on_actions_not_turn_changes,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
+    create_game(checkers, [alice, bob]),
+    start_game(checkers),
+    tick_count(checkers, 0),
+    record_action(checkers, move(1, 2)),
+    tick_count(checkers, 1),
+    current_turn(checkers, 1),
+    advance_turn(checkers),
+    tick_count(checkers, 1),
+    current_turn(checkers, 2),
+    record_action(checkers, move(3, 4)),
+    tick_count(checkers, 2),
+    current_turn(checkers, 2).
 
 test(custom_rules_can_infer_from_game_actions,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
