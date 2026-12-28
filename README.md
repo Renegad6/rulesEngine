@@ -5,7 +5,9 @@ rules engine prolog
 
 Abre el repositorio en GitHub Codespaces y espera a que se construya el contenedor.
 El contenedor instala SWI-Prolog, Python 3 y OpenSpiel, además de JAX, Flax,
-Chex, Optax y Orbax Checkpoint para el entrenador AlphaZero. Los paquetes Python
+Chex, Optax y Orbax Checkpoint para el entrenador AlphaZero. También incluye
+el verificador de modelos Electrum (Java), disponible como `electrum` en el
+`PATH`. Los paquetes Python
 quedan en un entorno virtual que se activa automáticamente mediante `PATH`.
 
 En la terminal, inicia SWI-Prolog con `swipl` y sal con `halt.`. Si cambias la

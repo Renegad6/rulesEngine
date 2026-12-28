@@ -7,7 +7,17 @@ RUN apt-get update \
         python3-dev \
         python3-pip \
         python3-venv \
+        openjdk-21-jre-headless \
+        ca-certificates \
+        curl \
     && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL -o /opt/electrum.jar \
+        https://github.com/haslab/Electrum/releases/download/v1.2/electrum-1.2.2.jar \
+    && chmod 644 /opt/electrum.jar
+
+RUN printf '#!/bin/sh\nexec java -jar /opt/electrum.jar "$@"\n' > /usr/local/bin/electrum \
+    && chmod +x /usr/local/bin/electrum
 
 RUN python3 -m venv /opt/venv
 
