@@ -69,6 +69,15 @@ El reloj de simulación es independiente del turno lógico: cada acción registr
 avanza un tick; `advance_turn/1` solo cambia el turno. El jugador actual se
 determina por el turno, no por el contador de ticks.
 
+El motor base conserva un historial por partida en hechos
+`engine_event(GameId, Tick, Sequence, Type, Data)`. Registra automáticamente las
+altas y bajas de hechos base que tengan el `GameId` como primer argumento; no
+registra hechos derivados. `board_game` añade eventos semánticos como acciones
+registradas, cambios de turno y finalización. Las reglas pueden consultar
+`engine_event/5` como cualquier otro hecho, y `game_events/2` devuelve el historial
+ordenado. Los eventos son inmutables hasta `clear_knowledge_base/0`; el reloj no
+se puede reiniciar mientras haya historial, para mantener los ticks monotónicos.
+
 `board_game:available_actions(GameId, Actions)` es la consulta común para todos
 los juegos. El motor obtiene el jugador y turno actuales y usa `infer/1` para
 consultar acciones derivadas con la forma

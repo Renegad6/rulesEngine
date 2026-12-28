@@ -21,6 +21,7 @@
     add_game_players/2,
     facts/1,
     infer/1,
+    record_game_event/3,
     remove_fact/1,
     reset_ticks/1,
     tick/1,
@@ -45,15 +46,17 @@ create_game(GameId, Players) :-
                     context(create_game/2, 'Game ID is already in use')))
     ;   true
     ),
-    add_fact(board_game(GameId, Players)),
     add_game_players(GameId, Players),
     reset_ticks(GameId),
-    add_fact(game_status(GameId, waiting)).
+    add_fact(board_game(GameId, Players)),
+    add_fact(game_status(GameId, waiting)),
+    record_game_event(GameId, game_created, Players).
 
 start_game(GameId) :-
     require_status(GameId, waiting, start_game/1),
     add_fact(turn_number(GameId, 1)),
-    replace_status(GameId, active).
+    replace_status(GameId, active),
+    record_game_event(GameId, game_started, true).
 
 game_players(GameId, Players) :-
     require_game(GameId),
@@ -90,7 +93,8 @@ advance_turn(GameId) :-
     infer(turn_number(GameId, Turn)),
     NextTurn is Turn + 1,
     remove_fact(turn_number(GameId, Turn)),
-    add_fact(turn_number(GameId, NextTurn)).
+    add_fact(turn_number(GameId, NextTurn)),
+    record_game_event(GameId, turn_advanced, turn(Turn, NextTurn)).
 
 record_action(GameId, Action) :-
     validate_ground(Action, record_action/2),
@@ -105,8 +109,13 @@ record_action(GameId, Action) :-
     ;   max_list(Sequences, LastSequence),
         Sequence is LastSequence + 1
     ),
+    tick(GameId),
     add_fact(game_action(GameId, Turn, Sequence, Player, Action)),
-    tick(GameId).
+    record_game_event(
+        GameId,
+        action_recorded,
+        action(Turn, Sequence, Player, Action)
+    ).
 
 actions(GameId, Actions) :-
     require_game(GameId),
@@ -135,7 +144,8 @@ finish_game(GameId, Result) :-
     require_status(GameId, active, finish_game/2),
     validate_result(GameId, Result),
     replace_status(GameId, finished),
-    add_fact(game_result(GameId, Result)).
+    add_fact(game_result(GameId, Result)),
+    record_game_event(GameId, game_finished, Result).
 
 validate_result(_, draw) :-
     !.
@@ -184,23 +194,23 @@ validate_ground_player(Player) :-
 
 run_game_until_finished(GameId, Ticks) :-
     require_game(GameId),
-    reset_ticks(GameId),
+    tick_count(GameId, InitialTick),
     % Primer tick para estabilizar inference_complete tras create_game
     tick(GameId),
-    run_ticks_loop(GameId, 1, Ticks).
+    run_ticks_loop(GameId, InitialTick, Ticks).
 
-run_ticks_loop(GameId, N, Ticks) :-
+run_ticks_loop(GameId, InitialTick, Ticks) :-
     game_status(GameId, Status),
     (   Status == finished
-    ->  Ticks = N
+    ->  tick_count(GameId, CurrentTick),
+        Ticks is CurrentTick - InitialTick
     ;   facts(FactsBefore),
         tick(GameId),
         facts(FactsAfter),
         (   subtract(FactsAfter, FactsBefore, NewFacts),
             NewFacts \== []
-        ->  tick_count(GameId, N1),
-            run_ticks_loop(GameId, N1, Ticks)
-        ;   tick_count(GameId, N1),
-            Ticks = N1
+        ->  run_ticks_loop(GameId, InitialTick, Ticks)
+        ;   tick_count(GameId, CurrentTick),
+            Ticks is CurrentTick - InitialTick
         )
     ).

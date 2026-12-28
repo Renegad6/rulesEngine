@@ -37,15 +37,16 @@ prolog_game_registry:game_snapshot(
     Moves,
     Snapshot
 ) :-
+    normalize_instance_id(InstanceId, GameId),
     clear_knowledge_base,
-    whitechapel_game:create_game(InstanceId),
-    maplist(replay_action(InstanceId), Moves),
-    whitechapel_game:game_status(InstanceId, Status),
-    encode_observation(InstanceId, jack, JackObservation),
-    encode_observation(InstanceId, investigators, InvestigatorObservation),
-    current_player_index(Status, InstanceId, CurrentPlayer),
-    legal_action_ids(Status, InstanceId, LegalActions),
-    game_returns(Status, InstanceId, Returns, Terminal),
+    whitechapel_game:create_game(GameId),
+    maplist(replay_action(GameId), Moves),
+    whitechapel_game:game_status(GameId, Status),
+    encode_observation(GameId, jack, JackObservation),
+    encode_observation(GameId, investigators, InvestigatorObservation),
+    current_player_index(Status, GameId, CurrentPlayer),
+    legal_action_ids(Status, GameId, LegalActions),
+    game_returns(Status, GameId, Returns, Terminal),
     Snapshot = _{
         game_id:letters_from_whitechapel,
         instance_id:InstanceId,
@@ -57,6 +58,17 @@ prolog_game_registry:game_snapshot(
         terminal:Terminal,
         returns:Returns
     }.
+
+normalize_instance_id(InstanceId, GameId) :-
+    (   atom(InstanceId)
+    ->  GameId = InstanceId
+    ;   string(InstanceId)
+    ->  atom_string(GameId, InstanceId)
+    ;   throw(error(
+            type_error(atom_or_string, InstanceId),
+            context(game_snapshot/4, 'Instance ID must be an atom or string')
+        ))
+    ).
 
 replay_action(GameId, ActionId) :-
     must_be(integer, ActionId),

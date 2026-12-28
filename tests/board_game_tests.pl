@@ -6,6 +6,7 @@
     add_rule/3,
     clear_knowledge_base/0,
     infer/1,
+    game_events/2,
     tick_count/2
 ]).
 
@@ -36,6 +37,11 @@ test(simulation_ticks_advance_on_actions_not_turn_changes,
     tick_count(checkers, 0),
     record_action(checkers, move(1, 2)),
     tick_count(checkers, 1),
+    game_events(checkers, Events),
+    assertion(member(
+        event(1, _, action_recorded, action(1, 1, alice, move(1, 2))),
+        Events
+    )),
     current_turn(checkers, 1),
     advance_turn(checkers),
     tick_count(checkers, 1),

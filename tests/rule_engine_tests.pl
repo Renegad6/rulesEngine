@@ -54,6 +54,72 @@ test(retracting_base_fact_rebuilds_all_derived_facts) :-
     remove_fact(alternate_source(a)),
     assertion(\+ infer(result(a))).
 
+test(base_fact_mutations_are_logged_per_game,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
+    add_game_players(history_game, [alice, bob]),
+    reset_ticks(history_game),
+    add_fact(game_value(history_game, initial)),
+    tick(history_game),
+    remove_fact(game_value(history_game, initial)),
+    game_events(history_game, Events),
+    assertion(once(member(
+        event(0, _, fact_added, game_value(history_game, initial)),
+        Events
+    ))),
+    assertion(once(member(
+        event(1, _, fact_removed, game_value(history_game, initial)),
+        Events
+    ))).
+
+test(game_events_are_available_to_rules_and_derived_facts_are_not_logged,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
+    add_game_players(history_game, [alice, bob]),
+    reset_ticks(history_game),
+    add_rule(
+        derived_from_history_rule,
+        history_action(history_game, Player),
+        [engine_event(history_game, _, _, action_recorded, Player)]
+    ),
+    record_game_event(history_game, action_recorded, alice),
+    once(infer(history_action(history_game, alice))),
+    add_rule(
+        derived_fact_rule,
+        derived_value(history_game),
+        [source_value(history_game)]
+    ),
+    add_fact(source_value(history_game)),
+    once(infer(derived_value(history_game))),
+    game_events(history_game, Events),
+    assertion(once(member(event(0, _, action_recorded, alice), Events))),
+    assertion(\+ member(
+        event(_, _, fact_added, derived_value(history_game)),
+        Events
+    )).
+
+test(rules_can_match_events_from_the_previous_tick,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
+    add_game_players(history_game, [alice, bob]),
+    reset_ticks(history_game),
+    record_game_event(history_game, action_recorded, first),
+    tick(history_game),
+    record_game_event(history_game, action_recorded, second),
+    add_rule(
+        previous_tick_action_rule,
+        previous_tick_action(history_game, Earlier, Later),
+        [
+            engine_event(history_game, EarlierTick, _, action_recorded, Earlier),
+            engine_event(history_game, LaterTick, _, action_recorded, Later),
+            test(LaterTick is EarlierTick + 1)
+        ]
+    ),
+    once(infer(previous_tick_action(history_game, first, second))),
+    catch(
+        reset_ticks(history_game),
+        error(permission_error(reset, game_clock, history_game), _),
+        ResetRejected = true
+    ),
+    assertion(ResetRejected == true).
+
 test(negative_dependency_cycle_is_rejected,
      [throws(error(domain_error(stratified_rules, negative_dependency_cycle), _))]) :-
     clear_knowledge_base,

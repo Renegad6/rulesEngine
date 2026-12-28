@@ -5,7 +5,9 @@
     active_player/2,
     clear_knowledge_base/0,
     facts/1,
+    game_events/2,
     infer/1,
+    record_game_event/3,
     remove_fact/1,
     reset_ticks/1,
     tick/1,
@@ -20,9 +22,15 @@
 :- dynamic rule/3.
 :- dynamic game_players/2.
 :- dynamic tick_counter/2.
+:- dynamic event_sequence/2.
 
 add_fact(Fact) :-
     must_be(callable, Fact),
+    (   is_engine_event(Fact)
+    ->  throw(error(permission_error(add, engine_event, Fact),
+                    context(add_fact/1, 'Use record_game_event/3')))
+    ;   true
+    ),
     (   ground(Fact)
     ->  (   base_fact(Fact)
         ->  true
@@ -31,7 +39,8 @@ add_fact(Fact) :-
             ->  true
             ;   assertz(fact(Fact)),
                 fact_added(Fact)
-            )
+            ),
+            record_fact_event(Fact, fact_added)
         )
     ;   throw(error(instantiation_error, context(add_fact/1, Fact)))
     ).
@@ -39,6 +48,11 @@ add_fact(Fact) :-
 add_rule(Name, Head, Premises) :-
     must_be(atom, Name),
     must_be(callable, Head),
+    (   is_engine_event(Head)
+    ->  throw(error(permission_error(derive, engine_event, Head),
+                    context(add_rule/3, 'Engine events are immutable')))
+    ;   true
+    ),
     must_be(list, Premises),
     maplist(validate_premise, Premises),
     (   rule(Name, ExistingHead, ExistingPremises),
@@ -56,19 +70,51 @@ clear_knowledge_base :-
     retractall(inference_complete),
     retractall(rule(_, _, _)),
     retractall(game_players(_, _)),
-    retractall(tick_counter(_, _)).
+    retractall(tick_counter(_, _)),
+    retractall(event_sequence(_, _)).
 
 facts(Facts) :-
     findall(Fact, fact(Fact), Facts).
 
+game_events(GameId, Events) :-
+    must_be(atom, GameId),
+    findall(
+        event(Tick, Sequence, Type, Data),
+        fact(engine_event(GameId, Tick, Sequence, Type, Data)),
+        Events
+    ).
+
+record_game_event(GameId, Type, Data) :-
+    must_be(atom, GameId),
+    must_be(atom, Type),
+    must_be(ground, Data),
+    (   game_players(GameId, _)
+    ->  true
+    ;   throw(error(existence_error(board_game, GameId),
+                    context(record_game_event/3, 'Game is not registered')))
+    ),
+    tick_count(GameId, Tick),
+    next_event_sequence(GameId, Sequence),
+    Event = engine_event(GameId, Tick, Sequence, Type, Data),
+    assertz(base_fact(Event)),
+    assertz(fact(Event)),
+    fact_added(Event).
+
 remove_fact(Fact) :-
     must_be(callable, Fact),
+    (   is_engine_event(Fact)
+    ->  throw(error(permission_error(remove, engine_event, Fact),
+                    context(remove_fact/1, 'Game events are immutable')))
+    ;   true
+    ),
     (   ground(Fact)
-    ->  (fact(Fact) -> Changed = true ; Changed = false),
+    ->  (base_fact(Fact) -> BaseChanged = true ; BaseChanged = false),
+        (fact(Fact) -> Changed = true ; Changed = false),
         retractall(base_fact(Fact)),
         retractall(derived_fact(Fact)),
         retractall(fact(Fact)),
-        (Changed == true -> fact_removed(Fact) ; true)
+        (Changed == true -> fact_removed(Fact) ; true),
+        (BaseChanged == true -> record_fact_event(Fact, fact_removed) ; true)
     ;   throw(error(instantiation_error, context(remove_fact/1, Fact)))
     ).
 
@@ -271,7 +317,35 @@ add_game_players(GameId, Players) :-
     ;   assertz(game_players(GameId, Players))
     ).
 
+next_event_sequence(GameId, Sequence) :-
+    (   retract(event_sequence(GameId, Previous))
+    ->  Sequence is Previous + 1
+    ;   Sequence = 1
+    ),
+    assertz(event_sequence(GameId, Sequence)).
+
+record_fact_event(Fact, Type) :-
+    (   game_id_in_fact(Fact, GameId)
+    ->  record_game_event(GameId, Type, Fact)
+    ;   true
+    ).
+
+game_id_in_fact(Fact, GameId) :-
+    compound(Fact),
+    arg(1, Fact, GameId),
+    game_players(GameId, _),
+    !.
+
+is_engine_event(Fact) :-
+    compound(Fact),
+    functor(Fact, engine_event, 5).
+
 reset_ticks(GameId) :-
+    (   event_sequence(GameId, _)
+    ->  throw(error(permission_error(reset, game_clock, GameId),
+                    context(reset_ticks/1, 'Cannot reset a clock with event history')))
+    ;   true
+    ),
     retractall(tick_counter(GameId, _)),
     assertz(tick_counter(GameId, 0)).
 
