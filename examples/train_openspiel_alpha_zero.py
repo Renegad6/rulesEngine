@@ -4,6 +4,18 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
+import optax
+
+
+def _install_optax_compat() -> None:
+    if not hasattr(optax.tree_utils, "tree_norm"):
+        def tree_norm(tree, ord=2, squared=False):
+            if ord != 2:
+                raise ValueError("Only ord=2 is supported")
+            return optax.tree_utils.tree_l2_norm(tree, squared=squared)
+
+        optax.tree_utils.tree_norm = tree_norm
+
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
     parser = argparse.ArgumentParser(
@@ -36,6 +48,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         parser.error("--steps must be positive")
     if args.resume_checkpoint is not None and args.resume_checkpoint < 0:
         parser.error("--resume-checkpoint must be non-negative")
+    _install_optax_compat()
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from python import GameEngine
