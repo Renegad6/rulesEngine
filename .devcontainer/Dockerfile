@@ -27,12 +27,12 @@ ENV PATH="/opt/venv/bin:${PATH}"
 RUN python -m pip install --no-cache-dir --upgrade pip \
     && python -m pip install --no-cache-dir \
         open_spiel \
-        jax==0.4.23 \
-        jaxlib==0.4.23 \
+        jax==0.4.34 \
+        jaxlib==0.4.34 \
         numpy==1.26.4 \
-        scipy==1.13.1 \
+        scipy==1.12.0 \
         ml-dtypes==0.4.1 \
-        flax==0.8.2 \
-        chex==0.1.86 \
-        optax==0.1.7 \
-        orbax-checkpoint==0.1.6
+        flax==0.9.0 \
+        chex==0.1.88 \
+        optax==0.2.3 \
+        orbax-checkpoint==0.6.4
