@@ -74,6 +74,16 @@ dispatch_command(replay_game, Args, Result) :-
     argument(Args, instance_id, InstanceId),
     argument(Args, moves, Moves),
     replay_game(GameId, InstanceId, Moves, Result).
+dispatch_command(ttt_initial_state, _, Result) :-
+    tic_tac_toe:initial_state(Result).
+dispatch_command(ttt_apply_move, Args, Result) :-
+    argument(Args, state, State),
+    argument(Args, player, Player),
+    argument(Args, cell, Cell),
+    maplist(string_to_atom_safe, State, AtomState),
+    string_to_atom_safe(Player, AtomPlayer),
+    tic_tac_toe:apply_move(AtomState, AtomPlayer, Cell, AtomResult),
+    maplist(atom_to_string_safe, AtomResult, Result).
 dispatch_command(replay_game_for_player, Args, Result) :-
     argument(Args, game_id, GameId),
     argument(Args, instance_id, InstanceId),
@@ -113,3 +123,6 @@ error_response(Id, Error, _{id:Id, error:Message}) :-
     term_string(Error, Message, [quoted(true)]).
 
 :- initialization(main, main).
+
+string_to_atom_safe(S, A) :- ( atom(S) -> A = S ; atom_string(A, S) ).
+atom_to_string_safe(A, S) :- ( atom(A) -> atom_string(A, S) ; S = A ).
