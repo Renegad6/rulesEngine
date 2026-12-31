@@ -39,8 +39,6 @@ create_game(GameId, Players) :-
     board_game:create_game(GameId, Players),
     add_fact(ttt_players(GameId, Players)),
     add_fact(ttt_turn(GameId, 1, PlayerOne)),
-    add_fact(ttt_next_player(GameId, PlayerOne, PlayerTwo)),
-    add_fact(ttt_next_player(GameId, PlayerTwo, PlayerOne)),
     maplist(add_initial_cell(GameId), [1,2,3,4,5,6,7,8,9]),
     maplist(add_winning_line(GameId), [
         line(1,2,3), line(4,5,6), line(7,8,9),
@@ -135,6 +133,18 @@ register_rules :-
                  ttt_cell(GameId, Turn, OtherCell, Content),
                  test(OtherCell \== Cell),
                  test(NextTurn is Turn + 1)
+             ]),
+    add_rule(ttt_next_player_rule,
+             ttt_next_player(GameId, Player, NextPlayer),
+             [
+                 ttt_players(GameId, [Player, NextPlayer]),
+                 test(Player \== NextPlayer)
+             ]),
+    add_rule(ttt_next_player_rule,
+             ttt_next_player(GameId, Player, NextPlayer),
+             [
+                 ttt_players(GameId, [NextPlayer, Player]),
+                 test(Player \== NextPlayer)
              ]),
     add_rule(ttt_next_turn_rule,
              ttt_turn(GameId, NextTurn, NextPlayer),
