@@ -1,9 +1,11 @@
 :- module(tic_tac_toe, [
+    apply_move/4,
     board/2,
     create_game/2,
     current_player/2,
     game_result/2,
     game_status/2,
+    initial_state/1,
     play/2
 ]).
 
@@ -202,3 +204,23 @@ validate_ground(Value, Context) :-
     ->  true
     ;   throw(error(instantiation_error, context(Context, Value)))
     ).
+
+initial_state(State) :-
+    State = [
+        cell(1, empty), cell(2, empty), cell(3, empty),
+        cell(4, empty), cell(5, empty), cell(6, empty),
+        cell(7, empty), cell(8, empty), cell(9, empty)
+    ].
+
+apply_move(State, Player, Cell, NewState) :-
+    must_be(list, State),
+    must_be(integer, Cell),
+    must_be(ground, Player),
+    (   member(cell(Cell, empty), State)
+    ->  maplist(place_or_copy(Cell, Player), State, NewState)
+    ;   throw(error(permission_error(play, occupied_cell, Cell),
+                    context(apply_move/4, 'Cell is not empty')))
+    ).
+
+place_or_copy(Cell, Player, cell(Cell, empty), cell(Cell, mark(Player))) :- !.
+place_or_copy(_, _, cell(Other, Content), cell(Other, Content)).
