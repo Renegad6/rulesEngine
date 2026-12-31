@@ -238,7 +238,20 @@ class PrologState(pyspiel.State):
         self._instance_id = f"{self._game_id}_openspiel"
         self._metadata = _validate_metadata(_engine().game_info(self._game_id))
         self._moves = list(moves or [])
+        self._incremental = self._game_id == "prolog_tic_tac_toe"
+        self._state_list: Optional[List[str]] = None
+        if self._incremental:
+            self._state_list = _engine().ttt_initial_state()
+            for i, move in enumerate(self._moves):
+                player = "player_0" if i % 2 == 0 else "player_1"
+                self._state_list = _engine().ttt_apply_move(
+                    self._state_list, player, move + 1
+                )
         self._refresh()
+
+    def _player_for_move(self, move: int) -> str:
+        # Moves are 0-indexed actions; player alternates starting with player_0
+        return "player_0" if len(self._moves) % 2 == 0 else "player_1"
 
     def current_player(self) -> int:
         if self._snapshot["terminal"]:
@@ -259,6 +272,11 @@ class PrologState(pyspiel.State):
     def _apply_action(self, action: int) -> None:
         if action not in self._snapshot["legal_actions"]:
             raise ValueError(f"Illegal action: {action}")
+        if self._incremental and self._state_list is not None:
+            player = "player_0" if len(self._moves) % 2 == 0 else "player_1"
+            self._state_list = _engine().ttt_apply_move(
+                self._state_list, player, action + 1
+            )
         self._moves.append(action)
         self._refresh()
 
@@ -336,11 +354,18 @@ class PrologState(pyspiel.State):
         )
 
     def _refresh(self) -> None:
-        snapshot = _cached_snapshot(
-            self._game_id,
-            self._instance_id,
-            tuple(self._moves),
-        )
+        if self._incremental and self._state_list is not None:
+            snapshot = _engine().ttt_state_snapshot(self._state_list)
+            # Add game_id and instance_id for compatibility
+            snapshot = dict(snapshot)
+            snapshot["game_id"] = self._game_id
+            snapshot["instance_id"] = self._instance_id
+        else:
+            snapshot = _cached_snapshot(
+                self._game_id,
+                self._instance_id,
+                tuple(self._moves),
+            )
         observation_size = int(np.prod(self._metadata["observation_shape"]))
         observations = snapshot.get("observations")
         if self._metadata["information"] == "imperfect":
