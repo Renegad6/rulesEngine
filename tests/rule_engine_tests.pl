@@ -71,7 +71,7 @@ test(base_fact_mutations_are_logged_per_game,
         Events
     ))).
 
-test(game_events_are_available_to_rules_and_derived_facts_are_not_logged,
+test(game_events_are_available_to_rules_and_derived_facts_are_logged,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
     add_game_players(history_game, [alice, bob]),
     reset_ticks(history_game),
@@ -91,10 +91,33 @@ test(game_events_are_available_to_rules_and_derived_facts_are_not_logged,
     once(infer(derived_value(history_game))),
     game_events(history_game, Events),
     assertion(once(member(event(0, _, action_recorded, alice), Events))),
-    assertion(\+ member(
-        event(_, _, fact_added, derived_value(history_game)),
+    assertion(once(member(
+        event(_, _, fact_derived, history_action(history_game, alice)),
         Events
-    )).
+    ))),
+    assertion(once(member(
+        event(_, _, fact_derived, derived_value(history_game)),
+        Events
+    ))).
+
+test(derived_events_are_available_to_rules,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
+    add_game_players(history_game, [alice, bob]),
+    reset_ticks(history_game),
+    add_fact(source_value(history_game)),
+    add_rule(
+        derived_fact_rule,
+        derived_value(history_game),
+        [source_value(history_game)]
+    ),
+    add_rule(
+        derived_from_derived_rule,
+        derived_marker(history_game),
+        [engine_event(history_game, _, _, fact_derived, _)]
+    ),
+    once(infer(derived_marker(history_game))),
+    assertion(infer(derived_value(history_game))),
+    assertion(infer(derived_marker(history_game))).
 
 test(rules_can_match_events_from_the_previous_tick,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-

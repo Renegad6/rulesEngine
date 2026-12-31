@@ -2,7 +2,12 @@
 
 :- use_module('../tic_tac_toe').
 :- use_module('../board_game', [available_actions/2]).
-:- use_module('../rule_engine', [clear_knowledge_base/0, tick/1, tick_count/2]).
+:- use_module('../rule_engine', [
+    clear_knowledge_base/0,
+    tick/1,
+    tick_count/2,
+    game_events/2
+]).
 
 test(legal_moves_are_inferred_and_play_updates_the_board,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-
@@ -24,6 +29,17 @@ test(legal_moves_are_inferred_and_play_updates_the_board,
         play(game, 4), play(game, 6), play(game, 7),
         play(game, 8), play(game, 9)
     ]).
+
+test(derived_board_facts_are_logged,
+     [setup(clear_knowledge_base), cleanup(clear_knowledge_base)]) :-
+    create_game(game, [alice, bob]),
+    play(game, 5),
+    board(game, _),
+    game_events(game, Events),
+    assertion(member(
+        event(_, _, fact_derived, ttt_cell(game, 2, 5, mark(alice))),
+        Events
+    )).
 
 test(simulation_tick_does_not_change_the_current_player,
      [setup(clear_knowledge_base), cleanup(clear_knowledge_base), nondet]) :-

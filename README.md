@@ -73,9 +73,12 @@ determina por el turno, no por el contador de ticks.
 
 El motor base conserva un historial por partida en hechos
 `engine_event(GameId, Tick, Sequence, Type, Data)`. Registra automáticamente las
-altas y bajas de hechos base que tengan el `GameId` como primer argumento; no
-registra hechos derivados. `board_game` añade eventos semánticos como acciones
-registradas, cambios de turno y finalización. Las reglas pueden consultar
+altas y bajas de hechos base y los hechos derivados que tengan el `GameId` como
+primer argumento; los derivados se registran con el tipo `fact_derived`.
+Las derivaciones ya registradas no se duplican y la retirada de un hecho derivado
+se maneja por recálculo, no como un evento de retirada.
+`board_game` añade eventos semánticos como acciones registradas, cambios de
+turno y finalización. Las reglas pueden consultar
 `engine_event/5` como cualquier otro hecho, y `game_events/2` devuelve el historial
 ordenado. Los eventos son inmutables hasta `clear_knowledge_base/0`; el reloj no
 se puede reiniciar mientras haya historial, para mantener los ticks monotónicos.

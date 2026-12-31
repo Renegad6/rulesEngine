@@ -23,6 +23,7 @@
 :- dynamic game_players/2.
 :- dynamic tick_counter/2.
 :- dynamic event_sequence/2.
+:- dynamic new_derived_event/0.
 
 add_fact(Fact) :-
     must_be(callable, Fact),
@@ -68,6 +69,7 @@ clear_knowledge_base :-
     retractall(base_fact(_)),
     retractall(derived_fact(_)),
     retractall(inference_complete),
+    retractall(new_derived_event(_)),
     retractall(rule(_, _, _)),
     retractall(game_players(_, _)),
     retractall(tick_counter(_, _)),
@@ -133,14 +135,54 @@ rebuild_derived_facts :-
     findall(rule(Name, Head, Premises), rule(Name, Head, Premises), Rules),
     stratify_rules(Rules, Strata),
     catch(
-        (   maximum_stratum(Strata, Maximum),
+        (   retractall(new_derived_event(_)),
+            maximum_stratum(Strata, Maximum),
             infer_strata(0, Maximum, Rules, Strata),
-            assertz(inference_complete)
+            log_all_derived_facts,
+            (   new_derived_event(_),
+                rule_uses_engine_event
+            ->  invalidate_derived,
+                retractall(inference_complete),
+                rebuild_derived_facts
+            ;   assertz(inference_complete)
+            )
         ),
         Error,
         (   invalidate_derived,
             throw(Error)
         )
+    ).
+
+log_all_derived_facts :-
+    findall(Fact, derived_fact(Fact), Facts),
+    forall(member(Fact, Facts), record_derived_fact(Fact)).
+
+record_derived_fact(Fact) :-
+    (   game_id_in_fact(Fact, GameId)
+    ->  (   fact(engine_event(GameId, _, _, fact_derived, Fact))
+        ->  true
+        ;   tick_count(GameId, Tick),
+            next_event_sequence(GameId, Sequence),
+            Event = engine_event(GameId, Tick, Sequence, fact_derived, Fact),
+            assertz(base_fact(Event)),
+            assertz(fact(Event)),
+            assertz(new_derived_event(_))
+        )
+    ;   true
+    ).
+
+rule_uses_engine_event :-
+    rule(_, _, Premises),
+    member(Premise, Premises),
+    premise_uses_engine_event(Premise),
+    !.
+
+premise_uses_engine_event(Premise) :-
+    (   Premise = engine_event(_, _, _, _, _)
+    ;   Premise = test(Goal),
+        Goal = engine_event(_, _, _, _, _)
+    ;   Premise = not(Goal),
+        Goal = engine_event(_, _, _, _, _)
     ).
 
 infer_strata(Stratum, Maximum, _, _) :-
