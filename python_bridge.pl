@@ -74,16 +74,24 @@ dispatch_command(replay_game, Args, Result) :-
     argument(Args, instance_id, InstanceId),
     argument(Args, moves, Moves),
     replay_game(GameId, InstanceId, Moves, Result).
-dispatch_command(ttt_initial_state, _, Result) :-
-    tic_tac_toe:initial_state(Result).
-dispatch_command(ttt_apply_move, Args, Result) :-
+dispatch_command(initial_state, Args, Result) :-
+    argument(Args, game_id, GameId),
+    prolog_game_registry:game_initial_state(GameId, Result).
+dispatch_command(apply_move, Args, Result) :-
+    argument(Args, game_id, GameId),
     argument(Args, state, State),
     argument(Args, player, Player),
     argument(Args, cell, Cell),
     maplist(string_to_atom_safe, State, AtomState),
     string_to_atom_safe(Player, AtomPlayer),
-    tic_tac_toe:apply_move(AtomState, AtomPlayer, Cell, AtomResult),
+    prolog_game_registry:game_apply_move(GameId, AtomState, AtomPlayer, Cell, AtomResult),
     maplist(atom_to_string_safe, AtomResult, Result).
+dispatch_command(state_snapshot, Args, Result) :-
+    argument(Args, game_id, GameId),
+    argument(Args, state, State),
+    maplist(string_to_atom_safe, State, AtomState),
+    prolog_game_registry:game_state_snapshot(GameId, AtomState, Snapshot),
+    result_dict(Snapshot, Result).
 dispatch_command(replay_game_for_player, Args, Result) :-
     argument(Args, game_id, GameId),
     argument(Args, instance_id, InstanceId),
@@ -99,6 +107,12 @@ dispatch_command(reset, _, true) :-
 dispatch_command(Command, _, _) :-
     throw(error(domain_error(command, Command),
                 context(dispatch/2, 'Unknown game-engine command'))).
+
+result_dict(Dict, Result) :-
+    (   is_dict(Dict)
+    ->  Dict = Result
+    ;   throw(error(type_error(dict, Dict), context(result_dict/2, 'Expected a dict snapshot')))
+    ).
 
 argument(Args, Key, Value) :-
     (   get_dict(Key, Args, Value)

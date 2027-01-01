@@ -225,6 +225,16 @@ class PrologImperfectStochasticGame(PrologGame):
     game_type = _GAME_TYPES[("imperfect", "stochastic")][1]
 
 
+@lru_cache(maxsize=None)
+def _supports_incremental(game_id: str) -> bool:
+    """Whether a game exposes the incremental state-list API."""
+    try:
+        _engine().initial_state(game_id)
+    except Exception:
+        return False
+    return True
+
+
 class PrologState(pyspiel.State):
     """An OpenSpiel state reconstructed by the Prolog game provider."""
 
@@ -238,14 +248,14 @@ class PrologState(pyspiel.State):
         self._instance_id = f"{self._game_id}_openspiel"
         self._metadata = _validate_metadata(_engine().game_info(self._game_id))
         self._moves = list(moves or [])
-        self._incremental = self._game_id == "prolog_tic_tac_toe"
+        self._incremental = _supports_incremental(self._game_id)
         self._state_list: Optional[List[str]] = None
         if self._incremental:
-            self._state_list = _engine().ttt_initial_state()
+            self._state_list = _engine().initial_state(self._game_id)
             for i, move in enumerate(self._moves):
                 player = "player_0" if i % 2 == 0 else "player_1"
-                self._state_list = _engine().ttt_apply_move(
-                    self._state_list, player, move + 1
+                self._state_list = _engine().apply_move(
+                    self._game_id, self._state_list, player, move + 1
                 )
         self._refresh()
 
@@ -274,8 +284,8 @@ class PrologState(pyspiel.State):
             raise ValueError(f"Illegal action: {action}")
         if self._incremental and self._state_list is not None:
             player = "player_0" if len(self._moves) % 2 == 0 else "player_1"
-            self._state_list = _engine().ttt_apply_move(
-                self._state_list, player, action + 1
+            self._state_list = _engine().apply_move(
+                self._game_id, self._state_list, player, action + 1
             )
         self._moves.append(action)
         self._refresh()
@@ -355,7 +365,7 @@ class PrologState(pyspiel.State):
 
     def _refresh(self) -> None:
         if self._incremental and self._state_list is not None:
-            snapshot = _engine().ttt_state_snapshot(self._state_list)
+            snapshot = _engine().state_snapshot(self._game_id, self._state_list)
             # Add game_id and instance_id for compatibility
             snapshot = dict(snapshot)
             snapshot["game_id"] = self._game_id

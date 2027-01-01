@@ -70,15 +70,19 @@ class GameEngine:
     def available_actions(self, game_id: str) -> List[Dict[str, Any]]:
         return self._request("available_actions", {"game_id": game_id})
 
-    def ttt_initial_state(self) -> List[Dict[str, Any]]:
-        return self._request("ttt_initial_state", {})
+    def initial_state(self, game_id: str) -> List[str]:
+        return self._request("initial_state", {"game_id": game_id})
 
-    def ttt_apply_move(
-        self, state: List[Dict[str, Any]], player: str, cell: int
-    ) -> List[Dict[str, Any]]:
+    def apply_move(
+        self, game_id: str, state: List[str], player: str, cell: int
+    ) -> List[str]:
         return self._request(
-            "ttt_apply_move", {"state": state, "player": player, "cell": cell}
+            "apply_move",
+            {"game_id": game_id, "state": state, "player": player, "cell": cell},
         )
+
+    def state_snapshot(self, game_id: str, state: List[str]) -> Dict[str, Any]:
+        return self._request("state_snapshot", {"game_id": game_id, "state": state})
 
     def reset(self) -> None:
         self._request("reset", {})

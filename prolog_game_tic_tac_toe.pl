@@ -107,3 +107,24 @@ observation_value(Board, Plane, Cell, Value) :-
     ->  CellPlane = 2
     ),
     (Plane =:= CellPlane -> Value = 1.0 ; Value = 0.0).
+prolog_game_registry:initial_state(
+    prolog_tic_tac_toe,
+    State
+) :-
+    tic_tac_toe:initial_state(State).
+
+prolog_game_registry:apply_move(
+    prolog_tic_tac_toe,
+    State,
+    Player,
+    Cell,
+    NewState
+) :-
+    tic_tac_toe:apply_move(State, Player, Cell, NewState).
+
+prolog_game_registry:state_snapshot(
+    prolog_tic_tac_toe,
+    State,
+    Snapshot
+) :-
+    tic_tac_toe:state_snapshot(State, Snapshot).

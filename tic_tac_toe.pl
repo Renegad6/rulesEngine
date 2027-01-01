@@ -6,7 +6,8 @@
     game_result/2,
     game_status/2,
     initial_state/1,
-    play/2
+    play/2,
+    state_snapshot/2
 ]).
 
 :- use_module(library(error)).
@@ -206,21 +207,82 @@ validate_ground(Value, Context) :-
     ).
 
 initial_state(State) :-
-    State = [
-        cell(1, empty), cell(2, empty), cell(3, empty),
-        cell(4, empty), cell(5, empty), cell(6, empty),
-        cell(7, empty), cell(8, empty), cell(9, empty)
-    ].
+    State = [empty, empty, empty, empty, empty, empty, empty, empty, empty].
 
 apply_move(State, Player, Cell, NewState) :-
     must_be(list, State),
     must_be(integer, Cell),
-    must_be(ground, Player),
-    (   member(cell(Cell, empty), State)
-    ->  maplist(place_or_copy(Cell, Player), State, NewState)
+    (   between(1, 9, Cell)
+    ->  Index is Cell - 1
+    ;   throw(error(domain_error(board_cell, Cell),
+                    context(apply_move/4, 'Cell must be between 1 and 9')))
+    ),
+    (   nth0(Index, State, empty)
+    ->  nth0(Index, State, empty, Rest),
+        nth0(Index, NewState, Player, Rest)
     ;   throw(error(permission_error(play, occupied_cell, Cell),
                     context(apply_move/4, 'Cell is not empty')))
     ).
 
-place_or_copy(Cell, Player, cell(Cell, empty), cell(Cell, mark(Player))) :- !.
-place_or_copy(_, _, cell(Other, Content), cell(Other, Content)).
+state_snapshot(State, Snapshot) :-
+    must_be(list, State),
+    length(State, 9),
+    count_moves(State, MoveCount),
+    (   MoveCount mod 2 =:= 0
+    ->  CurrentPlayer = 0
+    ;   CurrentPlayer = 1
+    ),
+    findall(Action, (between(1, 9, Cell), Index is Cell - 1, nth0(Index, State, empty), Action is Cell - 1), LegalActions),
+    board_observation_list(State, Observation),
+    is_terminal(State, CurrentPlayer, Terminal, Returns),
+    Snapshot = _{
+        observation: Observation,
+        current_player: CurrentPlayer,
+        legal_actions: LegalActions,
+        terminal: Terminal,
+        returns: Returns
+    }.
+
+count_moves(State, N) :-
+    findall(1, (member(X, State), X \== empty), Marks),
+    length(Marks, N).
+
+board_observation_list(State, Observation) :-
+    findall(Value,
+            ( between(0, 2, Plane),
+              between(1, 9, Cell),
+              observation_value_list(State, Plane, Cell, Value)
+            ),
+            Observation).
+
+observation_value_list(State, Plane, Cell, Value) :-
+    Index is Cell - 1,
+    nth0(Index, State, Content),
+    (   Content == empty
+    ->  CellPlane = 0
+    ;   Content == player_0
+    ->  CellPlane = 1
+    ;   Content == player_1
+    ->  CellPlane = 2
+    ;   CellPlane = 0
+    ),
+    ( Plane =:= CellPlane -> Value = 1.0 ; Value = 0.0 ).
+
+is_terminal(State, _CurrentPlayer, true, [1.0, -1.0]) :-
+    winning_line(State, player_0), !.
+is_terminal(State, _CurrentPlayer, true, [-1.0, 1.0]) :-
+    winning_line(State, player_1), !.
+is_terminal(State, _CurrentPlayer, true, [0.0, 0.0]) :-
+    \+ member(empty, State), !.
+is_terminal(_, _, false, [0.0, 0.0]).
+
+winning_line(State, Player) :-
+    member(Line, [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ]),
+    maplist(cell_is(State, Player), Line).
+
+cell_is(State, Player, Index) :-
+    nth0(Index, State, Player).

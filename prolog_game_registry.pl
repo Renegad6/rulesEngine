@@ -1,6 +1,9 @@
 :- module(prolog_game_registry, [
     available_games/1,
+    game_apply_move/5,
     game_info/2,
+    game_initial_state/2,
+    game_state_snapshot/3,
     replay_game/4,
     replay_game/5
 ]).
@@ -9,6 +12,9 @@
 
 :- multifile game_metadata/2.
 :- multifile game_snapshot/4.
+:- multifile initial_state/2.
+:- multifile apply_move/5.
+:- multifile state_snapshot/3.
 
 available_games(GameIds) :-
     findall(GameId, game_metadata(GameId, _), FoundIds),
@@ -53,6 +59,36 @@ replay_game(GameId, InstanceId, Moves, ViewerValue, Snapshot) :-
         observation:Observation,
         viewer:Viewer
     }).
+
+
+game_initial_state(GameIdValue, State) :-
+    normalize_game_id(GameIdValue, GameId),
+    game_info(GameId, _),
+    (   once(initial_state(GameId, State))
+    ->  true
+    ;   throw(error(existence_error(initial_state, GameId),
+                    context(game_initial_state/2, 'Game provider does not support initial_state')))
+    ).
+
+game_apply_move(GameIdValue, State, Player, Cell, NewState) :-
+    normalize_game_id(GameIdValue, GameId),
+    game_info(GameId, _),
+    must_be(list, State),
+    (   once(apply_move(GameId, State, Player, Cell, NewState))
+    ->  true
+    ;   throw(error(existence_error(apply_move, GameId-State),
+                    context(game_apply_move/5, 'Game provider could not apply move')))
+    ).
+
+game_state_snapshot(GameIdValue, State, Snapshot) :-
+    normalize_game_id(GameIdValue, GameId),
+    game_info(GameId, _),
+    must_be(list, State),
+    (   once(state_snapshot(GameId, State, Snapshot))
+    ->  true
+    ;   throw(error(existence_error(state_snapshot, GameId-State),
+                    context(game_state_snapshot/3, 'Game provider does not support state_snapshot')))
+    ).
 
 normalize_viewer(Viewer, Viewer) :-
     atom(Viewer),
