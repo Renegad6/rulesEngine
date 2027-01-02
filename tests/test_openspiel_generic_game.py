@@ -68,6 +68,48 @@ class GenericOpenSpielGameTests(unittest.TestCase):
 
         pyspiel.random_sim_test(game, num_sims=10, serialize=False, verbose=False)
 
+    def test_incremental_and_replay_paths_agree(self) -> None:
+        import pyspiel
+
+        from python import GameEngine
+        from python.openspiel_game import (
+            _cached_snapshot,
+            _supports_incremental,
+            register_game,
+        )
+
+        with GameEngine() as engine:
+            metadata = engine.game_info("prolog_tic_tac_toe")
+
+        self.assertTrue(_supports_incremental("prolog_tic_tac_toe"))
+        self.assertFalse(_supports_incremental("letters_from_whitechapel"))
+
+        game = pyspiel.load_game(register_game(metadata))
+        moves = (0, 3, 1, 4, 2)
+        incremental_state = game.new_initial_state()
+        for action in moves:
+            incremental_state.apply_action(action)
+
+        with patch(
+            "python.openspiel_game._supports_incremental",
+            return_value=False,
+        ):
+            _cached_snapshot.cache_clear()
+            replay_state = game.new_initial_state()
+            for action in moves:
+                replay_state.apply_action(action)
+
+        self.assertTrue(replay_state.is_terminal())
+        self.assertEqual(
+            list(incremental_state.observation_tensor(0)),
+            list(replay_state.observation_tensor(0)),
+        )
+        self.assertEqual(incremental_state.returns(), replay_state.returns())
+        self.assertEqual(
+            list(incremental_state.legal_actions()),
+            list(replay_state.legal_actions()),
+        )
+
     def test_whitechapel_is_registered_with_private_observations(self) -> None:
         import pyspiel
 

@@ -228,8 +228,16 @@ class PrologImperfectStochasticGame(PrologGame):
 @lru_cache(maxsize=None)
 def _supports_incremental(game_id: str) -> bool:
     """Whether a game exposes the incremental state-list API."""
+    engine = _engine()
     try:
-        _engine().initial_state(game_id)
+        metadata = _validate_metadata(engine.game_info(game_id))
+        if (
+            metadata["information"] != "perfect"
+            or metadata["chance_mode"] != "deterministic"
+        ):
+            return False
+        state = engine.initial_state(game_id)
+        engine.state_snapshot(game_id, state)
     except Exception:
         return False
     return True
@@ -253,15 +261,15 @@ class PrologState(pyspiel.State):
         if self._incremental:
             self._state_list = _engine().initial_state(self._game_id)
             for i, move in enumerate(self._moves):
-                player = "player_0" if i % 2 == 0 else "player_1"
+                player = self._player_for_index(i)
                 self._state_list = _engine().apply_move(
                     self._game_id, self._state_list, player, move + 1
                 )
         self._refresh()
 
-    def _player_for_move(self, move: int) -> str:
-        # Moves are 0-indexed actions; player alternates starting with player_0
-        return "player_0" if len(self._moves) % 2 == 0 else "player_1"
+    def _player_for_index(self, index: int) -> str:
+        # Moves are 0-indexed actions; players alternate starting with player_0
+        return "player_0" if index % 2 == 0 else "player_1"
 
     def current_player(self) -> int:
         if self._snapshot["terminal"]:
@@ -283,7 +291,7 @@ class PrologState(pyspiel.State):
         if action not in self._snapshot["legal_actions"]:
             raise ValueError(f"Illegal action: {action}")
         if self._incremental and self._state_list is not None:
-            player = "player_0" if len(self._moves) % 2 == 0 else "player_1"
+            player = self._player_for_index(len(self._moves))
             self._state_list = _engine().apply_move(
                 self._game_id, self._state_list, player, action + 1
             )

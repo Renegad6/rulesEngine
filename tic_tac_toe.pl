@@ -211,7 +211,13 @@ initial_state(State) :-
 
 apply_move(State, Player, Cell, NewState) :-
     must_be(list, State),
+    length(State, 9),
     must_be(integer, Cell),
+    (   member(Player, [player_0, player_1])
+    ->  true
+    ;   throw(error(domain_error(player, Player),
+                    context(apply_move/4, 'Player must be player_0 or player_1')))
+    ),
     (   between(1, 9, Cell)
     ->  Index is Cell - 1
     ;   throw(error(domain_error(board_cell, Cell),
@@ -232,12 +238,24 @@ state_snapshot(State, Snapshot) :-
     ->  CurrentPlayer = 0
     ;   CurrentPlayer = 1
     ),
-    findall(Action, (between(1, 9, Cell), Index is Cell - 1, nth0(Index, State, empty), Action is Cell - 1), LegalActions),
     board_observation_list(State, Observation),
     is_terminal(State, CurrentPlayer, Terminal, Returns),
+    (   Terminal
+    ->  LegalActions = [],
+        SnapshotPlayer = -4
+    ;   findall(Action,
+                ( between(1, 9, Cell),
+                  Index is Cell - 1,
+                  nth0(Index, State, empty),
+                  Action is Cell - 1
+                ),
+                LegalActions
+        ),
+        SnapshotPlayer = CurrentPlayer
+    ),
     Snapshot = _{
         observation: Observation,
-        current_player: CurrentPlayer,
+        current_player: SnapshotPlayer,
         legal_actions: LegalActions,
         terminal: Terminal,
         returns: Returns

@@ -152,8 +152,19 @@ protocolo JSON Lines local, sin dependencias Python externas. Requiere que
 `swipl` esté disponible en el `PATH`. Toda la API del cliente y de
 `python_bridge.pl` es genérica: catálogo (`available_games`), metadatos
 (`game_info`), reconstrucción por historial (`replay_game` y
-`replay_game_for_player`), acciones legales (`available_actions`) y reinicio
-(`reset`).
+`replay_game_for_player`), acciones legales (`available_actions`), reinicio
+(`reset`) y, cuando el juego la implementa, estado incremental
+(`initial_state`, `apply_move` y `state_snapshot`).
+
+La API incremental devuelve una lista de strings con el estado (por ejemplo,
+`["empty", ..., "player_0"]` para tres en raya). `apply_move` recibe una casilla
+de 1 a 9 y devuelve el nuevo estado; `state_snapshot` devuelve la observación,
+el jugador actual (`-4` cuando la partida terminó), las acciones legales como
+índices de 0 a 8, el carácter terminal y los retornos. El adaptador OpenSpiel
+usa esta API para mantener el estado sin rejugar el historial cuando el juego
+la implementa y es de información perfecta y determinista; si no, reconstruye
+el estado aplicando el historial. `prolog_tic_tac_toe` la implementa;
+`letters_from_whitechapel` no y usa la reconstrucción por historial.
 
 Para obtener un snapshot filtrado para un jugador, usa
 `GameEngine.replay_game_for_player(game_id, instance_id, moves, viewer)`. En
@@ -241,14 +252,20 @@ actual (`-1` para azar, `-4` cuando la partida terminó). Para información
 imperfecta, incluye `observations` en el mismo orden que `players`; en nodos de
 azar, incluye `chance_outcomes`. `returns` contiene un valor por jugador en el
 mismo orden que `players`. Importa el módulo proveedor nuevo desde
-`python_bridge.pl`. AlphaZero requiere partidas secuenciales de dos jugadores,
+`python_bridge.pl`. Para usar la API incremental, el proveedor además define
+`prolog_game_registry:initial_state/2`, `prolog_game_registry:apply_move/5` y
+`prolog_game_registry:state_snapshot/3`; el adaptador solo las usa en juegos de
+información perfecta y determinista en los que las tres funcionan. AlphaZero
+requiere partidas secuenciales de dos jugadores,
 información perfecta, suma cero y recompensas terminales; los juegos con
 información imperfecta necesitan un algoritmo OpenSpiel compatible.
 
-La búsqueda MCTS repite el historial de jugadas en Prolog, por lo que el
-entrenamiento puede ser lento. El adaptador mantiene una caché LRU de hasta
-4096 snapshots por proceso, identificados por juego, instancia e historial,
-para reutilizar estados repetidos durante la búsqueda.
+La búsqueda MCTS repite el historial de jugadas en Prolog para los juegos sin
+API incremental, por lo que el entrenamiento puede ser lento; los juegos que la
+implementan, como `prolog_tic_tac_toe`, mantienen el estado directamente. El
+adaptador mantiene una caché LRU de hasta 4096 snapshots por proceso,
+identificados por juego, instancia e historial, para reutilizar estados
+repetidos durante la búsqueda.
 
 ### Jugar contra agentes Python
 
